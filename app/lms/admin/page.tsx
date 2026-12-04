@@ -29,7 +29,7 @@ export default async function AdminHome() {
           </span>
         </Link>
       )}
-      <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-5">
+      <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5 [&>*:first-child]:col-span-2 sm:[&>*:first-child]:col-span-1">
         <StatCard label="Total revenue" value={formatINR(t.revenue)} icon={<IndianRupee />} hint={`${formatINR(t.revenue30)} in the last 30 days`} />
         <StatCard label="Active students" value={t.students.toLocaleString("en-IN")} icon={<Users />} />
         <StatCard label="Active users (7 days)" value={t.activeUsers7.toLocaleString("en-IN")} icon={<Activity />} />

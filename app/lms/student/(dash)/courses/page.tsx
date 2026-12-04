@@ -32,12 +32,15 @@ export default async function MyCoursesPage() {
           }
         />
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3">
           {courses.map((c) => (
-            <article key={c.courseId} className="surface-pop flex flex-col p-2.5">
-              <CourseThumbnail title={c.title} category={c.category} src={c.thumbnailUrl} />
-              <div className="flex flex-1 flex-col px-2.5 pb-2.5 pt-4">
-                <div className="flex flex-wrap gap-2">
+            <article key={c.courseId} className="surface-pop flex gap-3 p-2.5 sm:flex-col sm:gap-0">
+              {/* Phones: compact row (thumbnail left); larger screens: card. */}
+              <div className="w-28 shrink-0 self-start sm:w-auto sm:self-auto">
+                <CourseThumbnail title={c.title} category={c.category} src={c.thumbnailUrl} />
+              </div>
+              <div className="flex min-w-0 flex-1 flex-col pb-0.5 sm:px-2.5 sm:pb-2.5 sm:pt-4">
+                <div className="hidden flex-wrap gap-2 sm:flex">
                   <Badge variant="primary">{c.category}</Badge>
                   {c.completed && (
                     <Badge variant="success">
@@ -45,19 +48,19 @@ export default async function MyCoursesPage() {
                     </Badge>
                   )}
                 </div>
-                <h2 className="mt-3 text-base font-semibold leading-snug">{c.title}</h2>
-                <p className="mt-1 text-sm text-muted">
+                <h2 className="text-[15px] font-semibold leading-snug sm:mt-3 sm:text-base">{c.title}</h2>
+                <p className="mt-0.5 text-xs text-muted sm:mt-1 sm:text-sm">
                   {c.teacherName} · {c.lessonCount} lessons
                 </p>
-                <div className="mt-4 flex items-center gap-3">
+                <div className="mt-2 flex items-center gap-3 sm:mt-4">
                   <Progress value={c.progressPercent} className="flex-1" size="sm" />
                   <span className="text-xs font-medium tabular-nums text-muted">{c.progressPercent}%</span>
                 </div>
                 {c.lastAccessedAt && (
-                  <p className="mt-2 text-xs text-muted">Last opened {formatDate(c.lastAccessedAt, { day: "numeric", month: "short" })}</p>
+                  <p className="mt-2 hidden text-xs text-muted sm:block">Last opened {formatDate(c.lastAccessedAt, { day: "numeric", month: "short" })}</p>
                 )}
-                <div className="min-h-4 flex-1" />
-                <Button asChild block>
+                <div className="min-h-3 flex-1 sm:min-h-4" />
+                <Button asChild block size="sm" className="mt-2 sm:mt-0 sm:h-10">
                   <Link href={`/lms/student/learn/${c.courseId}`}>
                     {c.completed ? "Review course" : c.progressPercent > 0 ? "Continue" : "Start course"} <ArrowRight />
                   </Link>

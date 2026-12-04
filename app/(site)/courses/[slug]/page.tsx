@@ -231,9 +231,9 @@ export default async function CourseDetailPage({ params }: { params: Params }) {
                 </li>
               </ul>
               <p className="mt-4 border-t border-border pt-4 text-xs text-muted">
-                Read our{" "}
+                All purchases are final and non-refundable. Read our{" "}
                 <Link href="/refund-policy" className="font-medium text-primary hover:underline">
-                  refund policy
+                  cancellation and refund policy
                 </Link>
                 .
               </p>

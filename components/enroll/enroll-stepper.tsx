@@ -285,14 +285,14 @@ export function EnrollStepper({ courseId, courseTitle, amountPaise, initial }: P
                 </Link>{" "}
                 and{" "}
                 <Link href="/refund-policy" target="_blank" rel="noopener" className="font-medium text-text underline underline-offset-2">
-                  Refund Policy
+                  Cancellation &amp; Refund Policy
                 </Link>{" "}
-                before paying.
+                before paying. All purchases are final: once payment succeeds, it can&rsquo;t be cancelled or refunded.
               </p>
               <label htmlFor="en-terms" className="flex cursor-pointer items-start gap-3 rounded-2xl border border-border bg-surface p-4">
                 <Checkbox id="en-terms" checked={accepted} onCheckedChange={(v) => setAccepted(v === true)} className="mt-0.5" />
                 <span className="text-sm leading-relaxed">
-                  I have read and agree to the Lucous Terms &amp; Conditions and Refund Policy.
+                  I have read and agree to the Lucous Terms &amp; Conditions, and I understand that this purchase is final and non-refundable.
                 </span>
               </label>
               <div className="flex gap-3">

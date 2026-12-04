@@ -12,8 +12,8 @@ Each enrolment gives one learner personal, non-transferable access to the course
 ## Payments
 Prices are shown in Indian Rupees (₹) and include applicable taxes unless stated otherwise. Payments are processed securely by Razorpay; Lucous never sees or stores your card or bank details.
 
-## Refunds
-Refunds are handled under our Refund Policy.
+## No refunds
+All purchases are final. Once a payment is successful and course access is granted, it cannot be cancelled or refunded. See our Cancellation & Refund Policy for failed or duplicate payments.
 
 ## Conduct
 Be respectful in submissions and communication with teachers. We may suspend accounts that misuse the platform.
@@ -36,11 +36,14 @@ We never sell your personal data. We share it only with service providers that h
 ## Your choices
 You can update your profile from My Account, or email us to request a copy or deletion of your data.`;
 
-export const DEFAULT_REFUND = `## 7-day refund window
-If a course isn't right for you, request a refund within 7 days of purchase, provided you have completed less than 25% of the course.
+export const DEFAULT_REFUND = `## All purchases are final
+Lucous does not offer refunds or cancellations. Once your payment is successful and the course is unlocked in your account, the purchase cannot be cancelled and the amount will not be refunded, whether or not the course has been started.
 
-## How to request
-Email us from the address you enrolled with, including your Learner ID and order ID (found in your receipt).
+## Before you buy
+Please read the course page carefully and try the free preview lessons before paying. If you have any question about a course, contact us before purchasing and we will gladly help.
 
-## Processing
-Approved refunds are returned to the original payment method, usually within 5–7 working days. Access to the course ends once the refund is processed.`;
+## Failed or duplicate payments
+If money was deducted but your payment failed, or you were charged twice for the same course, the extra amount is returned to your original payment method. Failed payments are usually reversed automatically by your bank within 5–7 working days. If it has not arrived, email us with your order ID and we will sort it out.
+
+## Questions
+For any payment question, email us from the address you enrolled with and include your Learner ID and order ID (found in your receipt).`;

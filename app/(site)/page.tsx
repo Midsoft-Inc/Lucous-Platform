@@ -91,7 +91,7 @@ const FAQS = [
     a: "Parents get their own login and link their child's account. They see progress, scores, weak topics, assignments, teacher feedback and the class calendar.",
   },
   { q: "How does payment work?", a: "Checkout is handled by Razorpay with UPI, cards, net banking and wallets. Access starts immediately and an invoice is emailed to you." },
-  { q: "Can I get a refund?", a: "Yes. Refunds follow our refund policy, which you can read on the Refund Policy page, or contact us and we will help." },
+  { q: "Can I get a refund?", a: "No. All course purchases are final: once your payment succeeds and the course is unlocked, it can't be cancelled or refunded. Please try the free preview lessons first. If money was deducted but the course didn't unlock, or you were charged twice, contact us and the extra amount is returned." },
 ];
 
 export default async function HomePage() {

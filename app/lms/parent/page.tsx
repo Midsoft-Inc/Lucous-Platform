@@ -41,15 +41,15 @@ export default async function ParentHome() {
               <Link
                 key={String(child._id)}
                 href={`/lms/parent/children/${String(child._id)}`}
-                className="surface-pop group block p-5"
+                className="surface-pop group block p-4 sm:p-5"
               >
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-3 sm:gap-4">
                   <Avatar name={child.name} src={child.avatarUrl} size="lg" />
                   <div className="min-w-0 flex-1">
                     <h2 className="truncate text-base font-semibold">{child.name}</h2>
-                    <p className="font-mono text-sm text-muted">{child.learnerId}</p>
+                    <p className="whitespace-nowrap font-mono text-xs text-muted sm:text-sm">{child.learnerId}</p>
                   </div>
-                  <StreakFlame days={child.streak?.current ?? 0} />
+                  <StreakFlame days={child.streak?.current ?? 0} className="shrink-0" />
                 </div>
                 <XpBar xp={child.xp ?? 0} className="mt-5" />
                 <div className="mt-4 flex items-center justify-between border-t border-border pt-4 text-[13px] text-muted">

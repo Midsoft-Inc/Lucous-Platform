@@ -103,13 +103,13 @@ type StatCardProps = {
 
 export function StatCard({ label, value, hint, icon, className }: StatCardProps) {
   return (
-    <div className={cn("rounded-2xl border border-border bg-surface p-4 shadow-card transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-lift sm:p-5", className)}>
+    <div className={cn("rounded-2xl border border-border bg-surface p-3.5 shadow-card transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-lift sm:p-5", className)}>
       <div className="flex items-center justify-between">
         <p className="text-[13px] font-medium text-muted">{label}</p>
-        {icon && <span className="flex size-8 items-center justify-center rounded-lg bg-primary-soft text-primary [&_svg]:size-4">{icon}</span>}
+        {icon && <span className="flex size-7 shrink-0 items-center sm:size-8 justify-center rounded-lg bg-primary-soft text-primary [&_svg]:size-4">{icon}</span>}
       </div>
-      <p className="mt-2 text-2xl font-bold tabular-nums tracking-tight">{value}</p>
-      {hint && <div className="mt-1 text-xs text-muted">{hint}</div>}
+      <p className="mt-1.5 text-xl font-bold tabular-nums tracking-tight sm:mt-2 sm:text-2xl">{value}</p>
+      {hint && <div className="mt-1 text-[11px] leading-snug text-muted sm:text-xs">{hint}</div>}
     </div>
   );
 }

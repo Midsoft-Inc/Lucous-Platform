@@ -28,7 +28,7 @@ export function PerformanceView({ data, reviseHref, showGamification = true }: P
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5 [&>*:first-child]:col-span-2 sm:[&>*:first-child]:col-span-1">
         <StatCard label="Average score" value={totals.averageScore != null ? pct(totals.averageScore) : "—"} icon={<Target />} hint="Tests, games and graded work" />
         <StatCard label="Lessons completed" value={totals.lessonsCompleted} icon={<BookOpenCheck />} />
         <StatCard label="Tests taken" value={totals.testsTaken} icon={<FileQuestion />} />

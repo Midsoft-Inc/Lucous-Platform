@@ -50,15 +50,15 @@ export default async function StudentHome() {
         }
       />
 
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatCard label="Level" value={level} icon={<Trophy />} hint={<XpBar xp={xp} compact className="mt-1" />} />
         <StatCard label="Total XP" value={xp.toLocaleString("en-IN")} icon={<Sparkles />} hint="Earned from lessons, games and tests" />
         <StatCard label="Day streak" value={streak} icon={<Flame />} hint={streak ? "Keep it going today" : "Learn today to start one"} />
         <StatCard label="Pending work" value={pending.length} icon={<ClipboardList />} hint={pending.length ? "Assignments to submit" : "All caught up"} />
       </div>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1.6fr_1fr]">
-        <Card className="p-5">
+      <div className="mt-4 grid grid-cols-1 gap-4 sm:mt-6 sm:gap-6 lg:grid-cols-[1.6fr_1fr]">
+        <Card className="p-4 sm:p-5">
           <div className="mb-4 flex items-center justify-between">
             <h2 id="my-courses" className="t-section">
               My courses
@@ -86,12 +86,12 @@ export default async function StudentHome() {
                 <li key={c.courseId}>
                   <Link
                     href={`/lms/student/learn/${c.courseId}`}
-                    className="group flex items-center gap-4 rounded-xl border border-border p-2.5 pr-4 transition-[border-color,background-color,box-shadow] duration-200 hover:border-primary/25 hover:bg-surface-2/50 hover:shadow-soft"
+                    className="group flex items-center gap-3 rounded-xl border border-border p-2 pr-3 sm:gap-4 sm:p-2.5 sm:pr-4 transition-[border-color,background-color,box-shadow] duration-200 hover:border-primary/25 hover:bg-surface-2/50 hover:shadow-soft"
                   >
-                    <CourseThumbnail title={c.title} category={c.category} src={c.thumbnailUrl} className="w-24 shrink-0 rounded-lg" compact />
+                    <CourseThumbnail title={c.title} category={c.category} src={c.thumbnailUrl} className="w-20 shrink-0 rounded-lg sm:w-24" compact />
                     <div className="min-w-0 flex-1">
                       <p className="text-xs font-medium text-muted">{c.category}</p>
-                      <p className="truncate text-[15px] font-semibold group-hover:text-primary">{c.title}</p>
+                      <p className="line-clamp-2 text-sm font-semibold leading-snug group-hover:text-primary sm:text-[15px]">{c.title}</p>
                       <div className="mt-2 flex items-center gap-3">
                         <Progress value={c.progressPercent} className="flex-1" size="sm" />
                         <span className="w-9 text-right text-xs font-medium tabular-nums text-muted">{c.progressPercent}%</span>
@@ -105,7 +105,7 @@ export default async function StudentHome() {
           )}
         </Card>
 
-        <Card className="p-5">
+        <Card className="p-4 sm:p-5">
           <div className="mb-4 flex items-center justify-between">
             <h2 id="upcoming" className="t-section">
               Coming up

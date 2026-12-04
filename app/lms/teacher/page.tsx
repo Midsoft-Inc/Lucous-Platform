@@ -31,7 +31,7 @@ export default async function TeacherHome() {
   return (
     <>
       <PageHeader title={`Welcome, ${user.name.split(" ")[0]}`} description="Your classroom at a glance." />
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatCard label="Your courses" value={courses.length} icon={<BookOpen />} hint={`${published} published`} />
         <StatCard label="Students" value={students.length} icon={<Users />} hint="Active enrolments" />
         <StatCard label="To grade" value={pending} icon={<FileCheck2 />} hint={pending ? "Submissions waiting" : "All graded"} />

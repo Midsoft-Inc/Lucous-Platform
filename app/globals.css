@@ -66,6 +66,25 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  /* Never scroll sideways on phones. `clip` (unlike `hidden`) does not create a
+     scroll container, so the sticky navbar keeps working. */
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  /* Grid items default to min-width:auto, so one long unwrapped line (a course
+     title, an email) can stretch a column past the screen. Let them shrink. */
+  .grid > * {
+    min-width: 0;
+  }
+
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+
   body {
     @apply bg-bg text-text font-sans antialiased;
   }

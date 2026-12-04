@@ -15,21 +15,21 @@ function TestCard({ t }: { t: StudentTestSummary }) {
   const href = t.inProgressAttemptId ? `/lms/student/test/${t.inProgressAttemptId}` : `/lms/student/learn/${t.courseId}?lesson=${t.lessonId}`;
   const overdue = t.dueDate && new Date(t.dueDate) < new Date() && !t.best;
   return (
-    <article className="flex flex-col rounded-2xl border border-border bg-surface p-5 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-lift">
+    <article className="flex flex-col rounded-2xl border border-border bg-surface p-4 shadow-card sm:p-5 transition-all hover:-translate-y-0.5 hover:shadow-lift">
       <div className="flex flex-wrap items-center gap-2">
         <Badge variant={t.kind === "exam" ? "primary" : "accent"}>{t.kind === "exam" ? "Test / Exam" : "Quiz"}</Badge>
         {t.inProgressAttemptId && <Badge variant="warning">In progress</Badge>}
         {t.best && (t.best.passed ? <Badge variant="success"><CheckCircle2 /> Passed</Badge> : <Badge variant="danger"><XCircle /> Not passed</Badge>)}
         {overdue && <Badge variant="danger">Overdue</Badge>}
       </div>
-      <h3 className="mt-3 text-lg font-bold leading-snug">{t.title}</h3>
+      <h3 className="mt-2.5 text-base font-bold leading-snug sm:mt-3 sm:text-lg">{t.title}</h3>
       <p className="mt-0.5 text-xs text-muted">{t.courseTitle}</p>
-      <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
+      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted sm:mt-4">
         <li className="inline-flex items-center gap-1"><FileQuestion className="size-3.5" aria-hidden /> {t.questionCount} questions</li>
         <li className="inline-flex items-center gap-1"><Timer className="size-3.5" aria-hidden /> {t.timeLimitMinutes ? `${t.timeLimitMinutes} min` : "Untimed"}</li>
         {t.dueDate && <li className="inline-flex items-center gap-1"><CalendarClock className="size-3.5" aria-hidden /> Due {formatDate(t.dueDate, { day: "numeric", month: "short" })}</li>}
       </ul>
-      <div className="mt-auto flex items-end justify-between gap-3 pt-5">
+      <div className="mt-auto flex items-end justify-between gap-3 pt-3 sm:pt-5">
         <div>
           <p className="text-xs text-muted">Best score</p>
           <p className="text-xl font-bold tabular-nums text-primary">{t.best ? `${t.best.percent}%` : "—"}</p>

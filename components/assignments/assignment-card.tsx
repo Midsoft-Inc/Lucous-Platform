@@ -29,10 +29,11 @@ type Props = {
 
 export function AssignmentCard({ assignment: a, onChange, compact }: Props) {
   const [showHistory, setShowHistory] = useState(false);
+  const [showAll, setShowAll] = useState(false);
   const graded = a.status === "graded";
 
   return (
-    <article className="rounded-2xl border border-border bg-surface p-5 shadow-card sm:p-6">
+    <article className="rounded-2xl border border-border bg-surface p-4 shadow-card sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           {!compact && <p className="text-xs uppercase tracking-widest text-muted">{a.courseTitle}</p>}
@@ -46,7 +47,7 @@ export function AssignmentCard({ assignment: a, onChange, compact }: Props) {
         </div>
       </div>
 
-      <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+      <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1.5 text-sm sm:mt-4">
         <div className="flex items-center gap-1.5">
           <CalendarClock className="size-4 text-muted" aria-hidden />
           <dt className="sr-only">Due</dt>
@@ -60,9 +61,19 @@ export function AssignmentCard({ assignment: a, onChange, compact }: Props) {
         </div>
       </dl>
 
-      {a.instructions && <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-text/80">{a.instructions}</p>}
+      {a.instructions && (
+        <div className="mt-3 sm:mt-4">
+          {/* Phones: first 3 lines, with a toggle; larger screens: everything. */}
+          <p className={cn("whitespace-pre-line text-sm leading-relaxed text-text/80", !showAll && "line-clamp-3 sm:line-clamp-none")}>{a.instructions}</p>
+          {a.instructions.length > 140 && (
+            <button type="button" onClick={() => setShowAll((v) => !v)} className="mt-1 text-[13px] font-medium text-primary sm:hidden">
+              {showAll ? "Show less" : "Read more"}
+            </button>
+          )}
+        </div>
+      )}
 
-      <div className="mt-5 flex flex-wrap gap-2">
+      <div className="mt-4 flex flex-wrap gap-2 sm:mt-5">
         {a.hasPdf && (
           <>
             <Button asChild variant="secondary" size="sm">

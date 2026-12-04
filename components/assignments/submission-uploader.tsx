@@ -76,7 +76,7 @@ export function SubmissionUploader({ assignmentId, resubmit, onUploaded }: Props
           pick(e.dataTransfer.files[0]);
         }}
         className={cn(
-          "flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed px-4 py-6 text-center transition-colors",
+          "flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed px-4 py-4 text-center sm:py-6 transition-colors",
           dragging ? "border-primary bg-primary-soft/50" : "border-border bg-surface-2/60",
         )}
       >

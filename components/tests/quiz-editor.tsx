@@ -439,7 +439,7 @@ function ResultsView({ results }: { results: QuizResults }) {
   if (!results.attempts.length) return <EmptyState icon={<BarChart3 />} title="No attempts yet" description="Results appear here as soon as learners submit." />;
   return (
     <div className="flex flex-col gap-6">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5 [&>*:first-child]:col-span-2 sm:[&>*:first-child]:col-span-1">
         <StatCard label="Submitted attempts" value={s.attempts} />
         <StatCard label="Learners" value={s.learners} />
         <StatCard label="Average" value={s.average != null ? `${s.average}%` : "—"} />
