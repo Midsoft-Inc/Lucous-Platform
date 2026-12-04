@@ -43,7 +43,7 @@ export function NotesBoard({ groups: initial }: { groups: NoteGroup[] }) {
   }
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-6">
       <div className="relative max-w-md">
         <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
         <input

@@ -44,9 +44,9 @@ export function TestPanel({ test }: { test: StudentTestSummary }) {
 
   return (
     <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-soft">
-      <div className="bg-gradient-to-br from-[#5B21B6] to-[#8B5CF6] p-6 text-white sm:p-8">
+      <div className="bg-gradient-to-br from-[#EA580C] to-[#F97316] p-5 text-white sm:p-6">
         <Badge className="bg-white/20 text-white">{exam ? "Test / Exam" : "Practice quiz"}</Badge>
-        <h2 className="mt-3 text-2xl font-bold sm:text-3xl">{test.title}</h2>
+        <h2 className="mt-3 text-xl font-semibold">{test.title}</h2>
         {test.instructions && <p className="mt-2 max-w-2xl whitespace-pre-line text-sm text-white/85">{test.instructions}</p>}
       </div>
 

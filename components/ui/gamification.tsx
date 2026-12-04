@@ -3,19 +3,25 @@ import { Flame, Award } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { levelFromXp } from "@/lib/levels";
 
-export function XpBar({ xp, className }: { xp: number; className?: string }) {
+export function XpBar({ xp, compact, className }: { xp: number; compact?: boolean; className?: string }) {
   const { level, intoLevel, needed } = levelFromXp(xp);
   const pct = Math.round((intoLevel / needed) * 100);
   return (
     <div className={cn("w-full", className)}>
-      <div className="mb-2 flex items-baseline justify-between text-sm">
-        <span className="font-medium">Level {level}</span>
-        <span className="tabular-nums text-muted">
-          {intoLevel} / {needed} XP
-        </span>
-      </div>
+      {compact ? (
+        <p className="mb-1.5 tabular-nums">
+          {intoLevel} / {needed} XP to level {level + 1}
+        </p>
+      ) : (
+        <div className="mb-2 flex items-baseline justify-between text-sm">
+          <span className="font-medium">Level {level}</span>
+          <span className="tabular-nums text-muted">
+            {intoLevel} / {needed} XP
+          </span>
+        </div>
+      )}
       <div
-        className="h-2.5 w-full overflow-hidden rounded-full bg-text/[0.06]"
+        className={cn("w-full overflow-hidden rounded-full bg-text/[0.06]", compact ? "h-1.5" : "h-2.5")}
         role="progressbar"
         aria-valuenow={pct}
         aria-valuemin={0}
@@ -40,9 +46,9 @@ export function LevelRing({ xp, size = 88, className }: { xp: number; size?: num
       <svg width={size} height={size} className="-rotate-90" aria-hidden>
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#6D28D9" />
-            <stop offset="50%" stopColor="#8B5CF6" />
-            <stop offset="100%" stopColor="#C084FC" />
+            <stop offset="0%" stopColor="#EA580C" />
+            <stop offset="60%" stopColor="#F59E0B" />
+            <stop offset="100%" stopColor="#16A34A" />
           </linearGradient>
         </defs>
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="currentColor" strokeWidth={stroke} className="text-text/[0.07]" />
@@ -61,7 +67,7 @@ export function LevelRing({ xp, size = 88, className }: { xp: number; size?: num
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className="text-[10px] uppercase tracking-widest text-muted">Level</span>
-        <span className="font-serif text-2xl leading-none">{level}</span>
+        <span className="text-xl font-bold leading-none tabular-nums">{level}</span>
       </div>
       <span className="sr-only">
         Level {level}, {intoLevel} of {needed} XP to the next level

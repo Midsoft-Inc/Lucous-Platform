@@ -35,9 +35,9 @@ export function ContactForm() {
   if (done) {
     return (
       <div className="flex flex-col items-center py-10 text-center" role="status">
-        <CheckCircle2 className="size-10 text-success" aria-hidden />
-        <h2 className="mt-4 text-3xl">Message sent</h2>
-        <p className="mt-2 text-muted">{done}</p>
+        <span className="flex size-14 animate-pop-in items-center justify-center rounded-full bg-success-soft text-success"><CheckCircle2 className="size-7" aria-hidden /></span>
+        <h2 className="t-h3 mt-4">Message sent</h2>
+        <p className="t-small mt-1.5">{done}</p>
         <Button variant="secondary" className="mt-6" onClick={() => setDone(null)}>
           Send another
         </Button>
@@ -46,8 +46,8 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-5" noValidate>
-      <div className="grid gap-5 sm:grid-cols-2">
+    <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
+      <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Name" htmlFor="c-name" required>
           <Input id="c-name" name="name" autoComplete="name" required />
         </Field>
@@ -59,7 +59,7 @@ export function ContactForm() {
         <Input id="c-email" name="email" type="email" autoComplete="email" required />
       </Field>
       <Field label="Message" htmlFor="c-message" required>
-        <Textarea id="c-message" name="message" rows={6} required />
+        <Textarea id="c-message" name="message" rows={5} required />
       </Field>
       {/* Honeypot field, hidden from people and assistive tech. */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
@@ -68,7 +68,7 @@ export function ContactForm() {
           {error}
         </p>
       )}
-      <Button type="submit" size="lg" loading={loading}>
+      <Button type="submit" size="lg" className="mt-1" loading={loading}>
         Send message <Send />
       </Button>
     </form>

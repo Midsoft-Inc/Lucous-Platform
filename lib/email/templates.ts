@@ -30,31 +30,31 @@ export function emailLayout({ preheader, heading, body, cta, footerNote }: Layou
 <meta name="color-scheme" content="light" />
 <title>${esc(heading)}</title>
 </head>
-<body style="margin:0;padding:0;background:#F8F7FD;font-family:Poppins,'Segoe UI',Helvetica,Arial,sans-serif;color:#171329;">
+<body style="margin:0;padding:0;background:#FAFAF9;font-family:Poppins,'Segoe UI',Helvetica,Arial,sans-serif;color:#1C1917;">
 <span style="display:none!important;opacity:0;color:transparent;height:0;width:0;overflow:hidden;">${esc(preheader)}</span>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F8F7FD;padding:32px 16px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FAFAF9;padding:32px 16px;">
   <tr><td align="center">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;">
       <tr><td style="padding:0 8px 24px 8px;">
-        <a href="${appUrl}" style="text-decoration:none;color:#171329;font-family:Poppins,'Segoe UI',Arial,sans-serif;font-weight:700;font-size:24px;letter-spacing:-0.5px;">
-          <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#6D28D9,#8B5CF6,#C084FC);background-color:#7C3AED;margin-right:8px;vertical-align:middle;"></span>Lucous
+        <a href="${appUrl}" style="text-decoration:none;color:#1C1917;font-family:Poppins,'Segoe UI',Arial,sans-serif;font-weight:700;font-size:24px;letter-spacing:-0.5px;">
+          <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#C2410C,#F97316,#FDBA74);background-color:#EA580C;margin-right:8px;vertical-align:middle;"></span>Lucous
         </a>
       </td></tr>
-      <tr><td style="background:#FFFFFF;border:1px solid #E9E5F6;border-radius:20px;overflow:hidden;">
-        <div style="height:4px;background:linear-gradient(135deg,#6D28D9 0%,#8B5CF6 45%,#C084FC 100%);background-color:#7C3AED;"></div>
+      <tr><td style="background:#FFFFFF;border:1px solid #E7E5E4;border-radius:20px;overflow:hidden;">
+        <div style="height:4px;background:linear-gradient(135deg,#C2410C 0%,#F97316 45%,#FDBA74 100%);background-color:#EA580C;"></div>
         <div style="padding:32px 28px;">
           <h1 style="margin:0 0 16px 0;font-family:Poppins,'Segoe UI',Arial,sans-serif;font-weight:700;font-size:26px;line-height:1.2;letter-spacing:-0.5px;">${esc(heading)}</h1>
           <div style="font-size:15px;line-height:1.65;color:#333333;">${body}</div>
           ${
             cta
-              ? `<div style="margin-top:28px;"><a href="${esc(cta.url)}" style="display:inline-block;background:#6D28D9;color:#FFFFFF;text-decoration:none;padding:13px 26px;border-radius:999px;font-size:14px;font-weight:600;">${esc(cta.label)}</a></div>`
+              ? `<div style="margin-top:28px;"><a href="${esc(cta.url)}" style="display:inline-block;background:#C2410C;color:#FFFFFF;text-decoration:none;padding:13px 26px;border-radius:999px;font-size:14px;font-weight:600;">${esc(cta.label)}</a></div>`
               : ""
           }
         </div>
       </td></tr>
-      <tr><td style="padding:24px 8px;font-size:12px;line-height:1.6;color:#686380;">
+      <tr><td style="padding:24px 8px;font-size:12px;line-height:1.6;color:#57534E;">
         ${footerNote ? `<p style="margin:0 0 8px 0;">${footerNote}</p>` : ""}
-        <p style="margin:0;">© ${year} Lucous · Learning that feels like play. · <a href="${appUrl}" style="color:#686380;">${esc(appUrl.replace(/^https?:\/\//, ""))}</a></p>
+        <p style="margin:0;">© ${year} Lucous · Learning that feels like play. · <a href="${appUrl}" style="color:#57534E;">${esc(appUrl.replace(/^https?:\/\//, ""))}</a></p>
       </td></tr>
     </table>
   </td></tr>
@@ -70,8 +70,8 @@ export function otpEmail(code: string, purpose: "ENROLL" | "RESET_PASSWORD") {
     preheader: `Your code is ${code}. It expires in 10 minutes.`,
     heading: "Your verification code",
     body: `<p style="margin:0 0 16px 0;">Use this code to ${intent}:</p>
-      <div style="font-family:'SFMono-Regular',Consolas,monospace;font-size:34px;letter-spacing:10px;font-weight:700;background:#EDE9FE;color:#171329;border-radius:14px;padding:18px 0;text-align:center;">${esc(code)}</div>
-      <p style="margin:16px 0 0 0;color:#686380;">The code expires in 10 minutes. If you didn't request it, you can safely ignore this email.</p>`,
+      <div style="font-family:'SFMono-Regular',Consolas,monospace;font-size:34px;letter-spacing:10px;font-weight:700;background:#FFEDD5;color:#1C1917;border-radius:14px;padding:18px 0;text-align:center;">${esc(code)}</div>
+      <p style="margin:16px 0 0 0;color:#57534E;">The code expires in 10 minutes. If you didn't request it, you can safely ignore this email.</p>`,
     footerNote: "Lucous will never ask you to share this code with anyone.",
   });
   const text = `Your Lucous code is ${code}. Use it to ${intent}. It expires in 10 minutes. If you didn't request it, ignore this email.`;
@@ -92,11 +92,11 @@ export function passwordChangedEmail(name: string) {
 }
 
 function detailRows(rows: [string, string][]) {
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:20px 0;border:1px solid #E9E5F6;border-radius:14px;border-collapse:separate;">
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:20px 0;border:1px solid #E7E5E4;border-radius:14px;border-collapse:separate;">
     ${rows
       .map(
         ([k, v], i) =>
-          `<tr><td style="padding:12px 16px;font-size:13px;color:#686380;${i ? "border-top:1px solid #E9E5F6;" : ""}">${esc(k)}</td><td style="padding:12px 16px;font-size:14px;font-weight:600;text-align:right;${i ? "border-top:1px solid #E9E5F6;" : ""}">${esc(v)}</td></tr>`,
+          `<tr><td style="padding:12px 16px;font-size:13px;color:#57534E;${i ? "border-top:1px solid #E7E5E4;" : ""}">${esc(k)}</td><td style="padding:12px 16px;font-size:14px;font-weight:600;text-align:right;${i ? "border-top:1px solid #E7E5E4;" : ""}">${esc(v)}</td></tr>`,
       )
       .join("")}
   </table>`;
@@ -130,7 +130,7 @@ export function welcomeEmail({ name, email, password, learnerId, courseTitle }: 
           : `<p style="margin:0;">The course has been added to your existing Lucous account. Sign in with your usual password.</p>`
       }
       ${detailRows(rows)}
-      <p style="margin:0;color:#686380;font-size:13px;">Share your Learner ID with a parent or guardian so they can follow your progress.</p>`,
+      <p style="margin:0;color:#57534E;font-size:13px;">Share your Learner ID with a parent or guardian so they can follow your progress.</p>`,
     cta: { label: "Start learning", url: loginUrl },
     footerNote: password ? "For your security, please don't forward this email." : undefined,
   });
@@ -171,7 +171,7 @@ export function receiptEmail(r: ReceiptInput) {
         ["Order ID", r.orderId],
         ["Payment ID", r.paymentId],
       ])}
-      <p style="margin:0;color:#686380;font-size:13px;">You can download a printable invoice any time from My Account → Payments.</p>`,
+      <p style="margin:0;color:#57534E;font-size:13px;">You can download a printable invoice any time from My Account → Payments.</p>`,
     cta: { label: "Go to my courses", url: `${env.APP_URL}/lms/login` },
     footerNote: "Payments are securely processed by Razorpay.",
   });

@@ -34,29 +34,30 @@ export default async function MyCoursesPage() {
       ) : (
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {courses.map((c) => (
-            <article key={c.courseId} className="flex flex-col rounded-2xl border border-border bg-surface p-3 shadow-soft">
+            <article key={c.courseId} className="surface-pop flex flex-col p-2.5">
               <CourseThumbnail title={c.title} category={c.category} src={c.thumbnailUrl} />
-              <div className="flex flex-1 flex-col p-3 pt-4">
+              <div className="flex flex-1 flex-col px-2.5 pb-2.5 pt-4">
                 <div className="flex flex-wrap gap-2">
-                  <Badge variant="accent">{c.category}</Badge>
+                  <Badge variant="primary">{c.category}</Badge>
                   {c.completed && (
                     <Badge variant="success">
                       <CheckCircle2 /> Completed
                     </Badge>
                   )}
                 </div>
-                <h2 className="mt-3 text-2xl leading-tight">{c.title}</h2>
+                <h2 className="mt-3 text-base font-semibold leading-snug">{c.title}</h2>
                 <p className="mt-1 text-sm text-muted">
                   {c.teacherName} · {c.lessonCount} lessons
                 </p>
                 <div className="mt-4 flex items-center gap-3">
-                  <Progress value={c.progressPercent} className="flex-1" />
-                  <span className="text-sm tabular-nums text-muted">{c.progressPercent}%</span>
+                  <Progress value={c.progressPercent} className="flex-1" size="sm" />
+                  <span className="text-xs font-medium tabular-nums text-muted">{c.progressPercent}%</span>
                 </div>
                 {c.lastAccessedAt && (
                   <p className="mt-2 text-xs text-muted">Last opened {formatDate(c.lastAccessedAt, { day: "numeric", month: "short" })}</p>
                 )}
-                <Button asChild className="mt-5" variant={c.progressPercent > 0 ? "primary" : "gradient"}>
+                <div className="min-h-4 flex-1" />
+                <Button asChild block>
                   <Link href={`/lms/student/learn/${c.courseId}`}>
                     {c.completed ? "Review course" : c.progressPercent > 0 ? "Continue" : "Start course"} <ArrowRight />
                   </Link>

@@ -15,7 +15,7 @@ function TestCard({ t }: { t: StudentTestSummary }) {
   const href = t.inProgressAttemptId ? `/lms/student/test/${t.inProgressAttemptId}` : `/lms/student/learn/${t.courseId}?lesson=${t.lessonId}`;
   const overdue = t.dueDate && new Date(t.dueDate) < new Date() && !t.best;
   return (
-    <article className="flex flex-col rounded-3xl border border-border bg-surface p-5 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-lift">
+    <article className="flex flex-col rounded-2xl border border-border bg-surface p-5 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-lift">
       <div className="flex flex-wrap items-center gap-2">
         <Badge variant={t.kind === "exam" ? "primary" : "accent"}>{t.kind === "exam" ? "Test / Exam" : "Quiz"}</Badge>
         {t.inProgressAttemptId && <Badge variant="warning">In progress</Badge>}
@@ -32,7 +32,7 @@ function TestCard({ t }: { t: StudentTestSummary }) {
       <div className="mt-auto flex items-end justify-between gap-3 pt-5">
         <div>
           <p className="text-xs text-muted">Best score</p>
-          <p className="text-2xl font-bold text-primary">{t.best ? `${t.best.percent}%` : "—"}</p>
+          <p className="text-xl font-bold tabular-nums text-primary">{t.best ? `${t.best.percent}%` : "—"}</p>
         </div>
         <Button asChild size="sm">
           <Link href={href}>
@@ -56,13 +56,13 @@ export default async function StudentTestsPage() {
       {tests.length === 0 ? (
         <EmptyState icon={<FileQuestion />} title="No tests yet" description="Quizzes and tests your teachers add will appear here." />
       ) : (
-        <div className="flex flex-col gap-10">
+        <div className="flex flex-col gap-8">
           <section aria-labelledby="todo">
             <h2 id="todo" className="mb-4 text-lg font-bold">To do <span className="text-muted">({todo.length})</span></h2>
             {todo.length ? (
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{todo.map((t) => <TestCard key={t.quizId} t={t} />)}</div>
             ) : (
-              <p className="rounded-2xl border border-border bg-surface p-5 text-sm text-muted">You&rsquo;re all caught up. 🎉</p>
+              <p className="rounded-2xl border border-border bg-surface p-5 text-sm text-muted">You&rsquo;re all caught up.</p>
             )}
           </section>
           {done.length > 0 && (

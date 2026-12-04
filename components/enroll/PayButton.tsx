@@ -84,7 +84,7 @@ export function PayButton({ courseId, amountPaise, buyer, verificationToken, acc
       image: `${window.location.origin}/logo.png`,
       prefill: order.prefill,
       notes: { courseId },
-      theme: { color: "#7C3AED" },
+      theme: { color: "#EA580C" },
       retry: { enabled: true, max_count: 3 },
       modal: {
         confirm_close: true,

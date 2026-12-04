@@ -99,7 +99,7 @@ export function CoursePlayer({ data, assignment: initialAssignment, test }: Prop
   }, []);
 
   const celebrate = (xp: { gained: number; leveledUp: boolean } | null | undefined, badges?: Badge_[]) => {
-    if (xp?.gained) toast.success(`+${xp.gained} XP`, { description: xp.leveledUp ? "You levelled up! 🎉" : "Lesson complete." });
+    if (xp?.gained) toast.success(`+${xp.gained} XP`, { description: xp.leveledUp ? "You levelled up!" : "Lesson complete." });
     celebrateBadges(badges);
   };
 
@@ -237,14 +237,14 @@ export function CoursePlayer({ data, assignment: initialAssignment, test }: Prop
       <div className="flex flex-1">
         {/* ── Course map (left) ─────────────────────────────────────── */}
         {mapOpen && (
-          <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-[340px] shrink-0 overflow-y-auto border-r border-border bg-surface scrollbar-thin lg:block" aria-label="Course map">
+          <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-[320px] shrink-0 animate-fade-up overflow-y-auto border-r border-border bg-surface scrollbar-thin lg:block" aria-label="Course map">
             {map}
           </aside>
         )}
         {mobileMap && (
           <>
-            <div className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm lg:hidden" onClick={() => setMobileMap(false)} aria-hidden />
-            <aside className="fixed inset-y-0 left-0 z-50 w-[340px] max-w-[88vw] overflow-y-auto bg-surface shadow-lift lg:hidden" aria-label="Course map">
+            <div className="fixed inset-0 z-40 animate-in fade-in-0 bg-[rgb(28_25_23/0.45)] backdrop-blur-[3px] lg:hidden" onClick={() => setMobileMap(false)} aria-hidden />
+            <aside className="fixed inset-y-0 left-0 z-50 w-[320px] max-w-[88vw] animate-in slide-in-from-left duration-300 overflow-y-auto bg-surface shadow-pop lg:hidden" aria-label="Course map">
               <div className="flex items-center justify-between border-b border-border px-4 py-3">
                 <p className="font-semibold">Course map</p>
                 <Button variant="ghost" size="icon-sm" onClick={() => setMobileMap(false)} aria-label="Close course map">
@@ -258,7 +258,7 @@ export function CoursePlayer({ data, assignment: initialAssignment, test }: Prop
 
         {/* ── Content (right) ───────────────────────────────────────── */}
         <main id="main" className="min-w-0 flex-1">
-          <div className="mx-auto w-full max-w-[1080px] px-4 py-6 sm:px-6 lg:py-8">
+          <div className="mx-auto w-full max-w-[1040px] animate-fade-up px-4 py-5 sm:px-6 lg:py-6">
             <div className="mb-4 flex flex-wrap items-center gap-2 text-xs text-muted">
               <span>{data.modules.find((m) => m.id === current.moduleId)?.title}</span>
               <ChevronRight className="size-3" aria-hidden />
@@ -335,7 +335,7 @@ export function CoursePlayer({ data, assignment: initialAssignment, test }: Prop
               ))}
 
             {/* Lesson header + actions */}
-            <div className="mt-6 flex flex-col gap-4 rounded-3xl border border-border bg-surface p-5 shadow-card sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 shadow-card sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="primary">
@@ -348,7 +348,7 @@ export function CoursePlayer({ data, assignment: initialAssignment, test }: Prop
                     </Badge>
                   )}
                 </div>
-                <h1 className="mt-2 text-xl font-bold leading-tight sm:text-2xl">{current.title}</h1>
+                <h1 className="mt-1.5 text-xl font-semibold leading-tight tracking-[-0.01em]">{current.title}</h1>
               </div>
               <div className="flex flex-wrap gap-2">
                 <Button variant={isFlagged ? "soft" : "secondary"} onClick={() => void toggleReview()} aria-pressed={isFlagged}>
@@ -363,7 +363,7 @@ export function CoursePlayer({ data, assignment: initialAssignment, test }: Prop
             </div>
 
             {(current.summary || current.topics.length > 0) && (
-              <section className="mt-4 rounded-3xl border border-border bg-surface p-5 shadow-card" aria-labelledby="about-lesson">
+              <section className="mt-4 rounded-2xl border border-border bg-surface p-5 shadow-card" aria-labelledby="about-lesson">
                 <h2 id="about-lesson" className="text-base font-semibold">About this lesson</h2>
                 {current.summary && <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-muted">{current.summary}</p>}
                 {current.topics.length > 0 && (

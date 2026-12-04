@@ -31,25 +31,25 @@ export const GAME_TEMPLATE_HTML = String.raw`<!doctype html>
   ================================================================
 -->
 <style>
-  :root { --violet:#7C3AED; --violet-dark:#5B21B6; --soft:#F3EEFF; --ink:#171329; --muted:#686380; --line:#E9E5F6; --ok:#16A34A; --bad:#DC2626; }
+  :root { --brand:#EA580C; --brand-dark:#C2410C; --soft:#FFEDD5; --ink:#1C1917; --muted:#57534E; --line:#E7E5E4; --ok:#16A34A; --bad:#DC2626; }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
-  body { font-family: Poppins, "Segoe UI", system-ui, sans-serif; background: linear-gradient(160deg, #F8F7FD, #EDE9FE); color: var(--ink); display: flex; align-items: center; justify-content: center; }
+  body { font-family: Poppins, "Segoe UI", system-ui, sans-serif; background: linear-gradient(160deg, #FAFAF9, #FFEDD5); color: var(--ink); display: flex; align-items: center; justify-content: center; }
   .card { width: min(600px, 94vw); background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 28px; box-shadow: 0 24px 60px -24px rgba(91,33,182,.35); text-align: center; }
   h1 { margin: 0 0 6px; font-size: clamp(24px, 4vw, 32px); }
   p { margin: 0 0 18px; color: var(--muted); }
   .hud { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); margin-bottom: 12px; }
   .bar { height: 8px; background: var(--soft); border-radius: 99px; overflow: hidden; margin-bottom: 20px; }
-  .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--violet-dark), #A855F7); transition: width .25s linear; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--brand-dark), #22C55E); transition: width .25s linear; }
   .q { font-size: clamp(22px, 4.5vw, 32px); font-weight: 700; margin: 8px 0 22px; }
   .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   button { font: inherit; cursor: pointer; border-radius: 14px; border: 1.5px solid var(--line); background: #fff; padding: 14px; font-size: 18px; font-weight: 600; color: var(--ink); transition: transform .1s, border-color .15s, background .15s; }
-  button:hover { border-color: #C4B5FD; transform: translateY(-1px); }
+  button:hover { border-color: #FDBA74; transform: translateY(-1px); }
   button.right { background: #DCFCE7; border-color: var(--ok); }
   button.wrong { background: #FEE2E2; border-color: var(--bad); }
-  .primary { background: var(--violet); color: #fff; border-color: var(--violet); border-radius: 999px; padding: 14px 30px; font-size: 16px; }
-  .primary:hover { background: var(--violet-dark); }
-  .big { font-size: 64px; font-weight: 800; color: var(--violet); margin: 8px 0; }
+  .primary { background: var(--brand); color: #fff; border-color: var(--brand); border-radius: 999px; padding: 14px 30px; font-size: 16px; }
+  .primary:hover { background: var(--brand-dark); }
+  .big { font-size: 64px; font-weight: 800; color: var(--brand); margin: 8px 0; }
   .hidden { display: none; }
 </style>
 </head>

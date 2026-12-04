@@ -35,7 +35,7 @@ export function Separator({ className, vertical }: { className?: string; vertica
 }
 
 export function Container({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("mx-auto w-full max-w-content px-4 sm:px-6 lg:px-8", className)} {...props} />;
+  return <div className={cn("mx-auto w-full max-w-content px-5 sm:px-6 lg:px-8", className)} {...props} />;
 }
 
 type SectionHeadingProps = {
@@ -50,13 +50,13 @@ export function SectionHeading({ eyebrow, title, description, align = "left", cl
   return (
     <div className={cn("flex flex-col gap-3", align === "center" && "mx-auto items-center text-center", className)}>
       {eyebrow && (
-        <span className="inline-flex w-fit items-center gap-2 rounded-full border border-primary/15 bg-primary-soft/70 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
-          <span className="size-1.5 rounded-full bg-primary" aria-hidden />
+        <span className="t-eyebrow inline-flex w-fit items-center gap-2">
+          <span className="h-px w-6 bg-primary" aria-hidden />
           {eyebrow}
         </span>
       )}
-      <h2 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tightest sm:text-5xl">{title}</h2>
-      {description && <p className="max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{description}</p>}
+      <h2 className="t-h2 max-w-3xl">{title}</h2>
+      {description && <p className="t-lead max-w-2xl">{description}</p>}
     </div>
   );
 }
@@ -73,20 +73,20 @@ export function EmptyState({ icon, title, description, action, className }: Empt
   return (
     <div
       className={cn(
-        "relative isolate flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-dashed border-border bg-surface px-6 py-16 text-center",
+        "relative isolate flex animate-pop-in flex-col items-center justify-center overflow-hidden rounded-2xl border border-dashed border-border bg-surface px-6 py-12 text-center",
         className,
       )}
     >
       <div
         aria-hidden
-        className="absolute left-1/2 top-1/2 -z-10 size-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand opacity-[0.12] blur-3xl"
+        className="absolute left-1/2 top-1/2 -z-10 size-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand opacity-[0.08] blur-3xl"
       />
       {icon && (
-        <div className="mb-4 flex size-12 items-center justify-center rounded-2xl bg-surface-2 text-muted [&_svg]:size-5">
+        <div className="mb-4 flex size-11 items-center justify-center rounded-xl bg-primary-soft text-primary [&_svg]:size-5">
           {icon}
         </div>
       )}
-      <h3 className="font-serif text-2xl tracking-tight">{title}</h3>
+      <h3 className="text-base font-semibold">{title}</h3>
       {description && <p className="mt-2 max-w-sm text-sm text-muted">{description}</p>}
       {action && <div className="mt-6">{action}</div>}
     </div>
@@ -103,13 +103,13 @@ type StatCardProps = {
 
 export function StatCard({ label, value, hint, icon, className }: StatCardProps) {
   return (
-    <div className={cn("rounded-3xl border border-border bg-surface p-5 shadow-card", className)}>
+    <div className={cn("rounded-2xl border border-border bg-surface p-4 shadow-card transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-lift sm:p-5", className)}>
       <div className="flex items-center justify-between">
-        <p className="text-sm text-muted">{label}</p>
-        {icon && <span className="text-muted [&_svg]:size-4">{icon}</span>}
+        <p className="text-[13px] font-medium text-muted">{label}</p>
+        {icon && <span className="flex size-8 items-center justify-center rounded-lg bg-primary-soft text-primary [&_svg]:size-4">{icon}</span>}
       </div>
-      <p className="mt-3 font-serif text-4xl tracking-tight">{value}</p>
-      {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
+      <p className="mt-2 text-2xl font-bold tabular-nums tracking-tight">{value}</p>
+      {hint && <div className="mt-1 text-xs text-muted">{hint}</div>}
     </div>
   );
 }

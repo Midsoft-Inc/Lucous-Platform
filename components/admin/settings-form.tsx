@@ -40,11 +40,11 @@ export function SettingsForm({ initial }: { initial: SettingsValues }) {
     }
   }
 
-  const section = "rounded-3xl border border-border bg-surface p-6 shadow-card";
+  const section = "rounded-2xl border border-border bg-surface p-5 shadow-card sm:p-6";
   return (
     <form onSubmit={save} className="flex flex-col gap-6">
       <section className={section} aria-labelledby="s-contact">
-        <h2 id="s-contact" className="mb-5 text-2xl">Contact information</h2>
+        <h2 id="s-contact" className="t-section mb-4">Contact information</h2>
         <div className="grid gap-5 sm:grid-cols-2">
           <Field label="Contact email" htmlFor="s-email">
             <Input id="s-email" type="email" value={form.contactEmail} onChange={(e) => set("contactEmail", e.target.value)} />
@@ -64,14 +64,14 @@ export function SettingsForm({ initial }: { initial: SettingsValues }) {
       </section>
 
       <section className={section} aria-labelledby="s-learning">
-        <h2 id="s-learning" className="mb-5 text-2xl">Learning</h2>
+        <h2 id="s-learning" className="t-section mb-4">Learning</h2>
         <Field label="Weak-topic threshold (%)" htmlFor="s-threshold" hint="Topics with an average score below this appear in learners' Weak Topics panel.">
           <Input id="s-threshold" type="number" min={1} max={100} value={form.weakTopicThreshold} onChange={(e) => set("weakTopicThreshold", Number(e.target.value))} className="max-w-[160px]" />
         </Field>
       </section>
 
       <section className={section} aria-labelledby="s-legal">
-        <h2 id="s-legal" className="mb-2 text-2xl">Legal pages</h2>
+        <h2 id="s-legal" className="t-section mb-2">Legal pages</h2>
         <p className="mb-5 text-sm text-muted">Plain text. Separate paragraphs with a blank line; start a line with “## ” for a heading. Leave empty to use the default text.</p>
         <div className="flex flex-col gap-5">
           <Field label="Terms & Conditions" htmlFor="s-terms">

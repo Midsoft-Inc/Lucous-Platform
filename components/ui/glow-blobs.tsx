@@ -20,9 +20,9 @@ export function GlowBlobs({ className, variant = "hero" }: GlowBlobsProps) {
   }
   return (
     <div aria-hidden className={cn("pointer-events-none absolute inset-0 -z-10 overflow-hidden", className)}>
-      <div className="absolute -left-24 top-[-10%] size-[520px] rounded-full bg-[#6D28D9] opacity-[0.22] blur-[110px] animate-drift sm:size-[640px] dark:opacity-[0.16]" />
-      <div className="absolute right-[-10%] top-[10%] size-[480px] rounded-full bg-[#C084FC] opacity-[0.22] blur-[110px] animate-drift-slow sm:size-[600px] dark:opacity-[0.18]" />
-      <div className="absolute bottom-[-20%] left-1/3 size-[420px] rounded-full bg-[#8B5CF6] opacity-[0.18] blur-[110px] animate-drift dark:opacity-[0.10]" />
+      <div className="absolute -left-24 top-[-10%] size-[520px] rounded-full bg-[#F97316] opacity-[0.14] blur-[120px] animate-drift sm:size-[640px] dark:opacity-[0.10]" />
+      <div className="absolute right-[-10%] top-[10%] size-[480px] rounded-full bg-[#22C55E] opacity-[0.10] blur-[120px] animate-drift-slow sm:size-[600px] dark:opacity-[0.08]" />
+      <div className="absolute bottom-[-20%] left-1/3 size-[420px] rounded-full bg-[#FDBA74] opacity-[0.14] blur-[120px] animate-drift dark:opacity-[0.06]" />
     </div>
   );
 }

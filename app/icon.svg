@@ -7,5 +7,5 @@
     </linearGradient>
   </defs>
   <circle cx="32" cy="32" r="30" fill="url(#g)"/>
-  <circle cx="32" cy="32" r="12" fill="#F8F7FD"/>
+  <circle cx="32" cy="32" r="12" fill="#FAFAF9"/>
 </svg>

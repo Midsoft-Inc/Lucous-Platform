@@ -403,7 +403,7 @@ export function TestRunner({ attempt }: { attempt: AttemptView }) {
         </main>
 
         <aside className="hidden lg:block" aria-label="Question palette">
-          <div className="sticky top-24 rounded-3xl border border-border bg-surface p-5 shadow-card">
+          <div className="sticky top-24 rounded-2xl border border-border bg-surface p-5 shadow-card">
             <p className="mb-4 text-sm font-semibold">Question palette</p>
             {palette}
           </div>

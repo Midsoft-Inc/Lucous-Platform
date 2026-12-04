@@ -53,7 +53,7 @@ export function makeWorksheetPdf(title: string, subtitle: string, instructions: 
     if (y < 60) break;
   }
   // Brand accent bar
-  ops.unshift("0.486 0.227 0.929 rg 0 836 595 6 re f 0 0 0 rg");
+  ops.unshift("0.918 0.345 0.047 rg 0 836 595 6 re f 0 0 0 rg");
   const content = ops.join("\n");
 
   const objects = [

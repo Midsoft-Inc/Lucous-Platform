@@ -12,7 +12,7 @@ export default function LmsError({ error, reset }: { error: Error & { digest?: s
   }, [error]);
   return (
     <div className="mx-auto flex min-h-[60dvh] max-w-md flex-col items-center justify-center px-4 text-center">
-      <h1 className="font-serif text-4xl tracking-tight">This page hit a snag</h1>
+      <h1 className="t-page">This page hit a snag</h1>
       <p className="mt-3 text-muted">Something went wrong while loading. Your progress is safe — please try again.</p>
       {error.digest && <p className="mt-2 font-mono text-xs text-muted">Ref: {error.digest}</p>}
       <div className="mt-8 flex gap-3">

@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/input";
 import type { PlayerControl } from "./youtube-player";
 
 const COLORS = ["violet", "yellow", "green", "blue", "pink"] as const;
-const DOT: Record<string, string> = { violet: "bg-[#8B5CF6]", yellow: "bg-[#EAB308]", green: "bg-[#22C55E]", blue: "bg-[#0EA5E9]", pink: "bg-[#EC4899]" };
+const DOT: Record<string, string> = { violet: "bg-[#F97316]", yellow: "bg-[#EAB308]", green: "bg-[#22C55E]", blue: "bg-[#0EA5E9]", pink: "bg-[#EC4899]" };
 
 type Props = {
   courseId: string;
@@ -220,7 +220,7 @@ export function NotesPanel({ courseId, lessonId, lessonTitles, isVideo, control,
                     <textarea
                       value={editing.text}
                       onChange={(e) => setEditing({ id: n.id, text: e.target.value })}
-                      className="w-full resize-y rounded-lg border border-black/10 bg-white/70 p-2 text-sm text-[#171329] outline-none"
+                      className="w-full resize-y rounded-lg border border-black/10 bg-white/70 p-2 text-sm text-[#1C1917] outline-none"
                       rows={3}
                       autoFocus
                       aria-label="Edit note"

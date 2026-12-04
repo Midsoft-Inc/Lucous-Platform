@@ -31,12 +31,12 @@ export default async function AccountPage() {
         }
       />
 
-      <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-6">
         <ProfileCard name={user.name} email={user.email} phone={user.phone} learnerId={user.learnerId} avatarUrl={user.avatarUrl} />
         <InviteParentCard />
 
-        <section aria-labelledby="acc-courses" className="rounded-3xl border border-border bg-surface p-6 shadow-card">
-          <h2 id="acc-courses" className="text-2xl">Courses</h2>
+        <section aria-labelledby="acc-courses" className="rounded-2xl border border-border bg-surface p-5 shadow-card sm:p-6">
+          <h2 id="acc-courses" className="t-section">Courses</h2>
           {courses.length === 0 ? (
             <p className="mt-3 text-sm text-muted">You aren&rsquo;t enrolled in any courses yet.</p>
           ) : (
@@ -56,8 +56,8 @@ export default async function AccountPage() {
           )}
         </section>
 
-        <section aria-labelledby="acc-payments" className="rounded-3xl border border-border bg-surface p-6 shadow-card">
-          <h2 id="acc-payments" className="text-2xl">Payment history</h2>
+        <section aria-labelledby="acc-payments" className="rounded-2xl border border-border bg-surface p-5 shadow-card sm:p-6">
+          <h2 id="acc-payments" className="t-section">Payment history</h2>
           {payments.length === 0 ? (
             <EmptyState className="mt-4" icon={<Receipt />} title="No payments yet" />
           ) : (

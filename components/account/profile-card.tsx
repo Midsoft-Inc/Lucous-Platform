@@ -87,7 +87,7 @@ export function ProfileCard(props: Props) {
   const dirty = name !== props.name || `+91${phone.replace(/\D/g, "").slice(-10)}` !== props.phone;
 
   return (
-    <div className="rounded-3xl border border-border bg-surface p-6 shadow-card">
+    <div className="rounded-2xl border border-border bg-surface p-5 shadow-card sm:p-6">
       <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
         <div className="relative">
           <Avatar name={name} src={avatarUrl} size="xl" />
@@ -113,7 +113,7 @@ export function ProfileCard(props: Props) {
           />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="font-serif text-3xl leading-tight">{props.name}</p>
+          <p className="text-xl font-semibold leading-tight">{props.name}</p>
           <p className="text-sm text-muted">{props.email}</p>
           {props.learnerId && (
             <button

@@ -99,7 +99,7 @@ export function DetailsForm({ data, isAdmin, afterDeleteHref }: Props) {
   }
 
   return (
-    <form onSubmit={save} className="grid gap-8 lg:grid-cols-[1fr_320px]">
+    <form onSubmit={save} className="grid gap-6 lg:grid-cols-[1fr_320px]">
       <div className="flex flex-col gap-5">
         <Field label="Title" htmlFor="c-title" required>
           <Input id="c-title" value={form.title} onChange={(e) => set("title", e.target.value)} />

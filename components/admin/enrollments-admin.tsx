@@ -36,7 +36,7 @@ export function EnrollmentsTable({ rows }: { rows: AdminEnrollmentRow[] }) {
   };
   if (rows.length === 0) return <EmptyState icon={<GraduationCap />} title="No enrolments found" />;
   return (
-    <div className="rounded-3xl border border-border bg-surface p-5 shadow-card">
+    <div className="rounded-2xl border border-border bg-surface p-5 shadow-card">
       <Table>
         <THead>
           <tr>

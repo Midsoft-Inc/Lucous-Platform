@@ -146,7 +146,7 @@ export function EnrollStepper({ courseId, courseTitle, amountPaise, initial }: P
   const canVisit = (s: Step) => s === 0 || (s === 1 && otpSentTo !== null) || (s >= 2 && verified && (s === 2 || accepted));
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-6">
       <ol className="grid grid-cols-4 gap-2" aria-label="Enrolment steps">
         {STEPS.map((label, i) => {
           const s = i as Step;
@@ -161,7 +161,7 @@ export function EnrollStepper({ courseId, courseTitle, amountPaise, initial }: P
                 aria-current={active ? "step" : undefined}
                 className="flex w-full flex-col gap-2 text-left disabled:cursor-default"
               >
-                <span className={cn("h-1 rounded-full transition-colors", done || active ? "bg-brand" : "bg-text/10")} />
+                <span className={cn("h-1.5 rounded-full transition-colors duration-300", done ? "bg-success" : active ? "bg-primary" : "bg-text/10")} />
                 <span className={cn("flex items-center gap-1.5 text-xs", active ? "font-medium text-text" : "text-muted")}>
                   {done && <Check className="size-3 text-success" aria-hidden />}
                   <span className="hidden sm:inline">{label}</span>
@@ -183,7 +183,7 @@ export function EnrollStepper({ courseId, courseTitle, amountPaise, initial }: P
         >
           {step === 0 && (
             <form onSubmit={submitDetails} noValidate className="flex flex-col gap-5">
-              <h2 className="text-3xl">Your details</h2>
+              <h2 className="text-xl font-semibold">Your details</h2>
               <Field label="Full name" htmlFor="en-name" required error={errors.name}>
                 <Input
                   id="en-name"
@@ -231,7 +231,7 @@ export function EnrollStepper({ courseId, courseTitle, amountPaise, initial }: P
 
           {step === 1 && (
             <div className="flex flex-col gap-5">
-              <h2 className="text-3xl">Verify your email</h2>
+              <h2 className="text-xl font-semibold">Verify your email</h2>
               <div className="flex items-start gap-3 rounded-2xl bg-accent-soft/60 p-4 text-sm">
                 <MailCheck className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden />
                 <p className="flex-1">
@@ -277,7 +277,7 @@ export function EnrollStepper({ courseId, courseTitle, amountPaise, initial }: P
 
           {step === 2 && (
             <div className="flex flex-col gap-6">
-              <h2 className="text-3xl">Terms &amp; Conditions</h2>
+              <h2 className="text-xl font-semibold">Terms &amp; Conditions</h2>
               <p className="text-sm leading-relaxed text-muted">
                 Please review our{" "}
                 <Link href="/terms" target="_blank" rel="noopener" className="font-medium text-text underline underline-offset-2">
@@ -308,7 +308,7 @@ export function EnrollStepper({ courseId, courseTitle, amountPaise, initial }: P
 
           {step === 3 && token && (
             <div className="flex flex-col gap-6">
-              <h2 className="text-3xl">Review &amp; pay</h2>
+              <h2 className="text-xl font-semibold">Review &amp; pay</h2>
               <dl className="divide-y divide-border rounded-2xl border border-border bg-surface text-sm">
                 {[
                   ["Course", courseTitle],

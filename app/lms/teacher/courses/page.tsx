@@ -24,20 +24,21 @@ export default async function TeacherCoursesPage() {
       ) : (
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {courses.map((c) => (
-            <article key={c.id} className="flex flex-col rounded-2xl border border-border bg-surface p-3 shadow-soft">
+            <article key={c.id} className="surface-pop flex flex-col p-2.5">
               <CourseThumbnail title={c.title} category={c.category} src={c.thumbnailUrl} />
-              <div className="flex flex-1 flex-col p-3 pt-4">
+              <div className="flex flex-1 flex-col px-2.5 pb-2.5 pt-4">
                 <div className="flex flex-wrap gap-2">
                   {c.status === "PUBLISHED" ? <Badge variant="success">Published</Badge> : <Badge>Draft</Badge>}
                   <Badge variant="outline">
                     <Users /> {c.students}
                   </Badge>
                 </div>
-                <h2 className="mt-3 text-2xl leading-tight">{c.title}</h2>
+                <h2 className="mt-3 text-base font-semibold leading-snug">{c.title}</h2>
                 <p className="mt-1 text-sm text-muted">
                   {c.lessonCount} lessons · {c.price ? formatINR(c.discountPrice ?? c.price) : "Free"}
                 </p>
-                <Button asChild variant="secondary" className="mt-5">
+                <div className="min-h-4 flex-1" />
+                <Button asChild variant="secondary" block>
                   <Link href={`/lms/teacher/courses/${c.id}`}>
                     <Pencil /> Open builder
                   </Link>

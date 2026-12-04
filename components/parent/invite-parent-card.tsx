@@ -33,13 +33,13 @@ export function InviteParentCard() {
   }
 
   return (
-    <section aria-labelledby="invite-parent" className="rounded-3xl border border-border bg-surface p-6 shadow-card">
+    <section aria-labelledby="invite-parent" className="rounded-2xl border border-border bg-surface p-5 shadow-card sm:p-6">
       <div className="flex items-start gap-4">
         <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-accent-soft text-accent">
           <HeartHandshake className="size-5" aria-hidden />
         </span>
         <div className="min-w-0 flex-1">
-          <h2 id="invite-parent" className="text-2xl">Invite a parent</h2>
+          <h2 id="invite-parent" className="t-section">Invite a parent</h2>
           <p className="mt-1 text-sm text-muted">
             Create a one-time code so a parent or guardian can follow your progress (read-only). Codes last 7 days.
           </p>

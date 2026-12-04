@@ -41,7 +41,7 @@ export function CourseFilters({ categories }: { categories: string[] }) {
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search courses"
           aria-label="Search courses"
-          className="rounded-full pl-11 pr-11"
+          className="h-12 pl-11 pr-11 shadow-card"
         />
         {q && (
           <button
@@ -64,8 +64,8 @@ export function CourseFilters({ categories }: { categories: string[] }) {
               onClick={() => push({ category: c })}
               aria-pressed={active}
               className={cn(
-                "rounded-full border px-4 py-1.5 text-sm transition-colors",
-                active ? "border-ink bg-ink text-ink-fg" : "border-border bg-surface text-muted hover:border-text/20 hover:text-text",
+                "h-9 rounded-lg border px-3.5 text-[13px] font-medium transition-colors",
+                active ? "border-primary bg-primary text-white shadow-soft" : "border-border bg-surface text-muted hover:border-primary/30 hover:text-text",
               )}
             >
               {c || "All"}

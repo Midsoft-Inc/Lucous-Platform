@@ -32,11 +32,11 @@ export function AssignmentCard({ assignment: a, onChange, compact }: Props) {
   const graded = a.status === "graded";
 
   return (
-    <article className="rounded-3xl border border-border bg-surface p-5 shadow-card sm:p-6">
+    <article className="rounded-2xl border border-border bg-surface p-5 shadow-card sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           {!compact && <p className="text-xs uppercase tracking-widest text-muted">{a.courseTitle}</p>}
-          <h3 className="mt-1 text-2xl leading-tight">{a.title}</h3>
+          <h3 className="mt-1 text-base font-semibold leading-snug">{a.title}</h3>
         </div>
         <div className="flex flex-wrap gap-2">
           {a.status === "pending" && (a.overdue ? <Badge variant="danger">Overdue</Badge> : <Badge variant="warning">Pending</Badge>)}
@@ -87,7 +87,7 @@ export function AssignmentCard({ assignment: a, onChange, compact }: Props) {
       {graded && a.latest && (
         <div className="mt-5 rounded-2xl bg-success-soft/60 p-4">
           <p className="text-sm text-muted">Your marks</p>
-          <p className="mt-1 font-serif text-4xl tabular-nums">
+          <p className="mt-1 text-2xl font-bold tabular-nums">
             {a.latest.marks ?? "—"}
             <span className="text-xl text-muted"> / {a.maxMarks}</span>
           </p>

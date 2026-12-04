@@ -25,7 +25,7 @@ export default async function AdminCoursesPage() {
       {courses.length === 0 ? (
         <EmptyState title="No courses yet" />
       ) : (
-        <div className="rounded-3xl border border-border bg-surface p-5 shadow-card">
+        <div className="rounded-2xl border border-border bg-surface p-5 shadow-card">
           <Table>
             <THead>
               <tr>

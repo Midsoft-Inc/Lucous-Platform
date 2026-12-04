@@ -2,9 +2,10 @@
 
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { Apple, Banana, Cherry, Citrus, Footprints, Grape, PartyPopper, Sparkles, X } from "lucide-react";
 import { getActivity } from "@/lib/activities";
 import { cn } from "@/lib/utils";
-import { GameShell, Prompt, SimShell, numberChoices, pick, rand, type ActivityProps, type RoundProps } from "./kit";
+import { GameShell, Prompt, SimShell, ThingIcon, numberChoices, pick, rand, type ActivityProps, type RoundProps, type Thing } from "./kit";
 
 // ── Simulation: Frog Number Line ──────────────────────────────────────
 export function NumberLineHop({ onComplete }: ActivityProps) {
@@ -17,7 +18,7 @@ export function NumberLineHop({ onComplete }: ActivityProps) {
   return (
     <SimShell
       meta={meta}
-      emoji="🐸"
+      icon={Footprints}
       onComplete={onComplete}
       goals={[
         { id: "nine", label: "Hop forward to land on 9" },
@@ -47,12 +48,12 @@ export function NumberLineHop({ onComplete }: ActivityProps) {
         const sum = hops === 0 ? `${pos}` : hops > 0 ? `${start} + ${hops} = ${pos}` : `${start} − ${-hops} = ${pos}`;
         return (
           <div className="flex flex-1 flex-col items-center justify-center gap-6">
-            <motion.p key={sum} initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="rounded-2xl bg-white px-8 py-3 text-4xl font-bold tabular-nums text-[#6D28D9] shadow-sm" role="status">
+            <motion.p key={sum} initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="rounded-2xl bg-white px-8 py-3 text-4xl font-bold tabular-nums text-[#C2410C] shadow-sm" role="status">
               {sum}
             </motion.p>
             <div className="w-full overflow-x-auto pb-2">
               <div className="relative mx-auto min-w-[560px] max-w-3xl px-4 pt-16">
-                <div className="absolute inset-x-4 top-[86px] h-1.5 rounded-full bg-[#7C3AED]" aria-hidden />
+                <div className="absolute inset-x-4 top-[86px] h-1.5 rounded-full bg-[#EA580C]" aria-hidden />
                 <div className="relative grid grid-cols-11">
                   {Array.from({ length: 11 }, (_, n) => (
                     <div key={n} className="relative flex flex-col items-center">
@@ -63,17 +64,17 @@ export function NumberLineHop({ onComplete }: ActivityProps) {
                           initial={{ y: 0 }}
                           animate={{ y: [0, -36, 0] }}
                           transition={{ duration: 0.45 }}
-                          className="absolute -top-14 text-4xl"
+                          className="absolute -top-14 flex size-11 items-center justify-center rounded-full bg-[#16A34A] text-white shadow-md"
                           aria-hidden
                         >
-                          🐸
+                          <Footprints className="size-6" />
                         </motion.span>
                       )}
-                      <span className="mt-1 h-5 w-1 rounded bg-[#4C1D95]" aria-hidden />
+                      <span className="mt-1 h-5 w-1 rounded bg-[#9A3412]" aria-hidden />
                       <button
                         type="button"
                         onClick={() => place(n)}
-                        className={cn("mt-2 flex size-10 items-center justify-center rounded-full text-lg font-bold transition", pos === n ? "bg-[#7C3AED] text-white" : "bg-white hover:bg-[#EDE9FE]")}
+                        className={cn("mt-2 flex size-10 items-center justify-center rounded-full text-lg font-bold transition", pos === n ? "bg-[#EA580C] text-white" : "bg-white hover:bg-[#FFEDD5]")}
                         aria-label={`Put the frog on ${n}`}
                       >
                         {n}
@@ -100,8 +101,14 @@ export function NumberLineHop({ onComplete }: ActivityProps) {
 }
 
 // ── Game: Balloon Pop Sums ────────────────────────────────────────────
-const FRUITS = ["🍎", "🍌", "🍓", "🥭", "🍐", "🍇"];
-const BALLOON_COLORS = ["#8B5CF6", "#EC4899", "#F59E0B", "#22C55E"];
+const FRUITS: Thing[] = [
+  { icon: Apple, name: "apples", color: "#DC2626" },
+  { icon: Banana, name: "bananas", color: "#CA8A04" },
+  { icon: Cherry, name: "cherries", color: "#BE123C" },
+  { icon: Grape, name: "grapes", color: "#7E22CE" },
+  { icon: Citrus, name: "oranges", color: "#EA580C" },
+];
+const BALLOON_COLORS = ["#F97316", "#16A34A", "#F59E0B", "#0EA5E9"];
 
 function BalloonRound({ round, answer }: RoundProps) {
   const q = useMemo(() => {
@@ -125,25 +132,29 @@ function BalloonRound({ round, answer }: RoundProps) {
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-5">
       <Prompt say={`What is ${say}?`}>
-        <span className="text-4xl tabular-nums text-[#6D28D9] sm:text-5xl">
+        <span className="text-4xl tabular-nums text-[#C2410C] sm:text-5xl">
           {q.a} {q.add ? "+" : "−"} {q.b} = ?
         </span>
       </Prompt>
-      <div className="flex flex-wrap items-center justify-center gap-3 rounded-3xl bg-white/80 px-5 py-4 text-3xl shadow-sm">
+      <div className="flex flex-wrap items-center justify-center gap-3 rounded-3xl bg-white/80 px-5 py-4 shadow-sm">
         <span className="flex flex-wrap gap-1">
           {Array.from({ length: q.a }, (_, i) => (
-            <span key={i} className={cn(!q.add && i >= q.a - q.b && "relative opacity-40")}>
-              {q.fruit}
-              {!q.add && i >= q.a - q.b && <span className="absolute inset-0 flex items-center justify-center text-2xl text-[#DC2626]">✕</span>}
+            <span key={i} className={cn("relative", !q.add && i >= q.a - q.b && "opacity-40")}>
+              <ThingIcon thing={q.fruit} className="size-8" />
+              {!q.add && i >= q.a - q.b && (
+                <span className="absolute inset-0 flex items-center justify-center text-[#DC2626]">
+                  <X className="size-8" strokeWidth={3} aria-label="taken away" />
+                </span>
+              )}
             </span>
           ))}
         </span>
         {q.add && (
           <>
-            <span className="font-bold text-[#7C3AED]">+</span>
+            <span className="font-bold text-[#EA580C]">+</span>
             <span className="flex flex-wrap gap-1">
               {Array.from({ length: q.b }, (_, i) => (
-                <span key={i}>{q.fruit}</span>
+                <ThingIcon key={i} thing={q.fruit} className="size-8" />
               ))}
             </span>
           </>
@@ -172,8 +183,8 @@ function BalloonRound({ round, answer }: RoundProps) {
                 <span className="h-10 w-px bg-[#6B7280]" aria-hidden />
               </motion.button>
             ) : (
-              <motion.span initial={{ scale: 0.5, opacity: 1 }} animate={{ scale: 1.4, opacity: 0 }} transition={{ duration: 0.6 }} className="flex h-[136px] w-20 items-center justify-center text-5xl" aria-hidden>
-                💥
+              <motion.span initial={{ scale: 0.5, opacity: 1 }} animate={{ scale: 1.4, opacity: 0 }} transition={{ duration: 0.6 }} className="flex h-[136px] w-20 items-center justify-center text-[#F59E0B]" aria-hidden>
+                <Sparkles className="size-14" />
               </motion.span>
             )}
           </AnimatePresence>
@@ -185,7 +196,7 @@ function BalloonRound({ round, answer }: RoundProps) {
 
 export function BalloonPop({ onScore }: ActivityProps) {
   return (
-    <GameShell meta={getActivity("balloon-pop")!} emoji="🎈" onScore={onScore}>
+    <GameShell meta={getActivity("balloon-pop")!} icon={PartyPopper} onScore={onScore}>
       {(ctx) => <BalloonRound round={ctx.round} answer={ctx.answer} />}
     </GameShell>
   );

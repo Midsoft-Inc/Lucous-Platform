@@ -29,23 +29,23 @@ export const SIMULATION_TEMPLATE_HTML = String.raw`<!doctype html>
   ================================================================
 -->
 <style>
-  :root { --violet:#7C3AED; --violet-dark:#5B21B6; --soft:#F3EEFF; --ink:#171329; --muted:#686380; --line:#E9E5F6; }
+  :root { --brand:#EA580C; --brand-dark:#C2410C; --soft:#FFEDD5; --ink:#1C1917; --muted:#57534E; --line:#E7E5E4; }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
-  body { font-family: Poppins, "Segoe UI", system-ui, sans-serif; background: #F8F7FD; color: var(--ink); display: flex; flex-direction: column; }
+  body { font-family: Poppins, "Segoe UI", system-ui, sans-serif; background: #FAFAF9; color: var(--ink); display: flex; flex-direction: column; }
   header { padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   header h1 { margin: 0; font-size: 20px; }
-  .pill { background: var(--soft); color: var(--violet-dark); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
+  .pill { background: var(--soft); color: var(--brand-dark); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
   .wrap { flex: 1; display: grid; grid-template-columns: 1fr 280px; gap: 14px; padding: 0 18px 18px; min-height: 0; }
   @media (max-width: 720px) { .wrap { grid-template-columns: 1fr; } }
   canvas { width: 100%; height: 100%; min-height: 260px; background: linear-gradient(#FFFFFF, #F3EEFF); border: 1px solid var(--line); border-radius: 18px; }
   .panel { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
   label { font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; }
   label b { color: var(--ink); }
-  input[type=range] { width: 100%; accent-color: var(--violet); }
-  button { font: inherit; cursor: pointer; border: 0; border-radius: 999px; padding: 12px; font-weight: 600; background: var(--violet); color: #fff; }
-  button:hover { background: var(--violet-dark); }
-  button.ghost { background: var(--soft); color: var(--violet-dark); }
+  input[type=range] { width: 100%; accent-color: var(--brand); }
+  button { font: inherit; cursor: pointer; border: 0; border-radius: 999px; padding: 12px; font-weight: 600; background: var(--brand); color: #fff; }
+  button:hover { background: var(--brand-dark); }
+  button.ghost { background: var(--soft); color: var(--brand-dark); }
   .stat { font-size: 13px; color: var(--muted); line-height: 1.7; }
   .stat b { color: var(--ink); }
   .hint { font-size: 12px; color: var(--muted); }
@@ -90,16 +90,16 @@ export const SIMULATION_TEMPLATE_HTML = String.raw`<!doctype html>
   function draw(path) {
     var w = canvas.width, h = canvas.height, dpr = devicePixelRatio, ground = h - 30 * dpr;
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = "#E9E5F6"; ctx.fillRect(0, ground, w, h - ground);
+    ctx.fillStyle = "#E7E5E4"; ctx.fillRect(0, ground, w, h - ground);
     // flag
     var fx = 30 * dpr + target * SCALE * dpr;
-    ctx.fillStyle = "#5B21B6"; ctx.fillRect(fx, ground - 40 * dpr, 3 * dpr, 40 * dpr);
-    ctx.fillStyle = "#A855F7"; ctx.beginPath(); ctx.moveTo(fx + 3 * dpr, ground - 40 * dpr); ctx.lineTo(fx + 25 * dpr, ground - 32 * dpr); ctx.lineTo(fx + 3 * dpr, ground - 24 * dpr); ctx.fill();
+    ctx.fillStyle = "#C2410C"; ctx.fillRect(fx, ground - 40 * dpr, 3 * dpr, 40 * dpr);
+    ctx.fillStyle = "#22C55E"; ctx.beginPath(); ctx.moveTo(fx + 3 * dpr, ground - 40 * dpr); ctx.lineTo(fx + 25 * dpr, ground - 32 * dpr); ctx.lineTo(fx + 3 * dpr, ground - 24 * dpr); ctx.fill();
     // path
-    ctx.strokeStyle = "#7C3AED"; ctx.lineWidth = 2.5 * dpr; ctx.beginPath();
+    ctx.strokeStyle = "#EA580C"; ctx.lineWidth = 2.5 * dpr; ctx.beginPath();
     path.forEach(function (p, i) { var x = 30 * dpr + p[0] * SCALE * dpr, y = ground - p[1] * SCALE * dpr; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
     ctx.stroke();
-    if (path.length) { var last = path[path.length - 1]; ctx.fillStyle = "#7C3AED"; ctx.beginPath(); ctx.arc(30 * dpr + last[0] * SCALE * dpr, ground - last[1] * SCALE * dpr, 6 * dpr, 0, 7); ctx.fill(); }
+    if (path.length) { var last = path[path.length - 1]; ctx.fillStyle = "#EA580C"; ctx.beginPath(); ctx.arc(30 * dpr + last[0] * SCALE * dpr, ground - last[1] * SCALE * dpr, 6 * dpr, 0, 7); ctx.fill(); }
   }
 
   function launch() {

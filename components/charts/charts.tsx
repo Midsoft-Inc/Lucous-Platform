@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils";
  */
 function useChartTheme() {
   const { resolvedTheme } = useTheme();
-  const [t, setT] = useState({ c1: "#7C3AED", c2: "#0891B2", grid: "#E9E5F6", muted: "#686380", surface: "#FFFFFF" });
+  const [t, setT] = useState({ c1: "#EA580C", c2: "#0891B2", grid: "#E7E5E4", muted: "#57534E", surface: "#FFFFFF" });
   useEffect(() => {
     const css = getComputedStyle(document.documentElement);
     const rgb = (name: string) => `rgb(${css.getPropertyValue(name).trim().split(/\s+/).join(",")})`;
@@ -52,7 +52,7 @@ export function ChartCard({ title, description, data, format = String, valueLabe
   const [table, setTable] = useState(false);
   const hasData = data.some((d) => d.value != null && d.value !== 0);
   return (
-    <section className={cn("rounded-3xl border border-border bg-surface p-5 shadow-card", className)} aria-label={title}>
+    <section className={cn("rounded-2xl border border-border bg-surface p-5 shadow-card", className)} aria-label={title}>
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
           <h3 className="font-sans text-base font-medium">{title}</h3>

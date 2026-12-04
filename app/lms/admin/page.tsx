@@ -21,7 +21,7 @@ export default async function AdminHome() {
       {t.pendingPayments > 0 && (
         <Link
           href="/lms/admin/payments?status=created"
-          className="mb-6 flex items-center gap-3 rounded-2xl border border-warning/40 bg-warning-soft/60 px-5 py-4 text-sm hover:bg-warning-soft"
+          className="mb-6 flex animate-fade-up items-center gap-3 rounded-xl border border-warning/40 bg-warning-soft/60 px-4 py-3 text-sm transition-colors hover:bg-warning-soft"
         >
           <AlertTriangle className="size-5 shrink-0 text-warning" aria-hidden />
           <span>
@@ -29,7 +29,7 @@ export default async function AdminHome() {
           </span>
         </Link>
       )}
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-5">
         <StatCard label="Total revenue" value={formatINR(t.revenue)} icon={<IndianRupee />} hint={`${formatINR(t.revenue30)} in the last 30 days`} />
         <StatCard label="Active students" value={t.students.toLocaleString("en-IN")} icon={<Users />} />
         <StatCard label="Active users (7 days)" value={t.activeUsers7.toLocaleString("en-IN")} icon={<Activity />} />

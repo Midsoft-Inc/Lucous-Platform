@@ -34,37 +34,37 @@ const COLUMNS = [
 
 export function Footer({ contactEmail, contactPhone, address }: FooterProps) {
   return (
-    <footer className="mt-24">
-      <div className="border-t border-border bg-surface/60">
-        <Container className="grid gap-12 py-16 md:grid-cols-[1.5fr_repeat(3,1fr)]">
-          <div className="flex flex-col gap-5">
+    <footer className="mt-20 border-t border-border bg-surface">
+      <div>
+        <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_repeat(3,1fr)] lg:gap-12">
+          <div className="flex flex-col gap-4 sm:col-span-2 lg:col-span-1">
             <Logo />
-            <p lang="hi" className="font-hindi text-xl font-bold leading-tight text-primary">
+            <p lang="hi" className="font-hindi text-lg font-bold leading-tight text-primary">
               खेलेगा इंडिया, तो सीखेगा इंडिया
             </p>
             <p className="max-w-xs text-sm leading-relaxed text-muted">
               India&rsquo;s gamified learning platform. Videos, simulations, games and progress you can see, made in India.
             </p>
-            <ul className="flex flex-col gap-3 text-sm text-muted">
-              <li className="flex items-center gap-3">
-                <span className="flex size-8 items-center justify-center rounded-xl bg-primary-soft text-primary">
-                  <Mail className="size-4" aria-hidden />
+            <ul className="mt-1 flex flex-col gap-2.5 text-sm text-muted">
+              <li className="flex items-center gap-2.5">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
+                  <Mail className="size-3.5" aria-hidden />
                 </span>
                 <a href={`mailto:${contactEmail}`} className="hover:text-text">
                   {contactEmail}
                 </a>
               </li>
-              <li className="flex items-center gap-3">
-                <span className="flex size-8 items-center justify-center rounded-xl bg-primary-soft text-primary">
-                  <Phone className="size-4" aria-hidden />
+              <li className="flex items-center gap-2.5">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
+                  <Phone className="size-3.5" aria-hidden />
                 </span>
                 <a href={`tel:${contactPhone.replace(/\s/g, "")}`} className="hover:text-text">
                   {contactPhone}
                 </a>
               </li>
-              <li className="flex items-center gap-3">
-                <span className="flex size-8 items-center justify-center rounded-xl bg-primary-soft text-primary">
-                  <MapPin className="size-4" aria-hidden />
+              <li className="flex items-center gap-2.5">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
+                  <MapPin className="size-3.5" aria-hidden />
                 </span>
                 {address}
               </li>
@@ -72,8 +72,8 @@ export function Footer({ contactEmail, contactPhone, address }: FooterProps) {
           </div>
           {COLUMNS.map((col) => (
             <nav key={col.title} aria-label={col.title}>
-              <h2 className="text-sm font-bold uppercase tracking-widest text-text">{col.title}</h2>
-              <ul className="mt-5 flex flex-col gap-3">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-text">{col.title}</h2>
+              <ul className="mt-4 flex flex-col gap-2.5">
                 {col.links.map((l) => (
                   <li key={l.label}>
                     <Link href={l.href} className="text-sm text-muted transition-colors hover:text-primary">
@@ -85,8 +85,8 @@ export function Footer({ contactEmail, contactPhone, address }: FooterProps) {
             </nav>
           ))}
         </Container>
-        <Container className="flex flex-col gap-3 border-t border-border py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Lucous. All rights reserved. Made with 💜 in India.</p>
+        <Container className="flex flex-col gap-2 border-t border-border py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Lucous. All rights reserved. Made in India.</p>
           <p className="inline-flex items-center gap-1.5">
             <ShieldCheck className="size-4 text-success" aria-hidden /> Payments secured by Razorpay
           </p>

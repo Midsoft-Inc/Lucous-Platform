@@ -31,7 +31,7 @@ export function AnalyticsView({ data }: { data: TeacherAnalytics }) {
           <SimpleBars horizontal data={data.hardestTopics.map((t) => ({ label: t.topic, value: t.average, hint: `${t.courseTitle} · ${t.samples} scores` }))} format={pct} valueLabel="Average" domain={[0, 100]} />
         </ChartCard>
       </div>
-      <section className="rounded-3xl border border-border bg-surface p-5 shadow-card" aria-labelledby="per-course">
+      <section className="rounded-2xl border border-border bg-surface p-5 shadow-card" aria-labelledby="per-course">
         <h2 id="per-course" className="mb-4 font-sans text-base font-medium">By course</h2>
         <Table>
           <THead>

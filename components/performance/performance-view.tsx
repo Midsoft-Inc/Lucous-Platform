@@ -27,7 +27,7 @@ export function PerformanceView({ data, reviseHref, showGamification = true }: P
   }
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-6">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <StatCard label="Average score" value={totals.averageScore != null ? pct(totals.averageScore) : "—"} icon={<Target />} hint="Tests, games and graded work" />
         <StatCard label="Lessons completed" value={totals.lessonsCompleted} icon={<BookOpenCheck />} />
@@ -37,7 +37,7 @@ export function PerformanceView({ data, reviseHref, showGamification = true }: P
       </div>
 
       {showGamification && (
-        <section aria-labelledby="perf-gam" className="rounded-3xl border border-border bg-surface p-6 shadow-card">
+        <section aria-labelledby="perf-gam" className="rounded-2xl border border-border bg-surface p-5 shadow-card sm:p-6">
           <h2 id="perf-gam" className="sr-only">Level, streak and badges</h2>
           <div className="grid gap-6 sm:grid-cols-[auto_1fr_auto] sm:items-center">
             <LevelRing xp={totals.xp} />
@@ -58,9 +58,9 @@ export function PerformanceView({ data, reviseHref, showGamification = true }: P
       )}
 
       {/* Weak topics */}
-      <section aria-labelledby="weak" className="rounded-3xl border border-border bg-surface p-6 shadow-card">
+      <section aria-labelledby="weak" className="rounded-2xl border border-border bg-surface p-5 shadow-card sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="weak" className="text-2xl">Weak topics</h2>
+          <h2 id="weak" className="t-section">Weak topics</h2>
           <p className="text-sm text-muted">Topics averaging below {threshold}%</p>
         </div>
         {data.weakTopics.length === 0 ? (
@@ -138,7 +138,7 @@ export function PerformanceView({ data, reviseHref, showGamification = true }: P
 
       {/* Breakdown: course → level → lesson */}
       <section aria-labelledby="breakdown" className="flex flex-col gap-4">
-        <h2 id="breakdown" className="text-2xl">Breakdown</h2>
+        <h2 id="breakdown" className="t-section">Breakdown</h2>
         {data.courses.map((c) => (
           <details key={c.courseId} className="group rounded-2xl border border-border bg-surface shadow-soft" open={data.courses.length === 1}>
             <summary className="flex cursor-pointer list-none flex-wrap items-center gap-4 p-5 [&::-webkit-details-marker]:hidden">

@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
+import { Layers, TrainFront } from "lucide-react";
 import { getActivity } from "@/lib/activities";
 import { ChoiceButton, GameShell, NUMBER_NAMES, Prompt, SimShell, numberChoices, rand, shuffle, useChoice, type ActivityProps, type RoundProps } from "./kit";
 
@@ -30,7 +31,7 @@ export function TensAndOnes({ onComplete }: ActivityProps) {
   return (
     <SimShell
       meta={meta}
-      emoji="🪵"
+      icon={Layers}
       onComplete={onComplete}
       goals={[
         { id: "bundle", label: "Bundle 10 sticks into a ten" },
@@ -52,23 +53,23 @@ export function TensAndOnes({ onComplete }: ActivityProps) {
         return (
           <div className="flex flex-1 flex-col items-center justify-center gap-5">
             <div className="text-center" role="status" aria-live="polite">
-              <p className="text-6xl font-bold tabular-nums text-[#6D28D9]">{total}</p>
+              <p className="text-6xl font-bold tabular-nums text-[#C2410C]">{total}</p>
               <p className="mt-1 text-lg font-semibold">
                 {tens} ten{tens === 1 ? "" : "s"} and {ones} one{ones === 1 ? "" : "s"}
-                {total <= 20 && <span className="capitalize text-[#7C3AED]"> · {NUMBER_NAMES[total]}</span>}
+                {total <= 20 && <span className="capitalize text-[#EA580C]"> · {NUMBER_NAMES[total]}</span>}
               </p>
             </div>
             <div className="grid w-full max-w-2xl grid-cols-2 gap-3">
-              <div className="flex min-h-32 flex-col rounded-2xl bg-white/85 p-3 shadow-sm ring-1 ring-[#EDE9FE]">
-                <p className="text-center text-sm font-bold text-[#6D28D9]">Tens</p>
+              <div className="flex min-h-32 flex-col rounded-2xl bg-white/85 p-3 shadow-sm ring-1 ring-[#FFEDD5]">
+                <p className="text-center text-sm font-bold text-[#C2410C]">Tens</p>
                 <div className="flex flex-1 items-end justify-center gap-2">
                   {Array.from({ length: tens }, (_, i) => (
                     <Bundle key={i} />
                   ))}
                 </div>
               </div>
-              <div className="flex min-h-32 flex-col rounded-2xl bg-white/85 p-3 shadow-sm ring-1 ring-[#EDE9FE]">
-                <p className="text-center text-sm font-bold text-[#6D28D9]">Ones</p>
+              <div className="flex min-h-32 flex-col rounded-2xl bg-white/85 p-3 shadow-sm ring-1 ring-[#FFEDD5]">
+                <p className="text-center text-sm font-bold text-[#C2410C]">Ones</p>
                 <div className="flex flex-1 flex-wrap items-end justify-center gap-1.5">
                   {Array.from({ length: ones }, (_, i) => (
                     <Stick key={i} />
@@ -77,10 +78,10 @@ export function TensAndOnes({ onComplete }: ActivityProps) {
               </div>
             </div>
             <div className="flex flex-wrap justify-center gap-2">
-              <button type="button" disabled={ones === 0} onClick={() => set(tens, ones - 1)} className="rounded-full bg-white px-5 py-2.5 font-bold shadow-sm ring-1 ring-[#DDD6FE] disabled:opacity-50">
+              <button type="button" disabled={ones === 0} onClick={() => set(tens, ones - 1)} className="rounded-full bg-white px-5 py-2.5 font-bold shadow-sm ring-1 ring-[#FED7AA] disabled:opacity-50">
                 − stick
               </button>
-              <button type="button" disabled={total >= 20 || ones >= 10} onClick={() => set(tens, ones + 1)} className="rounded-full bg-white px-5 py-2.5 font-bold shadow-sm ring-1 ring-[#DDD6FE] disabled:opacity-50">
+              <button type="button" disabled={total >= 20 || ones >= 10} onClick={() => set(tens, ones + 1)} className="rounded-full bg-white px-5 py-2.5 font-bold shadow-sm ring-1 ring-[#FED7AA] disabled:opacity-50">
                 + stick
               </button>
               <motion.button
@@ -91,14 +92,14 @@ export function TensAndOnes({ onComplete }: ActivityProps) {
                   mark("bundle");
                   set(tens + 1, ones - 10);
                 }}
-                className="rounded-full bg-gradient-to-r from-[#6D28D9] to-[#8B5CF6] px-5 py-2.5 font-bold text-white shadow-[0_4px_0_#4C1D95] disabled:opacity-50"
+                className="rounded-full bg-gradient-to-r from-[#C2410C] to-[#F97316] px-5 py-2.5 font-bold text-white shadow-[0_4px_0_#9A3412] disabled:opacity-50"
               >
                 Bundle 10 → 1 ten
               </motion.button>
-              <button type="button" disabled={tens === 0 || ones > 0} onClick={() => set(tens - 1, 10)} className="rounded-full bg-white px-5 py-2.5 font-bold shadow-sm ring-1 ring-[#DDD6FE] disabled:opacity-50">
+              <button type="button" disabled={tens === 0 || ones > 0} onClick={() => set(tens - 1, 10)} className="rounded-full bg-white px-5 py-2.5 font-bold shadow-sm ring-1 ring-[#FED7AA] disabled:opacity-50">
                 Open a ten
               </button>
-              <button type="button" onClick={() => set(0, 0)} className="rounded-full bg-white px-5 py-2.5 font-bold shadow-sm ring-1 ring-[#DDD6FE]">
+              <button type="button" onClick={() => set(0, 0)} className="rounded-full bg-white px-5 py-2.5 font-bold shadow-sm ring-1 ring-[#FED7AA]">
                 Start again
               </button>
             </div>
@@ -143,19 +144,19 @@ function TrainRound({ round, answer }: RoundProps) {
       {q.kind === "train" ? (
         <div className="w-full overflow-x-auto pb-2">
           <motion.div initial={{ x: 120 }} animate={{ x: 0 }} transition={{ type: "spring", stiffness: 80 }} className="mx-auto flex w-fit items-end gap-1.5">
-            <span className="text-6xl" aria-hidden>
-              🚂
+            <span className="mb-6 flex size-20 items-center justify-center rounded-2xl bg-[#16A34A] text-white shadow-md" aria-hidden>
+              <TrainFront className="size-11" />
             </span>
             {q.cars.map((c, i) => (
               <div key={i} className="flex flex-col items-center">
                 <div
-                  className={`flex h-16 w-16 items-center justify-center rounded-xl text-2xl font-bold shadow-md sm:h-20 sm:w-20 sm:text-3xl ${i === q.blank ? "border-4 border-dashed border-[#7C3AED] bg-white text-[#7C3AED]" : "bg-[#7C3AED] text-white"}`}
+                  className={`flex h-16 w-16 items-center justify-center rounded-xl text-2xl font-bold shadow-md sm:h-20 sm:w-20 sm:text-3xl ${i === q.blank ? "border-4 border-dashed border-[#EA580C] bg-white text-[#EA580C]" : "bg-[#EA580C] text-white"}`}
                 >
                   {i === q.blank ? "?" : c}
                 </div>
                 <div className="flex gap-4 pt-1" aria-hidden>
-                  <span className="size-4 rounded-full bg-[#1E1B4B]" />
-                  <span className="size-4 rounded-full bg-[#1E1B4B]" />
+                  <span className="size-4 rounded-full bg-[#1C1917]" />
+                  <span className="size-4 rounded-full bg-[#1C1917]" />
                 </div>
               </div>
             ))}
@@ -177,7 +178,7 @@ function TrainRound({ round, answer }: RoundProps) {
 
 export function NumberTrain({ onScore }: ActivityProps) {
   return (
-    <GameShell meta={getActivity("number-train")!} emoji="🚂" onScore={onScore}>
+    <GameShell meta={getActivity("number-train")!} icon={TrainFront} onScore={onScore}>
       {(ctx) => <TrainRound round={ctx.round} answer={ctx.answer} />}
     </GameShell>
   );

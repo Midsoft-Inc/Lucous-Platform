@@ -146,16 +146,16 @@ export function QuizEditor({ data, results, backHref }: Props) {
         <ArrowLeft className="size-4" aria-hidden /> Back to course builder
       </Link>
 
-      <div className="mb-6 flex flex-col gap-4 rounded-3xl bg-gradient-to-br from-[#5B21B6] to-[#8B5CF6] p-6 text-white shadow-lift sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-6 flex flex-col gap-4 rounded-2xl bg-gradient-to-br from-[#C2410C] to-[#F97316] p-6 text-white shadow-lift sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           <Badge className="bg-white/20 text-white">{exam ? "Test / Exam" : "Practice quiz"}</Badge>
-          <h1 className="mt-2 text-3xl font-bold leading-tight">{settings.title}</h1>
+          <h1 className="t-page mt-2">{settings.title}</h1>
           <p className="mt-1 text-sm text-white/80">
             {data.courseTitle} · {questions.length} questions · {totalMarks} marks
             {settings.timeLimitMinutes ? ` · ${settings.timeLimitMinutes} min` : " · untimed"}
           </p>
         </div>
-        <Button onClick={() => void save()} loading={saving} className="bg-white text-[#5B21B6] hover:bg-white/90" disabled={!dirty && !saving}>
+        <Button onClick={() => void save()} loading={saving} className="bg-white text-[#C2410C] hover:bg-white/90" disabled={!dirty && !saving}>
           <Save /> {dirty ? "Save changes" : "Saved"}
         </Button>
       </div>
@@ -225,7 +225,7 @@ export function QuizEditor({ data, results, backHref }: Props) {
         {/* ── Settings ──────────────────────────────────────────────── */}
         <TabsContent value="settings">
           <div className="grid gap-6 lg:grid-cols-2">
-            <section className="flex flex-col gap-5 rounded-3xl border border-border bg-surface p-6 shadow-card">
+            <section className="flex flex-col gap-5 rounded-2xl border border-border bg-surface p-5 shadow-card sm:p-6">
               <h2 className="text-lg font-bold">General</h2>
               <Field label="Title" htmlFor="qs-title" required>
                 <Input id="qs-title" value={settings.title} onChange={(e) => setS("title", e.target.value)} />
@@ -242,7 +242,7 @@ export function QuizEditor({ data, results, backHref }: Props) {
                 </Field>
               </div>
             </section>
-            <section className="flex flex-col gap-5 rounded-3xl border border-border bg-surface p-6 shadow-card">
+            <section className="flex flex-col gap-5 rounded-2xl border border-border bg-surface p-5 shadow-card sm:p-6">
               <h2 className="text-lg font-bold">Rules &amp; grading</h2>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Field label="Time limit (minutes)" htmlFor="qs-time" hint="0 = untimed">
@@ -447,7 +447,7 @@ function ResultsView({ results }: { results: QuizResults }) {
         <StatCard label="Highest" value={s.highest != null ? `${s.highest}%` : "—"} />
       </div>
 
-      <section className="rounded-3xl border border-border bg-surface p-5 shadow-card" aria-labelledby="qa">
+      <section className="rounded-2xl border border-border bg-surface p-5 shadow-card" aria-labelledby="qa">
         <h2 id="qa" className="mb-1 text-lg font-bold">Question analysis</h2>
         <p className="mb-4 text-sm text-muted">Share of submitted attempts that answered each question correctly. Low numbers point to tricky questions or topics to reteach.</p>
         <ul className="flex flex-col gap-3">
@@ -463,7 +463,7 @@ function ResultsView({ results }: { results: QuizResults }) {
         </ul>
       </section>
 
-      <section className="rounded-3xl border border-border bg-surface p-5 shadow-card" aria-labelledby="att">
+      <section className="rounded-2xl border border-border bg-surface p-5 shadow-card" aria-labelledby="att">
         <h2 id="att" className="mb-4 text-lg font-bold">Attempts</h2>
         <Table>
           <THead>

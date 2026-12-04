@@ -278,7 +278,7 @@ export const CLASS1_CHAPTERS: Chapter[] = [
     quiz: [
       ["3 tens and 5 ones make ___.", ["53", "35", "8", "305"], 1, "3 tens = 30, and 30 + 5 = 35."],
       ["What comes next: 10, 20, 30, ___?", ["31", "40", "50", "35"], 1, "We are counting in tens, so 40 comes next."],
-      ["What comes next: 🔴 🔵 🔴 🔵 🔴 ___?", ["🔴", "🔵", "🟡", "🟢"], 1, "The pattern is red, blue, red, blue… so blue comes next."],
+      ["What comes next: red, blue, red, blue, red, ___?", ["Red", "Blue", "Yellow", "Green"], 1, "The pattern is red, blue, red, blue… so blue comes next."],
       ["Which number comes just after 49?", ["40", "48", "50", "59"], 2, "49 + 1 = 50."],
       ["How many tens are there in 72?", ["2", "7", "9", "72"], 1, "72 is 7 tens and 2 ones."],
     ],

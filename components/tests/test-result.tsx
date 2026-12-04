@@ -51,11 +51,11 @@ export function TestResult({ attempt }: { attempt: AttemptView }) {
       </header>
 
       <main id="main" className="mx-auto flex max-w-[1080px] flex-col gap-6 px-4 py-8 sm:px-6">
-        <section className="flex flex-col items-center gap-6 rounded-3xl bg-gradient-to-br from-[#5B21B6] via-[#7C3AED] to-[#A855F7] p-8 text-white shadow-lift sm:flex-row">
+        <section className="flex flex-col items-center gap-6 rounded-2xl bg-gradient-to-br from-[#F97316] to-[#C2410C] p-6 text-white shadow-lift sm:flex-row">
           <ScoreRing percent={r.percent} passed={r.passed} />
           <div className="flex-1 text-center sm:text-left">
             <p className="text-sm uppercase tracking-widest opacity-80">Attempt {attempt.attemptNumber}</p>
-            <h1 className="mt-1 text-3xl font-bold">
+            <h1 className="mt-1 text-2xl font-bold">
               {r.score} <span className="text-xl font-medium opacity-80">/ {r.maxScore} marks</span>
             </h1>
             <p className="mt-2 text-sm opacity-90">

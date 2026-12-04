@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import confetti from "canvas-confetti";
-import { CheckCircle2, Circle, Play, RotateCcw, Star, Volume2 } from "lucide-react";
+import { Check, CheckCircle2, Circle, Play, RotateCcw, Star, Volume2, X, type LucideIcon } from "lucide-react";
 import type { ActivityMeta } from "@/lib/activities";
 import { ACTIVITY_GAME_ROUNDS } from "@/lib/activities";
 import { cn } from "@/lib/utils";
@@ -38,7 +38,7 @@ export function numberChoices(answer: number, count: number, min: number, max: n
   return shuffle([...set]);
 }
 
-const COLORS = ["#6D28D9", "#7C3AED", "#8B5CF6", "#C084FC", "#22C55E", "#F59E0B"];
+const COLORS = ["#C2410C", "#EA580C", "#F97316", "#FDBA74", "#22C55E", "#F59E0B"];
 function burst() {
   confetti({ particleCount: 90, spread: 80, origin: { y: 0.5 }, colors: COLORS, disableForReducedMotion: true });
 }
@@ -59,7 +59,7 @@ export function SpeakButton({ text, className }: { text: string; className?: str
     <button
       type="button"
       onClick={() => speak(text)}
-      className={cn("inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-white/80 text-[#6D28D9] shadow-sm transition hover:scale-105 hover:bg-white", className)}
+      className={cn("inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-white/80 text-[#C2410C] shadow-sm transition hover:scale-105 hover:bg-white", className)}
       aria-label="Read aloud"
       title="Read aloud"
     >
@@ -94,10 +94,10 @@ export function ChoiceButton({
       disabled={disabled}
       aria-label={label}
       className={cn(
-        "flex min-h-16 min-w-16 items-center justify-center rounded-2xl border-2 bg-white px-4 py-3 text-2xl font-bold text-[#1E1B4B] shadow-[0_6px_0_rgba(109,40,217,0.18)] transition-colors sm:text-3xl",
+        "flex min-h-16 min-w-16 items-center justify-center rounded-2xl border-2 bg-white px-4 py-3 text-2xl font-bold text-[#1C1917] shadow-[0_6px_0_rgba(234,88,12,0.18)] transition-colors sm:text-3xl",
         state === "right" && "border-[#22C55E] bg-[#DCFCE7]",
         state === "wrong" && "border-[#EF4444] bg-[#FEE2E2]",
-        !state && "border-[#DDD6FE] hover:border-[#8B5CF6]",
+        !state && "border-[#FED7AA] hover:border-[#F97316]",
         className,
       )}
     >
@@ -111,35 +111,35 @@ export function Stage({ children, className }: { children: ReactNode; className?
   return (
     <div
       className={cn(
-        "relative flex min-h-[460px] w-full flex-col overflow-hidden rounded-3xl bg-gradient-to-br from-[#F5F3FF] via-[#FAF5FF] to-[#EDE9FE] text-[#1E1B4B] shadow-lift ring-1 ring-[#DDD6FE]",
+        "relative flex min-h-[460px] w-full flex-col overflow-hidden rounded-3xl bg-gradient-to-br from-[#FFF7ED] via-[#FFFBF5] to-[#FFEDD5] text-[#1C1917] shadow-lift ring-1 ring-[#FED7AA]",
         className,
       )}
       style={{ fontFamily: "var(--font-sans)" }}
     >
-      <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-[#C084FC]/25 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute -bottom-20 -left-10 size-64 rounded-full bg-[#8B5CF6]/15 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-[#FDBA74]/25 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-20 -left-10 size-64 rounded-full bg-[#22C55E]/12 blur-3xl" />
       <div className="relative flex flex-1 flex-col">{children}</div>
     </div>
   );
 }
 
-function Intro({ meta, emoji, cta, onStart }: { meta: ActivityMeta; emoji: string; cta: string; onStart: () => void }) {
+function Intro({ meta, icon: Icon, cta, onStart }: { meta: ActivityMeta; icon: LucideIcon; cta: string; onStart: () => void }) {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-6 px-6 py-10 text-center">
+    <div className="flex flex-1 flex-col items-center justify-center gap-5 px-6 py-8 text-center">
       <motion.div
         initial={{ scale: 0.6, rotate: -10, opacity: 0 }}
         animate={{ scale: 1, rotate: 0, opacity: 1 }}
         transition={{ type: "spring", stiffness: 220, damping: 14 }}
-        className="flex size-24 items-center justify-center rounded-[28px] bg-gradient-to-br from-[#6D28D9] via-[#8B5CF6] to-[#C084FC] text-5xl shadow-[0_12px_30px_rgba(109,40,217,0.35)]"
+        className="flex size-20 items-center justify-center rounded-3xl bg-gradient-to-br from-[#F97316] to-[#C2410C] shadow-[0_12px_30px_rgba(234,88,12,0.35)]"
         aria-hidden
       >
-        {emoji}
+        <Icon className="size-10 text-white" strokeWidth={2} />
       </motion.div>
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#7C3AED]">{meta.kind === "game" ? "Game" : "Simulation"}</p>
-        <h2 className="mt-1 text-3xl font-bold sm:text-4xl">{meta.title}</h2>
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#EA580C]">{meta.kind === "game" ? "Game" : "Simulation"}</p>
+        <h2 className="mt-1 text-2xl font-bold sm:text-3xl">{meta.title}</h2>
       </div>
-      <div className="w-full max-w-md rounded-2xl bg-white/80 p-5 text-left shadow-sm ring-1 ring-[#EDE9FE]">
+      <div className="w-full max-w-md rounded-2xl bg-white/80 p-5 text-left shadow-sm ring-1 ring-[#FFEDD5]">
         <div className="mb-2 flex items-center justify-between">
           <p className="text-sm font-bold">How to play</p>
           <SpeakButton text={`${meta.title}. ${meta.instructions.join(" ")}`} />
@@ -147,7 +147,7 @@ function Intro({ meta, emoji, cta, onStart }: { meta: ActivityMeta; emoji: strin
         <ol className="flex flex-col gap-2">
           {meta.instructions.map((step, i) => (
             <li key={step} className="flex gap-3 text-sm leading-relaxed">
-              <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#EDE9FE] text-xs font-bold text-[#6D28D9]">{i + 1}</span>
+              <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#FFEDD5] text-xs font-bold text-[#C2410C]">{i + 1}</span>
               {step}
             </li>
           ))}
@@ -158,7 +158,7 @@ function Intro({ meta, emoji, cta, onStart }: { meta: ActivityMeta; emoji: strin
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={onStart}
-        className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#6D28D9] to-[#8B5CF6] px-8 py-4 text-lg font-bold text-white shadow-[0_8px_0_#4C1D95]"
+        className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#EA580C] to-[#F97316] px-8 py-3.5 text-base font-bold text-white shadow-[0_6px_0_#9A3412]"
       >
         <Play className="size-5 fill-white" aria-hidden /> {cta}
       </motion.button>
@@ -182,13 +182,13 @@ const PRAISE = ["Great job!", "Super!", "Well done!", "Brilliant!", "You got it!
  */
 export function GameShell({
   meta,
-  emoji,
+  icon,
   onScore,
   rounds = ACTIVITY_GAME_ROUNDS,
   children,
 }: {
   meta: ActivityMeta;
-  emoji: string;
+  icon: LucideIcon;
   onScore: ActivityProps["onScore"];
   rounds?: number;
   children: (ctx: RoundCtx) => ReactNode;
@@ -237,13 +237,13 @@ export function GameShell({
 
   return (
     <Stage>
-      {phase === "intro" && <Intro meta={meta} emoji={emoji} cta="Start game" onStart={start} />}
+      {phase === "intro" && <Intro meta={meta} icon={icon} cta="Start game" onStart={start} />}
 
       {phase === "play" && (
         <>
           <div className="flex items-center justify-between gap-3 px-4 pt-4 sm:px-6">
             <div className="flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 text-sm font-bold shadow-sm">
-              <span aria-hidden>{emoji}</span> {meta.title}
+              <GameIcon icon={icon} /> {meta.title}
             </div>
             <div className="flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5 text-sm font-bold shadow-sm" aria-label={`Score ${score}`}>
               <Star className="size-4 fill-[#F59E0B] text-[#F59E0B]" aria-hidden /> {score}
@@ -255,7 +255,7 @@ export function GameShell({
                 key={i}
                 className={cn(
                   "h-2.5 w-6 rounded-full transition-colors sm:w-8",
-                  i < results.length ? (results[i] ? "bg-[#22C55E]" : "bg-[#F87171]") : i === round ? "bg-[#8B5CF6]" : "bg-[#DDD6FE]",
+                  i < results.length ? (results[i] ? "bg-[#22C55E]" : "bg-[#F87171]") : i === round ? "bg-[#F97316]" : "bg-[#FED7AA]",
                 )}
               />
             ))}
@@ -285,7 +285,7 @@ export function GameShell({
                     feedback.correct ? "bg-[#16A34A]" : "bg-[#DC2626]",
                   )}
                 >
-                  {feedback.correct ? "✓ " : "✗ "}
+                  {feedback.correct ? <Check className="mr-1.5 inline size-5 align-[-3px]" aria-hidden /> : <X className="mr-1.5 inline size-5 align-[-3px]" aria-hidden />}
                   {feedback.text}
                 </motion.div>
               )}
@@ -304,14 +304,14 @@ export function GameShell({
                 animate={{ scale: 1, rotate: 0 }}
                 transition={{ delay: 0.2 + i * 0.2, type: "spring", stiffness: 260, damping: 12 }}
               >
-                <Star className={cn("size-14", i < stars ? "fill-[#F59E0B] text-[#F59E0B]" : "fill-[#E9E5F5] text-[#DDD6FE]")} aria-hidden />
+                <Star className={cn("size-14", i < stars ? "fill-[#F59E0B] text-[#F59E0B]" : "fill-[#E7E5E4] text-[#FED7AA]")} aria-hidden />
               </motion.span>
             ))}
           </div>
           <div>
             <h2 className="text-3xl font-bold">{stars === 3 ? "Superstar!" : stars === 2 ? "Great work!" : "Good try!"}</h2>
             <p className="mt-2 text-lg">
-              You got <strong className="text-[#6D28D9]">{score}</strong> out of {rounds} right.
+              You got <strong className="text-[#C2410C]">{score}</strong> out of {rounds} right.
             </p>
             <p className="mt-1 text-sm text-[#6B7280]">{score / rounds >= 0.6 ? "Lesson complete! Your score is saved." : "Score 6 or more to complete this lesson."}</p>
           </div>
@@ -320,7 +320,7 @@ export function GameShell({
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={start}
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#6D28D9] to-[#8B5CF6] px-7 py-3.5 text-base font-bold text-white shadow-[0_6px_0_#4C1D95]"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#C2410C] to-[#F97316] px-7 py-3.5 text-base font-bold text-white shadow-[0_6px_0_#9A3412]"
           >
             <RotateCcw className="size-5" aria-hidden /> Play again
           </motion.button>
@@ -349,13 +349,13 @@ export type Goal = { id: string; label: string };
  */
 export function SimShell({
   meta,
-  emoji,
+  icon,
   goals,
   onComplete,
   children,
 }: {
   meta: ActivityMeta;
-  emoji: string;
+  icon: LucideIcon;
   goals: Goal[];
   onComplete: ActivityProps["onComplete"];
   children: (mark: (goalId: string) => void) => ReactNode;
@@ -381,31 +381,31 @@ export function SimShell({
   return (
     <Stage>
       {!started ? (
-        <Intro meta={meta} emoji={emoji} cta="Start exploring" onStart={() => setStarted(true)} />
+        <Intro meta={meta} icon={icon} cta="Start exploring" onStart={() => setStarted(true)} />
       ) : (
         <div className="flex flex-1 flex-col gap-4 p-4 sm:p-6 lg:flex-row">
           <div className="flex min-w-0 flex-1 flex-col">{children(mark)}</div>
-          <aside className="w-full shrink-0 rounded-2xl bg-white/85 p-4 shadow-sm ring-1 ring-[#EDE9FE] lg:w-60">
+          <aside className="w-full shrink-0 rounded-2xl bg-white/85 p-4 shadow-sm ring-1 ring-[#FFEDD5] lg:w-60">
             <p className="flex items-center gap-2 text-sm font-bold">
-              <span aria-hidden>{emoji}</span> Lab tasks
+              <GameIcon icon={icon} /> Lab tasks
             </p>
             <ul className="mt-3 flex flex-col gap-2.5">
               {goals.map((g) => {
                 const ok = done.includes(g.id);
                 return (
                   <li key={g.id} className={cn("flex items-start gap-2 text-sm", ok && "text-[#15803D]")}>
-                    {ok ? <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden /> : <Circle className="mt-0.5 size-4 shrink-0 text-[#C4B5FD]" aria-hidden />}
+                    {ok ? <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden /> : <Circle className="mt-0.5 size-4 shrink-0 text-[#FDBA74]" aria-hidden />}
                     <span className={cn(ok && "line-through decoration-2")}>{g.label}</span>
                   </li>
                 );
               })}
             </ul>
-            <div className="mt-4 h-2 overflow-hidden rounded-full bg-[#EDE9FE]">
-              <div className="h-full rounded-full bg-gradient-to-r from-[#7C3AED] to-[#C084FC] transition-all" style={{ width: `${(done.length / goals.length) * 100}%` }} />
+            <div className="mt-4 h-2 overflow-hidden rounded-full bg-[#FFEDD5]">
+              <div className="h-full rounded-full bg-gradient-to-r from-[#EA580C] to-[#FDBA74] transition-all" style={{ width: `${(done.length / goals.length) * 100}%` }} />
             </div>
             {complete && (
               <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-3 rounded-xl bg-[#DCFCE7] px-3 py-2 text-sm font-bold text-[#15803D]">
-                ⭐ Lab complete! Keep exploring as long as you like.
+                <Star className="mr-1 inline size-4 fill-current align-[-2px]" aria-hidden /> Lab complete! Keep exploring as long as you like.
               </motion.p>
             )}
           </aside>
@@ -437,3 +437,32 @@ export const NUMBER_NAMES = [
   "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
   "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty",
 ];
+
+function GameIcon({ icon: Icon }: { icon: LucideIcon }) {
+  return <Icon className="size-4 text-[#EA580C]" aria-hidden />;
+}
+
+/** A picture used as a game object: a lucide icon in a soft coloured tile. */
+export type Thing = { icon: LucideIcon; name: string; color: string };
+
+export function ThingTile({ thing, size = "md", className }: { thing: Thing; size?: "sm" | "md" | "lg" | "xl"; className?: string }) {
+  const box = { sm: "size-10 rounded-xl", md: "size-14 rounded-2xl", lg: "size-20 rounded-2xl", xl: "size-28 rounded-3xl" }[size];
+  const ico = { sm: "size-5", md: "size-7", lg: "size-10", xl: "size-14" }[size];
+  const Icon = thing.icon;
+  return (
+    <span
+      role="img"
+      aria-label={thing.name}
+      className={cn("inline-flex shrink-0 items-center justify-center", box, className)}
+      style={{ background: `${thing.color}1F`, color: thing.color }}
+    >
+      <Icon className={ico} strokeWidth={2.2} aria-hidden />
+    </span>
+  );
+}
+
+/** Plain coloured icon (no tile) for counting groups and scenes. */
+export function ThingIcon({ thing, className }: { thing: Thing; className?: string }) {
+  const Icon = thing.icon;
+  return <Icon className={cn("size-9", className)} style={{ color: thing.color }} strokeWidth={2.2} role="img" aria-label={thing.name} />;
+}

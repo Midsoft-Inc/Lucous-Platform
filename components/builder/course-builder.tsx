@@ -26,7 +26,7 @@ export function CourseBuilder({ data, isAdmin = false, backHref }: Props) {
     setPublishing(true);
     try {
       await api(`/api/teacher/courses/${data.course.id}`, { method: "PATCH", json: { status: published ? "DRAFT" : "PUBLISHED" } });
-      toast.success(published ? "Course moved to draft" : "Course published 🎉");
+      toast.success(published ? "Course moved to draft" : "Course published");
       router.refresh();
     } catch (err) {
       toast.error(err instanceof ClientApiError ? err.message : "Couldn't update the status");
@@ -40,7 +40,7 @@ export function CourseBuilder({ data, isAdmin = false, backHref }: Props) {
       <Link href={backHref} className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted hover:text-text">
         <ArrowLeft className="size-4" aria-hidden /> All courses
       </Link>
-      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-6 flex animate-fade-up flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             {published ? <Badge variant="success">Published</Badge> : <Badge variant="neutral">Draft</Badge>}
@@ -49,7 +49,7 @@ export function CourseBuilder({ data, isAdmin = false, backHref }: Props) {
             </Badge>
             <Badge variant="outline">{lessonCount} lessons</Badge>
           </div>
-          <h1 className="mt-3 font-serif text-4xl leading-tight tracking-tight sm:text-5xl">{data.course.title}</h1>
+          <h1 className="t-page mt-2">{data.course.title}</h1>
         </div>
         <Button variant={published ? "secondary" : "gradient"} onClick={() => void togglePublish()} loading={publishing}>
           {published ? <Undo2 /> : <Rocket />} {published ? "Unpublish" : "Publish"}

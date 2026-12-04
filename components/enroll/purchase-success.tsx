@@ -12,7 +12,7 @@ import { GlowBlobs } from "@/components/ui/glow-blobs";
 type Props = { courseTitle: string; maskedEmail: string; newAccount: boolean; fulfilled: boolean };
 
 const REDIRECT_SECONDS = 5;
-const BRAND_COLORS = ["#6D28D9", "#7C3AED", "#8B5CF6", "#C084FC", "#0891B2"];
+const BRAND_COLORS = ["#C2410C", "#EA580C", "#F97316", "#FDBA74", "#0891B2"];
 
 export function PurchaseSuccess({ courseTitle, maskedEmail, newAccount, fulfilled }: Props) {
   const router = useRouter();
@@ -48,14 +48,14 @@ export function PurchaseSuccess({ courseTitle, maskedEmail, newAccount, fulfille
   }, [seconds, router]);
 
   return (
-    <section className="relative isolate -mt-[72px] flex min-h-[80dvh] items-center overflow-hidden pt-[72px]">
+    <section className="relative isolate -mt-16 flex min-h-[80dvh] items-center overflow-hidden pt-16">
       <GlowBlobs />
       <div className="mx-auto flex w-full max-w-lg flex-col items-center px-4 py-16 text-center">
         <motion.div
           initial={reduce ? false : { scale: 0.4, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ type: "spring", stiffness: 260, damping: 18 }}
-          className="flex size-20 items-center justify-center rounded-full bg-brand p-[3px] shadow-lift"
+          className="flex size-20 items-center justify-center rounded-full bg-success p-[3px] shadow-lift"
         >
           <div className="flex size-full items-center justify-center rounded-full bg-surface">
             <svg viewBox="0 0 24 24" className="size-9 text-success" aria-hidden>
@@ -78,7 +78,7 @@ export function PurchaseSuccess({ courseTitle, maskedEmail, newAccount, fulfille
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.5 }}
         >
-          <h1 className="mt-8 font-serif text-5xl tracking-tight sm:text-6xl">Purchase successful 🎉</h1>
+          <h1 className="t-h1 mt-6">Purchase successful</h1>
           <p className="mt-4 text-lg text-muted">
             You&rsquo;re enrolled in <span className="font-medium text-text">{courseTitle}</span>.
           </p>

@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
+import { Apple, Banana, Cat, Circle, Dog, Grape, Grid3x3, Heart, Moon, Puzzle, Rabbit, Square, Star, Sun, Triangle, type LucideIcon } from "lucide-react";
 import { getActivity } from "@/lib/activities";
 import { cn } from "@/lib/utils";
 import { ChoiceButton, GameShell, Prompt, SimShell, numberChoices, pick, rand, shuffle, useChoice, type ActivityProps, type RoundProps } from "./kit";
@@ -13,9 +14,9 @@ function TensOnesBlocks({ n }: { n: number }) {
   return (
     <div className="flex flex-wrap items-end justify-center gap-1.5" aria-hidden>
       {Array.from({ length: tens }, (_, i) => (
-        <span key={`t${i}`} className="flex h-20 w-3 flex-col gap-px rounded-sm bg-[#6D28D9] p-px">
+        <span key={`t${i}`} className="flex h-20 w-3 flex-col gap-px rounded-sm bg-[#C2410C] p-px">
           {Array.from({ length: 10 }, (_, k) => (
-            <span key={k} className="flex-1 rounded-[1px] bg-[#8B5CF6]" />
+            <span key={k} className="flex-1 rounded-[1px] bg-[#F97316]" />
           ))}
         </span>
       ))}
@@ -36,7 +37,7 @@ export function HundredChart({ onComplete }: ActivityProps) {
   return (
     <SimShell
       meta={meta}
-      emoji="💯"
+      icon={Grid3x3}
       onComplete={onComplete}
       goals={[
         { id: "numbers", label: "Tap 3 numbers to see tens and ones" },
@@ -65,7 +66,7 @@ export function HundredChart({ onComplete }: ActivityProps) {
                   transition={{ delay: lit ? (n / step!) * 0.03 : 0 }}
                   className={cn(
                     "flex items-center justify-center rounded-md text-[10px] font-bold tabular-nums sm:text-xs",
-                    selected === n ? "bg-[#F59E0B] text-white" : lit ? "bg-[#7C3AED] text-white" : "bg-white hover:bg-[#EDE9FE]",
+                    selected === n ? "bg-[#F59E0B] text-white" : lit ? "bg-[#EA580C] text-white" : "bg-white hover:bg-[#FFEDD5]",
                   )}
                   aria-label={String(n)}
                 >
@@ -84,7 +85,7 @@ export function HundredChart({ onComplete }: ActivityProps) {
                     setStep(step === s ? null : s);
                     mark(String(s));
                   }}
-                  className={cn("rounded-full px-4 py-2 text-sm font-bold shadow-sm", step === s ? "bg-[#7C3AED] text-white" : "bg-white ring-1 ring-[#DDD6FE]")}
+                  className={cn("rounded-full px-4 py-2 text-sm font-bold shadow-sm", step === s ? "bg-[#EA580C] text-white" : "bg-white ring-1 ring-[#FED7AA]")}
                 >
                   Count in {s}s
                 </button>
@@ -99,7 +100,7 @@ export function HundredChart({ onComplete }: ActivityProps) {
             <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-2xl bg-white/90 p-4 shadow-sm" role="status">
               {selected ? (
                 <>
-                  <p className="text-5xl font-bold text-[#6D28D9]">{selected}</p>
+                  <p className="text-5xl font-bold text-[#C2410C]">{selected}</p>
                   <p className="text-center font-semibold">
                     {Math.floor(selected / 10)} tens and {selected % 10} ones
                   </p>
@@ -117,13 +118,39 @@ export function HundredChart({ onComplete }: ActivityProps) {
 }
 
 // ── Game: Pattern Party ───────────────────────────────────────────────
+/** Picture tokens used in shape patterns (keys never collide with numbers). */
+const TOKENS: Record<string, { icon: LucideIcon; color: string; fill?: boolean; label: string }> = {
+  "red-circle": { icon: Circle, color: "#DC2626", fill: true, label: "red circle" },
+  "blue-circle": { icon: Circle, color: "#2563EB", fill: true, label: "blue circle" },
+  "yellow-circle": { icon: Circle, color: "#EAB308", fill: true, label: "yellow circle" },
+  star: { icon: Star, color: "#F59E0B", fill: true, label: "star" },
+  moon: { icon: Moon, color: "#4338CA", fill: true, label: "moon" },
+  sun: { icon: Sun, color: "#EA580C", label: "sun" },
+  cat: { icon: Cat, color: "#EA580C", label: "cat" },
+  dog: { icon: Dog, color: "#A16207", label: "dog" },
+  rabbit: { icon: Rabbit, color: "#DB2777", label: "rabbit" },
+  triangle: { icon: Triangle, color: "#16A34A", fill: true, label: "green triangle" },
+  square: { icon: Square, color: "#2563EB", fill: true, label: "blue square" },
+  heart: { icon: Heart, color: "#E11D48", fill: true, label: "heart" },
+  apple: { icon: Apple, color: "#DC2626", label: "apple" },
+  banana: { icon: Banana, color: "#CA8A04", label: "banana" },
+  grape: { icon: Grape, color: "#7E22CE", label: "grapes" },
+};
 const PATTERN_SETS = [
-  ["🔴", "🔵", "🟡"],
-  ["⭐", "🌙", "☀️"],
-  ["🐱", "🐶", "🐭"],
-  ["🔺", "🟦", "🟢"],
-  ["🍎", "🍌", "🍇"],
+  ["red-circle", "blue-circle", "yellow-circle"],
+  ["star", "moon", "sun"],
+  ["cat", "dog", "rabbit"],
+  ["triangle", "square", "heart"],
+  ["apple", "banana", "grape"],
 ];
+
+/** Renders a pattern token as a picture, or a number as text. */
+function Token({ value, className }: { value: string; className?: string }) {
+  const t = TOKENS[value];
+  if (!t) return <>{value}</>;
+  const Icon = t.icon;
+  return <Icon className={className ?? "size-8"} style={{ color: t.color, fill: t.fill ? t.color : "none" }} strokeWidth={2.2} role="img" aria-label={t.label} />;
+}
 const RULES = [
   [0, 1],
   [0, 0, 1],
@@ -178,7 +205,7 @@ function makePattern(round: number): PatternQ {
 
 function PatternRound({ round, answer }: RoundProps) {
   const q = useMemo(() => makePattern(round), [round]);
-  const { choose, stateFor, locked } = useChoice(q.answer, answer);
+  const { choose, stateFor, locked } = useChoice(q.answer, answer, TOKENS[q.answer] ? `the ${TOKENS[q.answer]!.label}` : q.answer);
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-6">
@@ -195,18 +222,18 @@ function PatternRound({ round, answer }: RoundProps) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.08 }}
-              className="flex size-12 items-center justify-center rounded-xl bg-[#F5F3FF] text-2xl font-bold sm:size-14 sm:text-3xl"
+              className="flex size-12 items-center justify-center rounded-xl bg-[#FFF7ED] text-xl font-bold sm:size-14 sm:text-2xl"
             >
-              {s}
+              <Token value={s} />
             </motion.span>
           ))}
-          <span className="flex size-12 items-center justify-center rounded-xl border-2 border-dashed border-[#7C3AED] text-2xl font-bold text-[#7C3AED] sm:size-14">?</span>
+          <span className="flex size-12 items-center justify-center rounded-xl border-2 border-dashed border-[#EA580C] text-2xl font-bold text-[#EA580C] sm:size-14">?</span>
         </div>
       )}
       <div className="flex flex-wrap justify-center gap-3">
         {q.options.map((o) => (
-          <ChoiceButton key={o} onClick={() => choose(o)} disabled={locked} state={stateFor(o)} className="size-20 text-4xl">
-            {o}
+          <ChoiceButton key={o} onClick={() => choose(o)} disabled={locked} state={stateFor(o)} label={TOKENS[o]?.label} className="size-20 text-3xl">
+            <Token value={o} className="size-10" />
           </ChoiceButton>
         ))}
       </div>
@@ -216,7 +243,7 @@ function PatternRound({ round, answer }: RoundProps) {
 
 export function PatternParty({ onScore }: ActivityProps) {
   return (
-    <GameShell meta={getActivity("pattern-party")!} emoji="🎉" onScore={onScore}>
+    <GameShell meta={getActivity("pattern-party")!} icon={Puzzle} onScore={onScore}>
       {(ctx) => <PatternRound round={ctx.round} answer={ctx.answer} />}
     </GameShell>
   );

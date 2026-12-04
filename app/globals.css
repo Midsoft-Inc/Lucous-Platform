@@ -8,53 +8,53 @@
  */
 @layer base {
   :root {
-    --bg: 248 247 253;          /* #F8F7FD — near-white with a violet tint */
+    --bg: 250 250 249;          /* #FAFAF9 warm white */
     --surface: 255 255 255;     /* #FFFFFF */
-    --surface-2: 243 241 252;   /* #F3F1FC */
-    --border: 233 229 246;      /* #E9E5F6 */
-    --text: 23 19 41;           /* #171329 */
-    --muted: 104 99 128;        /* #686380 */
-    --primary: 124 58 237;      /* #7C3AED */
-    --primary-soft: 237 233 254;/* #EDE9FE */
+    --surface-2: 245 245 244;   /* #F5F5F4 */
+    --border: 231 229 228;      /* #E7E5E4 */
+    --text: 28 25 23;           /* #1C1917 */
+    --muted: 87 83 78;          /* #57534E (7:1 on white) */
+    --primary: 234 88 12;       /* #EA580C orange */
+    --primary-soft: 255 237 213;/* #FFEDD5 */
     --primary-fg: 255 255 255;
-    --accent: 109 40 217;       /* #6D28D9 */
-    --accent-soft: 243 238 255; /* #F3EEFF */
+    --accent: 22 163 74;        /* #16A34A green */
+    --accent-soft: 220 252 231; /* #DCFCE7 */
     --success: 22 163 74;       /* #16A34A */
     --success-soft: 220 252 231;
     --warning: 217 119 6;       /* #D97706 */
     --warning-soft: 254 243 199;
     --danger: 220 38 38;        /* #DC2626 */
     --danger-soft: 254 226 226;
-    --ink: 109 40 217;          /* solid primary buttons: deep violet #6D28D9 */
+    --ink: 234 88 12;           /* solid primary buttons */
     --ink-fg: 255 255 255;
-    /* Chart series (validated: CVD-safe pair, lightness band for this surface) */
-    --chart-1: 124 58 237;      /* #7C3AED */
-    --chart-2: 8 145 178;       /* #0891B2 */
+    /* Chart series: orange + teal-green (distinguishable for colour-blind users) */
+    --chart-1: 234 88 12;       /* #EA580C */
+    --chart-2: 13 148 136;      /* #0D9488 */
     color-scheme: light;
   }
 
   .dark {
-    --bg: 14 11 24;             /* #0E0B18 */
-    --surface: 23 19 38;
-    --surface-2: 31 26 50;
-    --border: 46 40 72;
-    --text: 244 242 252;
-    --muted: 166 160 190;
-    --primary: 157 115 250;
-    --primary-soft: 44 30 84;
-    --primary-fg: 255 255 255;
-    --accent: 180 148 252;
-    --accent-soft: 38 28 70;
-    --success: 34 197 94;
-    --success-soft: 18 46 30;
+    --bg: 12 10 9;              /* #0C0A09 */
+    --surface: 28 25 23;        /* #1C1917 */
+    --surface-2: 41 37 36;      /* #292524 */
+    --border: 58 53 50;
+    --text: 250 250 249;
+    --muted: 168 162 158;
+    --primary: 251 146 60;      /* #FB923C */
+    --primary-soft: 59 31 14;
+    --primary-fg: 28 25 23;
+    --accent: 74 222 128;       /* #4ADE80 */
+    --accent-soft: 15 46 27;
+    --success: 74 222 128;
+    --success-soft: 15 46 27;
     --warning: 251 191 36;
     --warning-soft: 52 40 12;
     --danger: 248 113 113;
     --danger-soft: 56 20 20;
-    --ink: 139 92 246;
+    --ink: 249 115 22;
     --ink-fg: 255 255 255;
-    --chart-1: 139 92 246;      /* #8B5CF6 */
-    --chart-2: 14 165 198;      /* #0EA5C6 */
+    --chart-1: 251 146 60;      /* #FB923C */
+    --chart-2: 45 212 191;      /* #2DD4BF */
     color-scheme: dark;
   }
 
@@ -70,9 +70,14 @@
     @apply bg-bg text-text font-sans antialiased;
   }
 
-  /* Poppins everywhere; headings bold. */
+  /* Poppins everywhere: 400 body, 600/700 headings. */
   h1, h2, h3, h4, .font-display {
-    @apply font-sans font-semibold tracking-tight;
+    @apply font-sans font-semibold tracking-tight text-text;
+  }
+
+  body {
+    font-size: 15px;
+    line-height: 1.6;
   }
 
   ::selection {
@@ -85,15 +90,14 @@
 }
 
 @layer utilities {
-  /* Legacy display class: now bold Poppins. */
+  /* Legacy alias: headings that used a display face are plain semibold Poppins. */
   .font-serif {
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-weight: 600;
   }
 
   .text-gradient {
     font-style: normal;
-    background-image: linear-gradient(135deg, #6D28D9 0%, #8B5CF6 50%, #C084FC 100%);
+    background-image: linear-gradient(120deg, #EA580C 0%, #F97316 45%, #F59E0B 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -114,7 +118,7 @@
     scrollbar-width: thin;
   }
 
-  /* Faint violet dot grid for section backdrops. */
+  /* Faint dot grid for section backdrops. */
   .bg-dots {
     background-image: radial-gradient(rgb(var(--primary) / 0.14) 1px, transparent 1px);
     background-size: 22px 22px;
@@ -127,7 +131,7 @@
     inset: 0;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(135deg, rgb(124 58 237 / 0.55), rgb(192 132 252 / 0.15) 40%, rgb(124 58 237 / 0.05) 60%, rgb(192 132 252 / 0.45));
+    background: linear-gradient(135deg, rgb(234 88 12 / 0.55), rgb(253 186 116 / 0.15) 40%, rgb(234 88 12 / 0.05) 60%, rgb(253 186 116 / 0.45));
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
@@ -163,7 +167,7 @@
     height: 4px;
     border-radius: 999px;
     cursor: pointer;
-    background: linear-gradient(to right, #7C3AED 0%, #A855F7 var(--pct, 0%), rgb(255 255 255 / 0.25) var(--pct, 0%));
+    background: linear-gradient(to right, #EA580C 0%, #22C55E var(--pct, 0%), rgb(255 255 255 / 0.25) var(--pct, 0%));
   }
   .player-range::-webkit-slider-thumb {
     -webkit-appearance: none;
@@ -264,4 +268,56 @@
 .lucous-calendar .fc-theme-standard td,
 .lucous-calendar .fc-theme-standard th {
   border-color: rgb(var(--border));
+}
+
+/* ── Type scale & layout system ────────────────────────────────────────
+ * One scale for the whole product. Use these instead of ad-hoc sizes.
+ *   Website: .t-display (hero) · .t-h1 (page hero) · .t-h2 (section) · .t-h3 (card)
+ *   Shared:  .t-lead · .t-eyebrow · .t-body · .t-small
+ *   LMS:     .t-page (page title) · .t-section (panel title)
+ */
+@layer components {
+  .t-display {
+    @apply text-[2.5rem] font-bold leading-[1.08] tracking-[-0.03em] sm:text-[3.25rem] lg:text-[3.75rem];
+  }
+  .t-h1 {
+    @apply text-[2rem] font-bold leading-[1.12] tracking-[-0.025em] sm:text-[2.5rem];
+  }
+  .t-h2 {
+    @apply text-[1.75rem] font-bold leading-[1.15] tracking-[-0.02em] sm:text-[2.25rem];
+  }
+  .t-h3 {
+    @apply text-lg font-semibold leading-snug tracking-[-0.01em];
+  }
+  .t-lead {
+    @apply text-base leading-relaxed text-muted sm:text-[1.0625rem];
+  }
+  .t-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-primary;
+  }
+  .t-body {
+    @apply text-[0.9375rem] leading-relaxed text-muted;
+  }
+  .t-small {
+    @apply text-[0.8125rem] leading-normal text-muted;
+  }
+  .t-page {
+    @apply text-2xl font-semibold leading-tight tracking-[-0.02em];
+  }
+  .t-section {
+    @apply text-base font-semibold leading-snug;
+  }
+
+  /* Website section rhythm */
+  .section {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  /* Elevated "pop" surface used by cards, panels and forms */
+  .surface-card {
+    @apply rounded-2xl border border-border bg-surface shadow-card;
+  }
+  .surface-pop {
+    @apply rounded-2xl border border-border bg-surface shadow-card transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-lift;
+  }
 }

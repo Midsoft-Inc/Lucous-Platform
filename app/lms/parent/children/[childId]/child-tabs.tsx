@@ -37,8 +37,8 @@ export function ChildTabs({ childId, courses, performance, assignments, activity
 
       <TabsContent value="overview">
         <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
-          <section aria-labelledby="c-courses" className="rounded-3xl border border-border bg-surface p-6 shadow-card">
-            <h2 id="c-courses" className="text-2xl">Courses</h2>
+          <section aria-labelledby="c-courses" className="rounded-2xl border border-border bg-surface p-5 shadow-card sm:p-6">
+            <h2 id="c-courses" className="t-section">Courses</h2>
             {courses.length === 0 ? (
               <p className="mt-3 text-sm text-muted">Not enrolled in any courses yet.</p>
             ) : (
@@ -58,8 +58,8 @@ export function ChildTabs({ childId, courses, performance, assignments, activity
               </ul>
             )}
           </section>
-          <section aria-labelledby="c-activity" className="rounded-3xl border border-border bg-surface p-6 shadow-card">
-            <h2 id="c-activity" className="text-2xl">Recent activity</h2>
+          <section aria-labelledby="c-activity" className="rounded-2xl border border-border bg-surface p-5 shadow-card sm:p-6">
+            <h2 id="c-activity" className="t-section">Recent activity</h2>
             {activity.length === 0 ? (
               <p className="mt-3 text-sm text-muted">No activity yet.</p>
             ) : (
@@ -94,7 +94,7 @@ export function ChildTabs({ childId, courses, performance, assignments, activity
         ) : (
           <div className="flex flex-col gap-3">
             {assignments.map((a) => (
-              <article key={a.id} className="flex flex-wrap items-center gap-4 rounded-3xl border border-border bg-surface p-5 shadow-card">
+              <article key={a.id} className="flex flex-wrap items-center gap-4 rounded-2xl border border-border bg-surface p-5 shadow-card">
                 <div className="min-w-0 flex-1">
                   <p className="text-xs uppercase tracking-widest text-muted">{a.courseTitle}</p>
                   <h3 className="mt-1 text-xl">{a.title}</h3>

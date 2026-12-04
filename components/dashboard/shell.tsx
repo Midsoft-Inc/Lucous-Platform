@@ -96,14 +96,14 @@ export function DashboardShell({ user, children }: { user: SessionUser; children
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-40 border-b border-border/80 bg-surface/85 shadow-[0_8px_30px_-16px_rgb(76_29_149/0.25)] backdrop-blur-xl">
-        <div className="mx-auto flex h-[68px] w-full max-w-[1320px] items-center gap-3 px-4 sm:px-6">
+      <header className="sticky top-0 z-40 border-b border-border bg-surface/90 backdrop-blur-xl supports-[backdrop-filter]:bg-surface/80">
+        <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center gap-3 px-4 sm:px-6">
           <Logo href={home} className="shrink-0" />
-          <span className="hidden shrink-0 rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary sm:inline">
+          <span className="hidden shrink-0 rounded-md border border-primary/20 bg-primary-soft px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-primary sm:inline">
             {ROLE_LABEL[user.role]}
           </span>
 
-          <nav aria-label="Main" className="ml-4 hidden min-w-0 flex-1 items-center gap-1 overflow-x-auto scrollbar-thin lg:flex">
+          <nav aria-label="Main" className="ml-6 hidden h-full min-w-0 flex-1 items-center gap-0.5 overflow-x-auto scrollbar-thin lg:flex">
             {items.map(({ href, label, icon: Icon }) => {
               const active = isActive(href);
               return (
@@ -112,12 +112,19 @@ export function DashboardShell({ user, children }: { user: SessionUser; children
                   href={href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
-                    active ? "bg-brand text-white shadow-[0_6px_16px_-6px_rgb(109_40_217/0.6)]" : "text-muted hover:bg-primary-soft hover:text-primary",
+                    "relative inline-flex h-full shrink-0 items-center gap-2 px-3 text-[13px] font-medium transition-colors",
+                    active ? "text-primary" : "text-muted hover:text-text",
                   )}
                 >
                   <Icon className="size-4" />
                   {label}
+                  {active && (
+                    <motion.span
+                      layoutId="lms-nav-indicator"
+                      className="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-primary"
+                      transition={{ type: "spring", stiffness: 500, damping: 40 }}
+                    />
+                  )}
                 </Link>
               );
             })}
@@ -150,7 +157,7 @@ export function DashboardShell({ user, children }: { user: SessionUser; children
               exit={{ height: 0, opacity: 0 }}
               className="overflow-hidden border-t border-border lg:hidden"
             >
-              <div className="mx-auto grid max-w-[1320px] grid-cols-2 gap-2 p-4 sm:grid-cols-3">
+              <div className="mx-auto grid max-w-[1280px] grid-cols-2 gap-2 p-4 sm:grid-cols-3">
                 {items.map(({ href, label, icon: Icon }) => {
                   const active = isActive(href);
                   return (
@@ -159,7 +166,7 @@ export function DashboardShell({ user, children }: { user: SessionUser; children
                       href={href}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "flex items-center gap-2.5 rounded-xl border px-3 py-3 text-sm font-medium",
+                        "flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors",
                         active ? "border-primary bg-primary-soft text-primary" : "border-border bg-surface hover:bg-surface-2",
                       )}
                     >
@@ -173,7 +180,7 @@ export function DashboardShell({ user, children }: { user: SessionUser; children
         </AnimatePresence>
       </header>
 
-      <main id="main" className="mx-auto w-full max-w-[1320px] flex-1 px-4 py-8 sm:px-6 lg:py-10">
+      <main id="main" className="mx-auto w-full max-w-[1280px] flex-1 px-4 py-6 sm:px-6 lg:py-8">
         <PageTransition key={pathname}>{children}</PageTransition>
       </main>
     </div>
@@ -199,7 +206,7 @@ function UserMenu({ user }: { user: SessionUser }) {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <button
-          className="flex items-center gap-2 rounded-full border border-border bg-surface py-1 pl-1 pr-1 transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 sm:pr-3"
+          className="flex items-center gap-2 rounded-xl border border-border bg-surface py-1 pl-1 pr-1 transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 sm:pr-3"
           aria-label="Account menu"
         >
           <Avatar name={user.name} src={user.avatarUrl} size="sm" />

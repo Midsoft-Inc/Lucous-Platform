@@ -30,7 +30,7 @@ export default async function AuditPage({ searchParams }: { searchParams: SP }) 
       {data.rows.length === 0 ? (
         <EmptyState title="No events" />
       ) : (
-        <div className="rounded-3xl border border-border bg-surface p-5 shadow-card">
+        <div className="rounded-2xl border border-border bg-surface p-5 shadow-card">
           <Table>
             <THead>
               <tr>

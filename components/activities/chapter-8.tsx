@@ -2,9 +2,10 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { AlarmClock, Candy, CupSoda, IceCreamCone, Notebook, PartyPopper, Pencil, PiggyBank, ShoppingCart, User } from "lucide-react";
 import { getActivity } from "@/lib/activities";
 import { cn } from "@/lib/utils";
-import { ChoiceButton, GameShell, Prompt, SimShell, numberChoices, pick, rand, shuffle, useChoice, type ActivityProps, type RoundProps } from "./kit";
+import { ChoiceButton, GameShell, Prompt, SimShell, numberChoices, pick, rand, shuffle, useChoice, type ActivityProps, type RoundProps, ThingTile, type Thing } from "./kit";
 
 // ── Shared pieces ─────────────────────────────────────────────────────
 function Clock({ hour, minute = 0, size = 180 }: { hour: number; minute?: number; size?: number }) {
@@ -12,21 +13,21 @@ function Clock({ hour, minute = 0, size = 180 }: { hour: number; minute?: number
   const minuteAngle = minute * 6;
   return (
     <svg viewBox="0 0 200 200" width={size} height={size} role="img" aria-label={minute === 30 ? `Half past ${hour}` : `${hour} o'clock`}>
-      <circle cx="100" cy="100" r="94" fill="#fff" stroke="#7C3AED" strokeWidth="8" />
+      <circle cx="100" cy="100" r="94" fill="#fff" stroke="#EA580C" strokeWidth="8" />
       {Array.from({ length: 12 }, (_, i) => {
         const n = i + 1;
         const a = (n * 30 - 90) * (Math.PI / 180);
         return (
-          <text key={n} x={100 + Math.cos(a) * 72} y={100 + Math.sin(a) * 72} textAnchor="middle" dominantBaseline="central" fontSize="18" fontWeight="700" fill="#1E1B4B">
+          <text key={n} x={100 + Math.cos(a) * 72} y={100 + Math.sin(a) * 72} textAnchor="middle" dominantBaseline="central" fontSize="18" fontWeight="700" fill="#1C1917">
             {n}
           </text>
         );
       })}
       <g style={{ transform: `rotate(${hourAngle}deg)`, transformOrigin: "100px 100px", transition: "transform 0.5s ease" }}>
-        <line x1="100" y1="100" x2="100" y2="58" stroke="#1E1B4B" strokeWidth="8" strokeLinecap="round" />
+        <line x1="100" y1="100" x2="100" y2="58" stroke="#1C1917" strokeWidth="8" strokeLinecap="round" />
       </g>
       <g style={{ transform: `rotate(${minuteAngle}deg)`, transformOrigin: "100px 100px", transition: "transform 0.5s ease" }}>
-        <line x1="100" y1="100" x2="100" y2="32" stroke="#7C3AED" strokeWidth="5" strokeLinecap="round" />
+        <line x1="100" y1="100" x2="100" y2="32" stroke="#EA580C" strokeWidth="5" strokeLinecap="round" />
       </g>
       <circle cx="100" cy="100" r="7" fill="#F59E0B" />
     </svg>
@@ -74,7 +75,7 @@ export function ClockAndCoins({ onComplete }: ActivityProps) {
   return (
     <SimShell
       meta={meta}
-      emoji="⏰"
+      icon={AlarmClock}
       onComplete={onComplete}
       goals={[
         { id: "three", label: "Set the clock to 3 o'clock" },
@@ -98,30 +99,30 @@ export function ClockAndCoins({ onComplete }: ActivityProps) {
         };
         return (
           <div className="grid flex-1 gap-4 md:grid-cols-2">
-            <div className="flex flex-col items-center gap-3 rounded-2xl bg-white/90 p-4 shadow-sm ring-1 ring-[#EDE9FE]">
+            <div className="flex flex-col items-center gap-3 rounded-2xl bg-white/90 p-4 shadow-sm ring-1 ring-[#FFEDD5]">
               <p className="text-sm font-bold">Clock</p>
               <Clock hour={hour} minute={half ? 30 : 0} />
-              <p className="text-2xl font-bold text-[#6D28D9]" role="status">
+              <p className="text-2xl font-bold text-[#C2410C]" role="status">
                 {half ? `Half past ${hour}` : `${hour} o'clock`}
               </p>
               <div className="flex flex-wrap justify-center gap-2">
-                <button type="button" onClick={() => setTime(hour === 1 ? 12 : hour - 1, half)} className="rounded-full bg-[#EDE9FE] px-4 py-2 text-sm font-bold text-[#6D28D9]">
+                <button type="button" onClick={() => setTime(hour === 1 ? 12 : hour - 1, half)} className="rounded-full bg-[#FFEDD5] px-4 py-2 text-sm font-bold text-[#C2410C]">
                   − 1 hour
                 </button>
-                <button type="button" onClick={() => setTime(hour === 12 ? 1 : hour + 1, half)} className="rounded-full bg-[#7C3AED] px-4 py-2 text-sm font-bold text-white">
+                <button type="button" onClick={() => setTime(hour === 12 ? 1 : hour + 1, half)} className="rounded-full bg-[#EA580C] px-4 py-2 text-sm font-bold text-white">
                   + 1 hour
                 </button>
-                <button type="button" onClick={() => setTime(hour, !half)} className="rounded-full bg-white px-4 py-2 text-sm font-bold ring-1 ring-[#DDD6FE]">
+                <button type="button" onClick={() => setTime(hour, !half)} className="rounded-full bg-white px-4 py-2 text-sm font-bold ring-1 ring-[#FED7AA]">
                   {half ? "o'clock" : "half past"}
                 </button>
               </div>
               <p className="text-center text-xs text-[#6B7280]">The short hand shows the hour. The long hand on 12 means o&rsquo;clock; on 6 means half past.</p>
             </div>
-            <div className="flex flex-col items-center gap-3 rounded-2xl bg-white/90 p-4 shadow-sm ring-1 ring-[#EDE9FE]">
+            <div className="flex flex-col items-center gap-3 rounded-2xl bg-white/90 p-4 shadow-sm ring-1 ring-[#FFEDD5]">
               <p className="text-sm font-bold">Piggy bank</p>
-              <motion.div key={total} initial={{ scale: 0.9 }} animate={{ scale: 1 }} className="flex items-center gap-2 text-4xl" role="status">
-                <span aria-hidden>🐷</span>
-                <span className="font-bold tabular-nums text-[#6D28D9]">₹{total}</span>
+              <motion.div key={total} initial={{ scale: 0.9 }} animate={{ scale: 1 }} className="flex items-center gap-2 text-3xl" role="status">
+                <PiggyBank className="size-9 text-[#DB2777]" aria-hidden />
+                <span className="font-bold tabular-nums text-[#C2410C]">₹{total}</span>
               </motion.div>
               <div className="flex min-h-12 flex-wrap justify-center gap-1">
                 <AnimatePresence>
@@ -139,7 +140,7 @@ export function ClockAndCoins({ onComplete }: ActivityProps) {
                   </motion.button>
                 ))}
               </div>
-              <button type="button" onClick={() => setBank([])} className="rounded-full bg-white px-4 py-2 text-sm font-bold ring-1 ring-[#DDD6FE]">
+              <button type="button" onClick={() => setBank([])} className="rounded-full bg-white px-4 py-2 text-sm font-bold ring-1 ring-[#FED7AA]">
                 Empty the bank
               </button>
             </div>
@@ -151,13 +152,13 @@ export function ClockAndCoins({ onComplete }: ActivityProps) {
 }
 
 // ── Game: Mini Market ─────────────────────────────────────────────────
-const ITEMS = [
-  { e: "✏️", name: "pencil" },
-  { e: "🍦", name: "ice cream" },
-  { e: "🎈", name: "balloon" },
-  { e: "📒", name: "notebook" },
-  { e: "🍫", name: "chocolate" },
-  { e: "🧃", name: "juice" },
+const ITEMS: Thing[] = [
+  { icon: Pencil, name: "pencil", color: "#CA8A04" },
+  { icon: IceCreamCone, name: "ice cream", color: "#DB2777" },
+  { icon: PartyPopper, name: "party popper", color: "#7E22CE" },
+  { icon: Notebook, name: "notebook", color: "#2563EB" },
+  { icon: Candy, name: "sweet", color: "#EA580C" },
+  { icon: CupSoda, name: "juice", color: "#16A34A" },
 ];
 
 function PayRound({ answer }: { answer: RoundProps["answer"] }) {
@@ -171,13 +172,11 @@ function PayRound({ answer }: { answer: RoundProps["answer"] }) {
     <div className="flex flex-1 flex-col items-center justify-center gap-5">
       <Prompt say={say}>Pay exactly for the {item.name}</Prompt>
       <div className="flex items-center gap-4 rounded-3xl bg-white/85 px-6 py-4 shadow-sm">
-        <span className="text-6xl" aria-hidden>
-          {item.e}
-        </span>
+        <ThingTile thing={item} size="lg" />
         <span className="rounded-xl bg-[#FEF3C7] px-4 py-2 text-3xl font-bold text-[#92400E]">₹{item.price}</span>
       </div>
       <p className="text-lg font-semibold">
-        You are paying: <span className={cn("tabular-nums", sum > item.price ? "text-[#DC2626]" : "text-[#6D28D9]")}>₹{sum}</span>
+        You are paying: <span className={cn("tabular-nums", sum > item.price ? "text-[#DC2626]" : "text-[#C2410C]")}>₹{sum}</span>
       </p>
       <div className="flex flex-wrap justify-center gap-3">
         {COINS.map((m) => (
@@ -187,7 +186,7 @@ function PayRound({ answer }: { answer: RoundProps["answer"] }) {
         ))}
       </div>
       <div className="flex gap-3">
-        <button type="button" disabled={done || paid.length === 0} onClick={() => setPaid([])} className="rounded-full bg-white px-5 py-2.5 font-bold ring-1 ring-[#DDD6FE] disabled:opacity-50">
+        <button type="button" disabled={done || paid.length === 0} onClick={() => setPaid([])} className="rounded-full bg-white px-5 py-2.5 font-bold ring-1 ring-[#FED7AA] disabled:opacity-50">
           Take back
         </button>
         <motion.button
@@ -198,7 +197,7 @@ function PayRound({ answer }: { answer: RoundProps["answer"] }) {
             setDone(true);
             answer(sum === item.price, `₹${item.price}`);
           }}
-          className="rounded-full bg-gradient-to-r from-[#6D28D9] to-[#8B5CF6] px-7 py-2.5 font-bold text-white shadow-[0_4px_0_#4C1D95] disabled:opacity-50"
+          className="rounded-full bg-gradient-to-r from-[#C2410C] to-[#F97316] px-7 py-2.5 font-bold text-white shadow-[0_4px_0_#9A3412] disabled:opacity-50"
         >
           Pay
         </motion.button>
@@ -228,7 +227,7 @@ function makeMarket(kind: number): MarketQ {
           </div>
           <div className="flex">
             {Array.from({ length: n }, (_, i) => (
-              <span key={i} className="size-9 border border-white bg-[#8B5CF6]" />
+              <span key={i} className="size-9 border border-white bg-[#F97316]" />
             ))}
           </div>
         </div>
@@ -246,14 +245,16 @@ function makeMarket(kind: number): MarketQ {
       title: `Share ${total} laddoos equally among ${friends} friends. How many each?`,
       visual: (
         <div className="flex flex-col items-center gap-3">
-          <div className="flex max-w-md flex-wrap justify-center gap-1 text-3xl">
+          <div className="flex max-w-md flex-wrap justify-center gap-1.5" role="img" aria-label={`${total} laddoos`}>
             {Array.from({ length: total }, (_, i) => (
-              <span key={i}>🟠</span>
+              <span key={i} className="size-7 rounded-full bg-[#F59E0B] shadow-[inset_-3px_-3px_0_rgba(0,0,0,0.12)]" />
             ))}
           </div>
-          <div className="flex gap-3 text-4xl">
+          <div className="flex gap-3" role="img" aria-label={`${friends} friends`}>
             {Array.from({ length: friends }, (_, i) => (
-              <span key={i}>{["🧒", "👧", "👦", "🧒🏽"][i]}</span>
+              <span key={i} className="flex size-12 items-center justify-center rounded-full text-white" style={{ background: ["#EA580C", "#16A34A", "#2563EB", "#DB2777"][i] }}>
+                <User className="size-6" />
+              </span>
             ))}
           </div>
         </div>
@@ -293,7 +294,7 @@ function QuestionRound({ kind, answer }: { kind: number; answer: RoundProps["ans
 
 export function MiniMarket({ onScore }: ActivityProps) {
   return (
-    <GameShell meta={getActivity("mini-market")!} emoji="🛒" onScore={onScore}>
+    <GameShell meta={getActivity("mini-market")!} icon={ShoppingCart} onScore={onScore}>
       {(ctx) => (ctx.round % 5 === 0 ? <PayRound answer={ctx.answer} /> : <QuestionRound kind={ctx.round % 5} answer={ctx.answer} />)}
     </GameShell>
   );

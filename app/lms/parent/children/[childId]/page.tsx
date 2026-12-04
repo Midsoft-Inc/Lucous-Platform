@@ -32,10 +32,10 @@ export default async function ChildPage({ params }: { params: Promise<{ childId:
       <Link href="/lms/parent" className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted hover:text-text">
         <ArrowLeft className="size-4" aria-hidden /> All children
       </Link>
-      <div className="mb-8 flex items-center gap-4">
+      <div className="mb-6 flex animate-fade-up items-center gap-4">
         <Avatar name={child.name} src={child.avatarUrl} size="xl" />
         <div>
-          <h1 className="font-serif text-4xl tracking-tight sm:text-5xl">{child.name}</h1>
+          <h1 className="t-page">{child.name}</h1>
           <p className="font-mono text-sm text-muted">{child.learnerId}</p>
         </div>
       </div>

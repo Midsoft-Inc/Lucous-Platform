@@ -1,5 +1,5 @@
-import { GlowBlobs } from "@/components/ui/glow-blobs";
 import { Container } from "@/components/ui/misc";
+import { PageHero } from "./page-hero";
 
 type Props = { title: string; updatedAt?: Date | string | null; text: string };
 
@@ -14,29 +14,31 @@ export function LegalPage({ title, updatedAt, text }: Props) {
     .filter(Boolean);
 
   return (
-    <section className="relative isolate -mt-[72px] overflow-hidden pt-[72px]">
-      <GlowBlobs variant="subtle" />
-      <Container className="max-w-3xl py-16 sm:py-20">
-        <h1 className="font-serif text-5xl tracking-tight sm:text-6xl">{title}</h1>
-        {updatedAt && (
-          <p className="mt-3 text-sm text-muted">
-            Last updated {new Intl.DateTimeFormat("en-IN", { dateStyle: "long" }).format(new Date(updatedAt))}
-          </p>
-        )}
-        <div className="mt-10 flex flex-col gap-4 leading-relaxed text-text/80">
-          {blocks.map((block, i) => {
-            const lines = block.split("\n");
-            const heading = lines[0]!.startsWith("## ") ? lines[0]!.slice(3) : null;
-            const body = heading ? lines.slice(1).join(" ") : lines.join(" ");
-            return (
-              <div key={i}>
-                {heading && <h2 className="mb-2 mt-6 font-serif text-2xl text-text">{heading}</h2>}
-                {body && <p>{body}</p>}
-              </div>
-            );
-          })}
-        </div>
-      </Container>
-    </section>
+    <>
+      <PageHero
+        eyebrow="Legal"
+        title={title}
+        description={updatedAt ? `Last updated ${new Intl.DateTimeFormat("en-IN", { dateStyle: "long" }).format(new Date(updatedAt))}` : undefined}
+      />
+      <section className="section pt-12 sm:pt-14">
+        <Container>
+          <article className="surface-card mx-auto max-w-3xl p-6 sm:p-10">
+            <div className="flex flex-col gap-4 text-[15px] leading-7 text-text/80">
+              {blocks.map((block, i) => {
+                const lines = block.split("\n");
+                const heading = lines[0]!.startsWith("## ") ? lines[0]!.slice(3) : null;
+                const body = heading ? lines.slice(1).join(" ") : lines.join(" ");
+                return (
+                  <div key={i}>
+                    {heading && <h2 className="mb-2 mt-4 text-lg font-semibold text-text first:mt-0">{heading}</h2>}
+                    {body && <p>{body}</p>}
+                  </div>
+                );
+              })}
+            </div>
+          </article>
+        </Container>
+      </section>
+    </>
   );
 }

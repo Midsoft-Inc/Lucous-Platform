@@ -349,8 +349,8 @@ export function YouTubePlayer({ videoId, title, startAt = 0, onReport, onEnded, 
           aria-label={`Play ${title}`}
         >
           <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/50" />
-          <span className="relative flex size-20 items-center justify-center rounded-full bg-white/95 text-[#171329] shadow-lift transition-transform duration-200 hover:scale-105">
-            {ready ? <Play className="ml-1 size-8 fill-current" /> : <span className="size-6 animate-spin rounded-full border-2 border-[#171329]/20 border-t-[#171329]" />}
+          <span className="relative flex size-20 items-center justify-center rounded-full bg-white/95 text-[#1C1917] shadow-lift transition-transform duration-200 hover:scale-105">
+            {ready ? <Play className="ml-1 size-8 fill-current" /> : <span className="size-6 animate-spin rounded-full border-2 border-[#1C1917]/20 border-t-[#1C1917]" />}
           </span>
         </button>
       )}
@@ -369,13 +369,13 @@ export function YouTubePlayer({ videoId, title, startAt = 0, onReport, onEnded, 
       {/* End screen (covers YouTube's suggestions) */}
       {ended && (
         <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 bg-[#0B0B0C]/95 text-white">
-          <p className="font-serif text-3xl">Nice work!</p>
+          <p className="text-xl font-semibold">Nice work!</p>
           <div className="flex gap-3">
             <button type="button" onClick={toggle} className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-sm hover:bg-white/10">
               <RotateCcw className="size-4" /> Replay
             </button>
             {onNext && (
-              <button type="button" onClick={onNext} className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-[#171329] hover:bg-white/90">
+              <button type="button" onClick={onNext} className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-[#1C1917] hover:bg-white/90">
                 Next lesson <SkipForward className="size-4" />
               </button>
             )}

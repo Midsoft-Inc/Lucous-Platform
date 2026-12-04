@@ -65,7 +65,7 @@ export function LoginForm() {
         </TabsTrigger>
       </TabsList>
 
-      <form onSubmit={onSubmit} noValidate className="mt-6 flex flex-col gap-5" aria-describedby={error ? "login-error" : undefined}>
+      <form onSubmit={onSubmit} noValidate className="mt-5 flex flex-col gap-4" aria-describedby={error ? "login-error" : undefined}>
         {mode === "standard" ? (
           <Field label="Email" htmlFor="email">
             <Input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required autoFocus />
@@ -92,7 +92,7 @@ export function LoginForm() {
           label="Password"
           htmlFor="password"
           hint={
-            <Link href="/lms/forgot-password" className="text-text underline-offset-4 hover:underline">
+            <Link href="/lms/forgot-password" className="font-medium text-primary underline-offset-4 hover:underline">
               Forgot password?
             </Link>
           }
@@ -106,13 +106,13 @@ export function LoginForm() {
           </p>
         )}
 
-        <Button type="submit" size="lg" block loading={loading}>
+        <Button type="submit" size="lg" block className="mt-1" loading={loading}>
           Sign in <ArrowRight />
         </Button>
 
         <p className="text-center text-sm text-muted">
           New to Lucous?{" "}
-          <Link href="/courses" className="font-medium text-text underline-offset-4 hover:underline">
+          <Link href="/courses" className="font-medium text-primary underline-offset-4 hover:underline">
             Explore courses
           </Link>
         </p>

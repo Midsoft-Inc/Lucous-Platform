@@ -30,7 +30,7 @@ export default async function TeacherTestsPage() {
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {tests.map((t) => (
-            <article key={t.id} className="flex flex-col rounded-3xl border border-border bg-surface p-5 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-lift">
+            <article key={t.id} className="flex flex-col rounded-2xl border border-border bg-surface p-5 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-lift">
               <div className="flex flex-wrap gap-2">
                 <Badge variant={t.kind === "exam" ? "primary" : "accent"}>{t.kind === "exam" ? "Test / Exam" : "Quiz"}</Badge>
                 {t.questions === 0 && <Badge variant="warning">No questions</Badge>}
@@ -46,7 +46,7 @@ export default async function TeacherTestsPage() {
               <div className="mt-auto flex items-end justify-between pt-5">
                 <div>
                   <p className="text-xs text-muted">Average ({t.attempts} attempts)</p>
-                  <p className="text-2xl font-bold text-primary">{t.average != null ? `${t.average}%` : "—"}</p>
+                  <p className="text-xl font-bold tabular-nums text-primary">{t.average != null ? `${t.average}%` : "—"}</p>
                 </div>
                 <Button asChild size="sm">
                   <Link href={`/lms/teacher/tests/${t.id}`}>Edit &amp; results</Link>

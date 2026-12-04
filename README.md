@@ -1,6 +1,6 @@
 # Lucous
 
-Lucous is a gamified learning platform. It has a public website that sells courses and a full LMS with dashboards for **admins, teachers, students and parents**, styled in purple and white with Poppins.
+Lucous is a gamified learning platform. It has a public website that sells courses and a full LMS with dashboards for **admins, teachers, students and parents**, styled in orange, green and white with Poppins.
 
 **Stack:** Next.js 15 (App Router) · TypeScript · MongoDB Atlas + Mongoose · JWT in httpOnly cookies · Zod · Tailwind CSS + Radix/shadcn-style primitives · Framer Motion · Recharts · FullCalendar · dnd-kit · Razorpay · Nodemailer · Cloudinary.
 
@@ -126,7 +126,7 @@ middleware.ts        Edge JWT check and role routing (re-checked in every API ro
 ## Learning experience (LMS)
 
 ### Design
-Purple and white throughout (primary `#7C3AED`, deep violet `#6D28D9`), with **Poppins** for every font: regular for body text and semibold/bold for headings. Tokens live in `app/globals.css` and dark mode has its own palette. Every LMS role uses a sticky **top navbar**.
+Orange, green and warm white throughout. Primary orange is `#EA580C` and accent green is `#16A34A`. The font is **Poppins**: 400 for body text and 600/700 for headings. Colour tokens are in `app/globals.css`, and dark mode has its own palette. There is one type scale: `.t-display`, `.t-h1`, `.t-h2` and `.t-h3` for the website, `.t-page` and `.t-section` for the LMS, plus `.t-lead`, `.t-eyebrow`, `.t-body` and `.t-small`. Use these classes instead of ad-hoc text sizes. Surfaces use `.surface-card` (static) or `.surface-pop` (lifts on hover). Website sections use `.section` for vertical rhythm, and sub-pages use the shared `PageHero` header. Dialogs, menus and forms animate in with a pop. The UI uses only lucide icons, never emoji. Every LMS role has a sticky **top navbar** with an animated active indicator.
 
 ### Course player (`/lms/student/learn/[courseId]`)
 - **Course map** on the left. You can search lessons and topics, filter by All, To do or Marked for review, and see each module's progress. Lessons show done, current or not-started status, their type and their duration. The map can be collapsed, and becomes a drawer on mobile.

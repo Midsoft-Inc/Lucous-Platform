@@ -13,7 +13,7 @@ export default function GlobalRouteError({ error, reset }: { error: Error & { di
   return (
     <main id="main" className="relative isolate flex min-h-dvh flex-col items-center justify-center px-4 text-center">
       <GlowBlobs variant="subtle" />
-      <h1 className="font-serif text-5xl tracking-tight">Something went wrong</h1>
+      <h1 className="t-h1">Something went wrong</h1>
       <p className="mt-4 max-w-md text-muted">
         An unexpected error occurred. Please try again — if it keeps happening, contact support.
       </p>

@@ -23,10 +23,10 @@ export default async function AdminStudentPage({ params }: { params: Promise<{ u
       <Link href="/lms/admin/users?role=STUDENT" className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted hover:text-text">
         <ArrowLeft className="size-4" aria-hidden /> Students
       </Link>
-      <div className="mb-8 flex items-center gap-4">
+      <div className="mb-6 flex animate-fade-up items-center gap-4">
         <Avatar name={student.name} src={student.avatarUrl} size="xl" />
         <div>
-          <h1 className="font-serif text-4xl tracking-tight">{student.name}</h1>
+          <h1 className="t-page">{student.name}</h1>
           <p className="text-sm text-muted">
             <span className="font-mono">{student.learnerId}</span> · {student.email}
           </p>

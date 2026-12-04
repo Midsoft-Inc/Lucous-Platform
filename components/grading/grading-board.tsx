@@ -38,7 +38,7 @@ export function GradingBoard({ rows, canDelete = false }: { rows: GradingRow[]; 
     <>
       <ul className="flex flex-col gap-3">
         {rows.map((r) => (
-          <li key={r.id} className="flex flex-wrap items-center gap-4 rounded-3xl border border-border bg-surface p-5 shadow-card">
+          <li key={r.id} className="flex flex-wrap items-center gap-4 rounded-2xl border border-border bg-surface p-5 shadow-card">
             <div className="min-w-0 flex-1">
               <p className="text-xs uppercase tracking-widest text-muted">{r.courseTitle}</p>
               <p className="mt-1 font-medium">

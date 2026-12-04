@@ -41,18 +41,18 @@ export default async function ParentHome() {
               <Link
                 key={String(child._id)}
                 href={`/lms/parent/children/${String(child._id)}`}
-                className="group rounded-3xl border border-border bg-surface p-6 shadow-card transition-all hover:-translate-y-0.5 hover:shadow-lift"
+                className="surface-pop group block p-5"
               >
                 <div className="flex items-center gap-4">
                   <Avatar name={child.name} src={child.avatarUrl} size="lg" />
                   <div className="min-w-0 flex-1">
-                    <h2 className="truncate text-2xl">{child.name}</h2>
+                    <h2 className="truncate text-base font-semibold">{child.name}</h2>
                     <p className="font-mono text-sm text-muted">{child.learnerId}</p>
                   </div>
                   <StreakFlame days={child.streak?.current ?? 0} />
                 </div>
-                <XpBar xp={child.xp ?? 0} className="mt-6" />
-                <div className="mt-5 flex items-center justify-between text-sm text-muted">
+                <XpBar xp={child.xp ?? 0} className="mt-5" />
+                <div className="mt-4 flex items-center justify-between border-t border-border pt-4 text-[13px] text-muted">
                   <span>
                     {st?.n ?? 0} course{st?.n === 1 ? "" : "s"} · avg progress {Math.round(st?.avg ?? 0)}%
                     {awaiting.get(String(child._id)) ? ` · ${awaiting.get(String(child._id))} awaiting grading` : ""}

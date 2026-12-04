@@ -93,7 +93,7 @@ export function LearningCalendar({ endpoint, assignmentHref }: Props) {
   const meetingUrl = selected?.meetingUrl && /^https?:\/\//i.test(selected.meetingUrl) ? selected.meetingUrl : null;
 
   return (
-    <div className="lucous-calendar rounded-2xl border border-border bg-surface p-3 shadow-soft sm:p-5">
+    <div className="lucous-calendar surface-card p-3 sm:p-5">
       {error && (
         <p role="alert" className="mb-3 rounded-xl bg-danger-soft px-4 py-2 text-sm text-danger">
           {error}
