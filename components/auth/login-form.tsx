@@ -55,68 +55,77 @@ export function LoginForm() {
   }
 
   return (
-    <Tabs value={mode} onValueChange={(v) => { setMode(v as Mode); setError(null); }}>
-      <TabsList className="grid w-full grid-cols-2">
-        <TabsTrigger value="standard">
-          <GraduationCap /> Learner / Staff
-        </TabsTrigger>
-        <TabsTrigger value="parent">
-          <HeartHandshake /> Parent
-        </TabsTrigger>
-      </TabsList>
+    <div className="flex min-h-screen items-center justify-center px-4 py-10">
+      <div className="w-full max-w-md">
+        <div className="mb-6 text-center">
+          <h1 className="text-2xl font-semibold">Welcome back</h1>
+          <p className="mt-1 text-sm text-muted">Sign in to continue learning with Lucous.</p>
+        </div>
 
-      <form onSubmit={onSubmit} noValidate className="mt-5 flex flex-col gap-4" aria-describedby={error ? "login-error" : undefined}>
-        {mode === "standard" ? (
-          <Field label="Email" htmlFor="email">
-            <Input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required autoFocus />
-          </Field>
-        ) : (
-          <>
-            <Field label="Username" htmlFor="username">
-              <Input id="username" name="username" autoComplete="username" placeholder="sharma.parent" required autoFocus />
+        <Tabs value={mode} onValueChange={(v) => { setMode(v as Mode); setError(null); }}>
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="standard">
+              <GraduationCap /> Learner / Staff
+            </TabsTrigger>
+            <TabsTrigger value="parent">
+              <HeartHandshake /> Parent
+            </TabsTrigger>
+          </TabsList>
+
+          <form onSubmit={onSubmit} noValidate className="mt-5 flex flex-col gap-4" aria-describedby={error ? "login-error" : undefined}>
+            {mode === "standard" ? (
+              <Field label="Email" htmlFor="email">
+                <Input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required autoFocus />
+              </Field>
+            ) : (
+              <>
+                <Field label="Username" htmlFor="username">
+                  <Input id="username" name="username" autoComplete="username" placeholder="sharma.parent" required autoFocus />
+                </Field>
+                <Field label="Child's Learner ID" htmlFor="learnerId" hint="Found on your child's Lucous account, e.g. LC-2026-000123.">
+                  <Input
+                    id="learnerId"
+                    name="learnerId"
+                    placeholder="LC-2026-000123"
+                    autoCapitalize="characters"
+                    className="uppercase placeholder:normal-case"
+                    required
+                  />
+                </Field>
+              </>
+            )}
+
+            <Field
+              label="Password"
+              htmlFor="password"
+              hint={
+                <Link href="/lms/forgot-password" className="font-medium text-primary underline-offset-4 hover:underline">
+                  Forgot password?
+                </Link>
+              }
+            >
+              <PasswordInput id="password" name="password" autoComplete="current-password" required />
             </Field>
-            <Field label="Child's Learner ID" htmlFor="learnerId" hint="Found on your child's Lucous account, e.g. LC-2026-000123.">
-              <Input
-                id="learnerId"
-                name="learnerId"
-                placeholder="LC-2026-000123"
-                autoCapitalize="characters"
-                className="uppercase placeholder:normal-case"
-                required
-              />
-            </Field>
-          </>
-        )}
 
-        <Field
-          label="Password"
-          htmlFor="password"
-          hint={
-            <Link href="/lms/forgot-password" className="font-medium text-primary underline-offset-4 hover:underline">
-              Forgot password?
-            </Link>
-          }
-        >
-          <PasswordInput id="password" name="password" autoComplete="current-password" required />
-        </Field>
+            {error && (
+              <p id="login-error" role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">
+                {error}
+              </p>
+            )}
 
-        {error && (
-          <p id="login-error" role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">
-            {error}
-          </p>
-        )}
+            <Button type="submit" size="lg" block className="mt-1" loading={loading}>
+              Sign in <ArrowRight />
+            </Button>
 
-        <Button type="submit" size="lg" block className="mt-1" loading={loading}>
-          Sign in <ArrowRight />
-        </Button>
-
-        <p className="text-center text-sm text-muted">
-          New to Lucous?{" "}
-          <Link href="/courses" className="font-medium text-primary underline-offset-4 hover:underline">
-            Explore courses
-          </Link>
-        </p>
-      </form>
-    </Tabs>
+            <p className="text-center text-sm text-muted">
+              New to Lucous?{" "}
+              <Link href="/courses" className="font-medium text-primary underline-offset-4 hover:underline">
+                Explore courses
+              </Link>
+            </p>
+          </form>
+        </Tabs>
+      </div>
+    </div>
   );
 }

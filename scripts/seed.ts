@@ -17,6 +17,8 @@ import { DEFAULT_PRIVACY, DEFAULT_REFUND, DEFAULT_TERMS } from "@/lib/legal-defa
 import { storage } from "@/lib/storage";
 import { makeWorksheetPdf } from "./lib/simple-pdf";
 import { seedClass1Maths } from "./lib/class1-maths";
+import { COURSES_3D } from "./lib/courses";
+import { seedCourse as seedCourseDef } from "./lib/seed-course";
 import { SIMULATION_TEMPLATE_HTML } from "@/lib/templates/simulation-template";
 import { awardXp, evaluateBadges } from "@/services/gamification";
 import { recomputeCourseProgress } from "@/services/progress";
@@ -689,6 +691,7 @@ async function main() {
   const courseIds: Types.ObjectId[] = [];
   for (const c of COURSES) courseIds.push(await seedCourse(c, ids.teacher!));
   await seedClass1Maths(ids.teacher!);
+  for (const def of COURSES_3D) await seedCourseDef(def, ids.teacher!);
   await ensureSampleContent();
   await ensureSampleAssessments(ids.teacher!);
 

@@ -8,10 +8,10 @@ export const metadata: Metadata = { title: "Sign in" };
 
 export default function LoginPage() {
   return (
-    <AuthShell title={<>Welcome back</>} description="Sign in to continue learning with Lucous.">
+
       <Suspense fallback={<Skeleton className="h-80 w-full" />}>
         <LoginForm />
       </Suspense>
-    </AuthShell>
+   
   );
 }

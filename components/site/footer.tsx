@@ -19,6 +19,8 @@ const COLUMNS = [
     title: "Company",
     links: [
       { href: "/about", label: "About us" },
+      { href: "/schools", label: "Lucous for Schools" },
+      { href: "/schools#demo", label: "Book a school demo" },
       { href: "/contact", label: "Contact" },
     ],
   },

@@ -2,17 +2,19 @@ import Link from "next/link";
 import {
   ArrowRight,
   BarChart3,
-  CheckCircle2,
+  CalendarCheck2,
+  CalendarDays,
   ChevronDown,
   ClipboardCheck,
+  FileText,
   FlaskConical,
   Gamepad2,
-  GraduationCap,
   HeartHandshake,
   Layers3,
   ListChecks,
   Lock,
   MailCheck,
+  Map as MapIcon,
   MessageCircle,
   PiggyBank,
   PlayCircle,
@@ -20,10 +22,10 @@ import {
   Quote,
   Rocket,
   Search,
-  ShieldCheck,
   Shapes,
   Sparkles,
   Star,
+  Target,
   TrainFront,
   Trophy,
   UsersRound,
@@ -34,11 +36,11 @@ import { TESTIMONIALS } from "@/content/testimonials";
 import { ACTIVITIES } from "@/lib/activities";
 import { CourseCard } from "@/components/courses/course-card";
 import { Button } from "@/components/ui/button";
-import { GlowBlobs } from "@/components/ui/glow-blobs";
 import { Container, EmptyState, SectionHeading } from "@/components/ui/misc";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/motion";
-import { Progress } from "@/components/ui/progress";
-import { listFeaturedCourses } from "@/lib/queries/courses";
+import { listPublishedCourses } from "@/lib/queries/courses";
+import { HomeHero } from "@/components/site/home-hero";
+import { ParentMockup, Showcase, StudentMockup, TeacherMockup } from "@/components/site/showcase";
 
 const PILLARS: { icon: LucideIcon; label: string }[] = [
   { icon: PlayCircle, label: "Bite-sized videos" },
@@ -71,27 +73,6 @@ const SHOWCASE = Object.keys(ACTIVITY_ICON)
   .map((k) => ACTIVITIES.find((a) => a.key === k))
   .filter((a): a is (typeof ACTIVITIES)[number] => Boolean(a));
 
-const ROLES: { icon: LucideIcon; who: string; title: string; points: string[] }[] = [
-  {
-    icon: GraduationCap,
-    who: "Students",
-    title: "A course player that feels like a game",
-    points: ["Course map with progress for every chapter", "Sticky notes and mark for review", "Real exam interface with timer", "XP, levels, streaks and badges"],
-  },
-  {
-    icon: HeartHandshake,
-    who: "Parents",
-    title: "Know exactly how your child is doing",
-    points: ["Progress, scores and recent activity", "Weak topics to revise together", "Assignments, marks and feedback", "Calendar of classes and due dates"],
-  },
-  {
-    icon: UsersRound,
-    who: "Teachers",
-    title: "Everything to run a modern class",
-    points: ["Drag-and-drop course builder", "Quizzes and exams, 5 question types", "Ready-made games, or upload your own", "Grading queue and class analytics"],
-  },
-];
-
 const STEPS: { icon: LucideIcon; title: string; body: string }[] = [
   { icon: Search, title: "Pick a course", body: "Browse courses by class, subject and level." },
   { icon: MailCheck, title: "Verify and pay", body: "Confirm your email with a one-time code and pay securely with Razorpay." },
@@ -114,147 +95,34 @@ const FAQS = [
 ];
 
 export default async function HomePage() {
-  const featured = await listFeaturedCourses(3);
+  const courses = await listPublishedCourses();
 
   return (
     <>
-      {/* ── Hero ─────────────────────────────────────────────────────── */}
-      <section className="relative isolate -mt-16 overflow-hidden pt-16">
-        <GlowBlobs />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-dots opacity-50 [mask-image:radial-gradient(ellipse_at_top,#000_25%,transparent_70%)]" />
-        <Container className="grid items-center gap-14 py-16 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-24">
-          <div className="flex flex-col items-start">
-            <Reveal>
-              <Link
-                href="/courses"
-                className="group inline-flex items-center gap-2 rounded-full border border-border bg-surface py-1 pl-1 pr-3 text-[13px] font-medium shadow-soft transition-colors hover:border-primary/30"
-              >
-                <span className="rounded-full bg-success px-2 py-0.5 text-[11px] font-semibold text-white">New</span>
-                Class 1 – Maths with 16 games and simulations
-                <ArrowRight className="size-3.5 text-primary transition-transform group-hover:translate-x-0.5" aria-hidden />
-              </Link>
-            </Reveal>
-            <Reveal delay={0.06}>
-              <h1 className="t-display mt-6">
-                Learning that feels <span className="text-gradient">like play</span>
-              </h1>
-            </Reveal>
-            <Reveal delay={0.12}>
-              <p className="t-lead mt-5 max-w-xl">
-                Videos, simulations, games, quizzes and worksheets in one guided path. Children understand first, practise by playing, and parents see
-                every step of progress.
-              </p>
-            </Reveal>
-            <Reveal delay={0.18} className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-              <Button asChild size="lg">
-                <Link href="/courses">
-                  Explore courses <ArrowRight />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="secondary">
-                <Link href="/lms/login">Sign in to learn</Link>
-              </Button>
-            </Reveal>
-            <Reveal delay={0.24}>
-              <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[13px] font-medium text-muted">
-                {[
-                  { icon: ShieldCheck, t: "Secure Razorpay checkout" },
-                  { icon: Sparkles, t: "Instant access" },
-                  { icon: HeartHandshake, t: "Parent dashboard" },
-                ].map(({ icon: Icon, t }) => (
-                  <li key={t} className="inline-flex items-center gap-2">
-                    <Icon className="size-4 text-success" aria-hidden /> {t}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
+      <HomeHero />
 
-          {/* Product preview */}
-          <Reveal delay={0.15} y={24} className="relative mx-auto w-full max-w-[520px]" aria-hidden>
-            <div className="rounded-2xl border border-border bg-surface p-2 shadow-pop">
-              <div className="flex items-center gap-1.5 px-3 py-2">
-                <span className="size-2.5 rounded-full bg-[#F87171]" />
-                <span className="size-2.5 rounded-full bg-[#FBBF24]" />
-                <span className="size-2.5 rounded-full bg-[#4ADE80]" />
-                <span className="ml-3 h-5 flex-1 rounded-md bg-surface-2" />
-              </div>
-              <div className="grid gap-2 rounded-xl bg-surface-2 p-2.5 sm:grid-cols-[150px_1fr]">
-                <div className="hidden flex-col gap-1 rounded-lg bg-surface p-2.5 sm:flex">
-                  <p className="px-1.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted">Chapter 4</p>
-                  {(
-                    [
-                      [PlayCircle, "Video", true],
-                      [FlaskConical, "Simulation", true],
-                      [Gamepad2, "Game", false],
-                      [ListChecks, "Quiz", false],
-                      [ClipboardCheck, "Worksheet", false],
-                    ] as const
-                  ).map(([Icon, l, done], i) => (
-                    <div key={l} className={`flex items-center gap-2 rounded-md px-1.5 py-1.5 text-[11px] font-medium ${i === 2 ? "bg-primary-soft text-primary" : "text-muted"}`}>
-                      {done ? <CheckCircle2 className="size-3.5 text-success" /> : <Icon className="size-3.5" />}
-                      {l}
-                    </div>
-                  ))}
-                </div>
-                <div className="flex flex-col gap-2">
-                  <div className="rounded-lg bg-gradient-to-br from-[#FFF7ED] to-[#FFEDD5] p-4 text-[#1C1917]">
-                    <div className="flex items-center justify-between">
-                      <span className="inline-flex items-center gap-1.5 rounded-md bg-white px-2 py-1 text-[11px] font-semibold">
-                        <Gamepad2 className="size-3.5 text-[#EA580C]" /> Balloon Pop Sums
-                      </span>
-                      <span className="inline-flex items-center gap-1 rounded-md bg-white px-2 py-1 text-[11px] font-semibold">
-                        <Star className="size-3 fill-[#F59E0B] text-[#F59E0B]" /> 7 / 10
-                      </span>
-                    </div>
-                    <p className="mt-4 text-center text-2xl font-bold text-[#C2410C]">4 + 3 = ?</p>
-                    <div className="mt-4 flex justify-center gap-3">
-                      {(
-                        [
-                          ["6", "#F97316"],
-                          ["7", "#16A34A"],
-                          ["5", "#F59E0B"],
-                        ] as const
-                      ).map(([n, c], i) => (
-                        <span
-                          key={n}
-                          className="flex h-12 w-10 animate-float items-center justify-center rounded-[50%] text-base font-bold text-white shadow-[inset_-4px_-5px_0_rgba(0,0,0,0.12)]"
-                          style={{ background: c, animationDelay: `${i * 0.5}s` }}
-                        >
-                          {n}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="rounded-lg bg-surface p-3">
-                    <div className="flex items-center justify-between text-[11px] font-medium">
-                      <span className="text-muted">Course progress</span>
-                      <span className="tabular-nums">64%</span>
-                    </div>
-                    <Progress value={64} size="sm" className="mt-2" />
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="absolute -bottom-5 -left-5 hidden animate-float items-center gap-2.5 rounded-xl border border-border bg-surface px-3.5 py-2.5 shadow-lift sm:flex">
-              <span className="flex size-8 items-center justify-center rounded-lg bg-success-soft text-success">
-                <Trophy className="size-4" />
-              </span>
-              <div>
-                <p className="text-[11px] text-muted">Badge unlocked</p>
-                <p className="text-[13px] font-semibold">Quiz Champion</p>
-              </div>
-            </div>
-            <div className="absolute -right-4 -top-5 hidden items-center gap-2.5 rounded-xl border border-border bg-surface px-3.5 py-2.5 shadow-lift sm:flex" style={{ animation: "float 7s ease-in-out 1s infinite" }}>
-              <span className="flex size-8 items-center justify-center rounded-lg bg-primary-soft text-primary">
-                <HeartHandshake className="size-4" />
-              </span>
-              <div>
-                <p className="text-[11px] text-muted">Parent update</p>
-                <p className="text-[13px] font-semibold">Quiz passed · 90%</p>
-              </div>
-            </div>
-          </Reveal>
+      {/* ── Courses (right after the hero) ───────────────────────────── */}
+      <section className="section">
+        <Container>
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <SectionHeading eyebrow="Our courses" title="Start learning today" description="Complete, chapter-by-chapter courses. Every chapter has a video, a simulation, a game, a quiz and a worksheet." />
+            <Button asChild variant="secondary">
+              <Link href="/courses">
+                View all courses <ArrowRight />
+              </Link>
+            </Button>
+          </div>
+          {courses.length ? (
+            <RevealGroup className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {courses.slice(0, 6).map((c, i) => (
+                <RevealItem key={c.id} className="h-full">
+                  <CourseCard course={c} priority={i === 0} />
+                </RevealItem>
+              ))}
+            </RevealGroup>
+          ) : (
+            <EmptyState className="mt-10" title="Courses are on their way" description="New courses are being prepared. Check back soon." />
+          )}
         </Container>
       </section>
 
@@ -273,7 +141,7 @@ export default async function HomePage() {
       </section>
 
       {/* ── Method ───────────────────────────────────────────────────── */}
-      <section className="section">
+      <section id="how-it-works" className="section scroll-mt-16">
         <Container>
           <SectionHeading
             eyebrow="The Lucous method"
@@ -299,30 +167,65 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* ── Featured courses ─────────────────────────────────────────── */}
-      <section className="section border-y border-border bg-surface-2/60">
-        <Container>
-          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-            <SectionHeading eyebrow="Featured courses" title="Start with a favourite" description="Complete, chapter-by-chapter courses with everything included." />
-            <Button asChild variant="secondary">
-              <Link href="/courses">
-                View all courses <ArrowRight />
-              </Link>
-            </Button>
-          </div>
-          {featured.length ? (
-            <RevealGroup className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {featured.map((c, i) => (
-                <RevealItem key={c.id} className="h-full">
-                  <CourseCard course={c} priority={i === 0} />
-                </RevealItem>
-              ))}
-            </RevealGroup>
-          ) : (
-            <EmptyState className="mt-10" title="Courses are on their way" description="New courses are being prepared. Check back soon." />
-          )}
-        </Container>
-      </section>
+      {/* ── Dashboards ───────────────────────────────────────────────── */}
+      <div className="border-t border-border bg-surface-2/50">
+        <Showcase
+          eyebrow="Student dashboard"
+          title={
+            <>
+              Your whole learning life,
+              <br className="hidden sm:block" /> on one screen.
+            </>
+          }
+          description="No more guessing what to study. Every lesson, game and quiz feeds one dashboard that turns results into the next step."
+          features={[
+            { icon: Trophy, title: "XP, levels and badges", body: "Every lesson, game and test feeds one progress system." },
+            { icon: CalendarCheck2, title: "Streaks and deadlines", body: "Daily streaks plus a calendar of quizzes and worksheets due." },
+            { icon: MapIcon, title: "Course map", body: "Chapter-by-chapter progress with mark-for-review and notes." },
+            { icon: Target, title: "Weak-topic radar", body: "Scores roll up by topic, so revision goes where it matters." },
+          ]}
+          cta={{ href: "/courses", label: "Start learning" }}
+          note="Safe and ad-free. Data never sold."
+          mockup={<StudentMockup />}
+        />
+      </div>
+      <Showcase
+        eyebrow="Teacher dashboard"
+        tone="green"
+        reverse
+        title="Teach more. Grade less."
+        description="Everything a teacher does after class, from grading to spotting who needs help, is organised in one place."
+        features={[
+          { icon: ClipboardCheck, title: "Instant quiz grading", body: "Quizzes and tests are marked the moment learners submit." },
+          { icon: UsersRound, title: "Class weak-topic view", body: "See which concept the class is struggling with while there is time to fix it." },
+          { icon: Gamepad2, title: "Ready-made activities", body: "Add built-in games and simulations, or upload your own HTML." },
+          { icon: FileText, title: "Worksheet grading", body: "A grading queue with marks and written feedback for every submission." },
+        ]}
+        cta={{ href: "/contact", label: "Teach with Lucous" }}
+        note="Every class's data stays private."
+        mockup={<TeacherMockup />}
+      />
+      <div className="border-y border-border bg-surface-2/50">
+        <Showcase
+          eyebrow="Parent dashboard"
+          title={
+            <>
+              Know exactly how
+              <br className="hidden sm:block" /> your child is doing.
+            </>
+          }
+          description="A parent login that shows real progress, not just attendance, so you know when to cheer and when to help."
+          features={[
+            { icon: BarChart3, title: "Progress at a glance", body: "Course progress, scores and recent activity in one view." },
+            { icon: Target, title: "What to revise", body: "Weak topics highlighted so you can practise together." },
+            { icon: ClipboardCheck, title: "Marks and feedback", body: "Every graded worksheet with the teacher's comments." },
+            { icon: CalendarDays, title: "Shared calendar", body: "Classes, quizzes and due dates, all in one place." },
+          ]}
+          cta={{ href: "/lms/login", label: "Parent sign in" }}
+          note="Linked securely with your child's Learner ID."
+          mockup={<ParentMockup />}
+        />
+      </div>
 
       {/* ── Games showcase ───────────────────────────────────────────── */}
       <section className="section">
@@ -368,34 +271,6 @@ export default async function HomePage() {
                 </RevealItem>
               );
             })}
-          </RevealGroup>
-        </Container>
-      </section>
-
-      {/* ── For everyone ─────────────────────────────────────────────── */}
-      <section className="section border-y border-border bg-surface-2/60">
-        <Container>
-          <SectionHeading eyebrow="One platform" title="Built for students, parents and teachers" align="center" />
-          <RevealGroup className="mt-12 grid gap-5 lg:grid-cols-3">
-            {ROLES.map((r) => (
-              <RevealItem key={r.who} className="surface-pop flex flex-col p-6 sm:p-7">
-                <div className="flex items-center gap-3">
-                  <span className="flex size-10 items-center justify-center rounded-xl bg-brand text-white">
-                    <r.icon className="size-5" aria-hidden />
-                  </span>
-                  <span className="t-eyebrow">{r.who}</span>
-                </div>
-                <h3 className="mt-5 text-xl font-semibold leading-snug tracking-[-0.01em]">{r.title}</h3>
-                <ul className="mt-5 flex flex-col gap-2.5">
-                  {r.points.map((p) => (
-                    <li key={p} className="flex items-start gap-2.5 text-sm text-muted">
-                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-              </RevealItem>
-            ))}
           </RevealGroup>
         </Container>
       </section>

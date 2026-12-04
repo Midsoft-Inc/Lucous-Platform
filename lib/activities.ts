@@ -5,6 +5,8 @@
  *
  * Client-safe: metadata only, no components.
  */
+import { ACTIVITIES_3D } from "@/lib/activities3d";
+
 export type ActivityKind = "game" | "simulation";
 
 export type ActivityMeta = {
@@ -18,7 +20,7 @@ export type ActivityMeta = {
   topics: string[];
 };
 
-export const ACTIVITIES = [
+const ACTIVITIES_2D = [
   // 1 · Understanding our surroundings
   {
     key: "position-playground",
@@ -222,11 +224,18 @@ export const ACTIVITIES = [
   },
 ] as const satisfies readonly ActivityMeta[];
 
-export type ActivityKey = (typeof ACTIVITIES)[number]["key"];
+/** Every built-in activity: the Class 1 Maths 2D set plus the 3D activities. */
+export const ACTIVITIES: readonly ActivityMeta[] = [
+  ...ACTIVITIES_2D,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  ...ACTIVITIES_3D.map(({ engine, config, ...meta }) => meta),
+];
+
+export type ActivityKey = string;
 export const ACTIVITY_KEYS = ACTIVITIES.map((a) => a.key) as [ActivityKey, ...ActivityKey[]];
 
 export function getActivity(key: string | null | undefined): ActivityMeta | null {
-  return (ACTIVITIES as readonly ActivityMeta[]).find((a) => a.key === key) ?? null;
+  return ACTIVITIES.find((a) => a.key === key) ?? null;
 }
 
 /** Score message every built-in game reports when a round finishes (out of maxScore). */

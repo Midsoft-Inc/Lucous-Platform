@@ -39,7 +39,7 @@ export function numberChoices(answer: number, count: number, min: number, max: n
 }
 
 const COLORS = ["#C2410C", "#EA580C", "#F97316", "#FDBA74", "#22C55E", "#F59E0B"];
-function burst() {
+export function burst() {
   confetti({ particleCount: 90, spread: 80, origin: { y: 0.5 }, colors: COLORS, disableForReducedMotion: true });
 }
 
@@ -123,7 +123,7 @@ export function Stage({ children, className }: { children: ReactNode; className?
   );
 }
 
-function Intro({ meta, icon: Icon, cta, onStart }: { meta: ActivityMeta; icon: LucideIcon; cta: string; onStart: () => void }) {
+export function Intro({ meta, icon: Icon, cta, onStart }: { meta: ActivityMeta; icon: LucideIcon; cta: string; onStart: () => void }) {
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-5 px-6 py-8 text-center">
       <motion.div
@@ -174,7 +174,7 @@ type RoundCtx = {
   locked: boolean;
 };
 
-const PRAISE = ["Great job!", "Super!", "Well done!", "Brilliant!", "You got it!", "Awesome!"];
+export const PRAISE = ["Great job!", "Super!", "Well done!", "Brilliant!", "You got it!", "Awesome!"];
 
 /**
  * Intro → 10 rounds with instant feedback → result with stars. Reports the
@@ -232,8 +232,6 @@ export function GameShell({
     setPlay((p) => p + 1);
     setPhase("play");
   };
-
-  const stars = score / rounds >= 0.9 ? 3 : score / rounds >= 0.6 ? 2 : score > 0 ? 1 : 0;
 
   return (
     <Stage>
@@ -294,39 +292,45 @@ export function GameShell({
         </>
       )}
 
-      {phase === "done" && (
-        <div className="flex flex-1 flex-col items-center justify-center gap-5 px-6 py-10 text-center">
-          <div className="flex gap-2" aria-label={`${stars} of 3 stars`}>
-            {[0, 1, 2].map((i) => (
-              <motion.span
-                key={i}
-                initial={{ scale: 0, rotate: -90 }}
-                animate={{ scale: 1, rotate: 0 }}
-                transition={{ delay: 0.2 + i * 0.2, type: "spring", stiffness: 260, damping: 12 }}
-              >
-                <Star className={cn("size-14", i < stars ? "fill-[#F59E0B] text-[#F59E0B]" : "fill-[#E7E5E4] text-[#FED7AA]")} aria-hidden />
-              </motion.span>
-            ))}
-          </div>
-          <div>
-            <h2 className="text-3xl font-bold">{stars === 3 ? "Superstar!" : stars === 2 ? "Great work!" : "Good try!"}</h2>
-            <p className="mt-2 text-lg">
-              You got <strong className="text-[#C2410C]">{score}</strong> out of {rounds} right.
-            </p>
-            <p className="mt-1 text-sm text-[#6B7280]">{score / rounds >= 0.6 ? "Lesson complete! Your score is saved." : "Score 6 or more to complete this lesson."}</p>
-          </div>
-          <motion.button
-            type="button"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={start}
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#C2410C] to-[#F97316] px-7 py-3.5 text-base font-bold text-white shadow-[0_6px_0_#9A3412]"
-          >
-            <RotateCcw className="size-5" aria-hidden /> Play again
-          </motion.button>
-        </div>
-      )}
+      {phase === "done" && <ResultScreen score={score} rounds={rounds} onReplay={start} />}
     </Stage>
+  );
+}
+
+/** Stars, score and a replay button shown when a game ends. */
+export function ResultScreen({ score, rounds, onReplay }: { score: number; rounds: number; onReplay: () => void }) {
+  const stars = score / rounds >= 0.9 ? 3 : score / rounds >= 0.6 ? 2 : score > 0 ? 1 : 0;
+  return (
+    <div className="flex flex-1 flex-col items-center justify-center gap-5 px-6 py-10 text-center">
+      <div className="flex gap-2" aria-label={`${stars} of 3 stars`}>
+        {[0, 1, 2].map((i) => (
+          <motion.span
+            key={i}
+            initial={{ scale: 0, rotate: -90 }}
+            animate={{ scale: 1, rotate: 0 }}
+            transition={{ delay: 0.2 + i * 0.2, type: "spring", stiffness: 260, damping: 12 }}
+          >
+            <Star className={cn("size-14", i < stars ? "fill-[#F59E0B] text-[#F59E0B]" : "fill-[#E7E5E4] text-[#FED7AA]")} aria-hidden />
+          </motion.span>
+        ))}
+      </div>
+      <div>
+        <h2 className="text-3xl font-bold">{stars === 3 ? "Superstar!" : stars === 2 ? "Great work!" : "Good try!"}</h2>
+        <p className="mt-2 text-lg">
+          You got <strong className="text-[#C2410C]">{score}</strong> out of {rounds} right.
+        </p>
+        <p className="mt-1 text-sm text-[#6B7280]">{score / rounds >= 0.6 ? "Lesson complete! Your score is saved." : "Score 6 or more to complete this lesson."}</p>
+      </div>
+      <motion.button
+        type="button"
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        onClick={onReplay}
+        className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#C2410C] to-[#F97316] px-7 py-3.5 text-base font-bold text-white shadow-[0_6px_0_#9A3412]"
+      >
+        <RotateCcw className="size-5" aria-hidden /> Play again
+      </motion.button>
+    </div>
   );
 }
 
@@ -438,7 +442,7 @@ export const NUMBER_NAMES = [
   "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty",
 ];
 
-function GameIcon({ icon: Icon }: { icon: LucideIcon }) {
+export function GameIcon({ icon: Icon }: { icon: LucideIcon }) {
   return <Icon className="size-4 text-[#EA580C]" aria-hidden />;
 }
 

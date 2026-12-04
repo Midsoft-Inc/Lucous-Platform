@@ -1,0 +1,13 @@
+/** All built-in 3D activities, by course. */
+import { ENGLISH1_ACTIVITIES } from "./english1";
+import { MATHS2_ACTIVITIES } from "./maths2";
+import { MATHS3_ACTIVITIES } from "./maths3";
+import { MATHS4_ACTIVITIES } from "./maths4";
+import { WORK3_ACTIVITIES } from "./work3";
+import type { Activity3D } from "./types";
+
+export const ACTIVITIES_3D: Activity3D[] = [...ENGLISH1_ACTIVITIES, ...MATHS2_ACTIVITIES, ...MATHS3_ACTIVITIES, ...WORK3_ACTIVITIES, ...MATHS4_ACTIVITIES];
+
+export function getActivity3D(key: string | null | undefined): Activity3D | null {
+  return ACTIVITIES_3D.find((a) => a.key === key) ?? null;
+}

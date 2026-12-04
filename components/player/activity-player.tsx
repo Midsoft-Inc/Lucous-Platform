@@ -3,7 +3,9 @@
 import { useCallback, useRef, useState } from "react";
 import { Maximize, RotateCcw } from "lucide-react";
 import { ACTIVITY_COMPONENTS } from "@/components/activities";
-import { getActivity, type ActivityKey } from "@/lib/activities";
+import { Activity3DView } from "@/components/activities3d";
+import { getActivity } from "@/lib/activities";
+import { getActivity3D } from "@/lib/activities3d";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/misc";
 import { ScoreBar, useScoreSubmit, type ScoreResult } from "./game-player";
@@ -22,7 +24,8 @@ type Props = {
 /** Runs a built-in Lucous activity (React game or simulation) inside the course player. */
 export function ActivityPlayer({ lessonId, activityKey, initialBest, initialAttempts, onResult, onComplete, preview }: Props) {
   const meta = getActivity(activityKey);
-  const Component = meta ? ACTIVITY_COMPONENTS[meta.key as ActivityKey] : null;
+  const activity3d = getActivity3D(activityKey);
+  const Component = meta && !activity3d ? ACTIVITY_COMPONENTS[meta.key] : null;
   const [reloadKey, setReloadKey] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const completedRef = useRef(false);
@@ -42,7 +45,7 @@ export function ActivityPlayer({ lessonId, activityKey, initialBest, initialAtte
     onCompleteRef.current?.();
   }, [preview]);
 
-  if (!meta || !Component) return <EmptyState title="Activity unavailable" description="This activity could not be found. Ask your teacher to check the lesson." />;
+  if (!meta || (!Component && !activity3d)) return <EmptyState title="Activity unavailable" description="This activity could not be found. Ask your teacher to check the lesson." />;
 
   const fullscreen = () => {
     const el = containerRef.current;
@@ -54,7 +57,11 @@ export function ActivityPlayer({ lessonId, activityKey, initialBest, initialAtte
   return (
     <div className="flex flex-col gap-3">
       <div ref={containerRef} className="relative [&:fullscreen]:flex [&:fullscreen]:items-center [&:fullscreen]:bg-bg [&:fullscreen]:p-6">
-        <Component key={reloadKey} onScore={handleScore} onComplete={handleComplete} />
+        {activity3d ? (
+          <Activity3DView key={reloadKey} activity={activity3d} onScore={handleScore} onComplete={handleComplete} />
+        ) : (
+          Component && <Component key={reloadKey} onScore={handleScore} onComplete={handleComplete} />
+        )}
         {saving && (
           <span className="absolute right-3 top-3 rounded-full bg-black/70 px-3 py-1 text-xs text-white" role="status">
             Saving score…

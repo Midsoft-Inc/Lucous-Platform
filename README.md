@@ -161,6 +161,16 @@ Grading happens **only on the server**, and correct answers are never sent to th
 ### Class 1 – Maths course
 `npm run seed` creates it, and so does `npm run seed:class1` on its own (`-- --reset` rebuilds it while nobody is enrolled). It has 8 chapters, and each one runs **Video → Simulation → Game → Quiz (5 MCQs) → Assignment (PDF worksheet)**. The course ends with the 20-question **Class 1 Maths Test** (30 minutes, 2 attempts). The videos are left empty. To add one, open **Courses → Class 1 – Maths → the video lesson → Edit** in the course builder and paste the YouTube link. Until then, students see "Video coming soon".
 
+### 3D courses (Class 1 English, Class 2 Maths, Class 3 Maths, Class 3 Work Education, Class 4 Maths)
+
+`npm run seed` creates these too, and so does `npm run seed:courses` on its own (`-- --only class-2-maths` for one course, `-- --reset` to rebuild courses nobody is enrolled in). Each chapter is **Video → 3D Simulation → 3D Game → Quiz (5 MCQs) → Assignment (PDF worksheet)**, and each course ends with a final test. Video links are left empty, just like Class 1 Maths.
+
+The 3D activities are built with three.js, React Three Fiber and drei:
+- `components/activities3d/` holds 6 game engines (lane runner, fruit catch, balloon/fish/planet shooter, conveyor sorter, block puzzle builder, island quest) and 14 simulation engines (letter cubes, word workshop, transform machine, prepositions, explorable 3D worlds, solid shapes, base-ten blocks, number-line frog, arrays and sharing, fraction cake, balance/ruler/jug, clock, symmetry, bar graph, area and perimeter).
+- `lib/activities3d/` holds each course's activity content. A game's questions can be a generator, so every play gets new questions.
+- Course text, quizzes, worksheets and final tests live in `scripts/lib/courses/`.
+- three.js loads only when an activity opens.
+
 ## Payments (Razorpay)
 
 ### Flow
