@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import type { NextRequest, NextResponse } from "next/server";
@@ -96,11 +97,14 @@ export async function getOptionalUser(req: NextRequest): Promise<SessionUser | n
   return resolveUser(req.cookies.get(SESSION_COOKIE)?.value);
 }
 
-/** For Server Components / layouts. */
-export async function getCurrentUser(): Promise<SessionUser | null> {
+/**
+ * For Server Components / layouts. Memoised per request with React cache(), so
+ * a layout and its page share one database lookup instead of two.
+ */
+export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
   const store = await cookies();
   return resolveUser(store.get(SESSION_COOKIE)?.value);
-}
+});
 
 /** For Server Components: redirects to login / own dashboard when not allowed. */
 export async function requirePageUser(roles?: Role[]): Promise<SessionUser> {

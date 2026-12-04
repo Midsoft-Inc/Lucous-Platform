@@ -117,7 +117,9 @@ export function StatCard({ label, value, hint, icon, className }: StatCardProps)
 /** Borderless table primitives. */
 export function Table({ className, ...props }: React.TableHTMLAttributes<HTMLTableElement>) {
   return (
-    <div className="w-full overflow-x-auto scrollbar-thin">
+    // w-0 + min-w-full: fills its container but never widens it, so wide tables
+    // scroll inside their card on phones instead of pushing the page sideways.
+    <div className="w-0 min-w-full overflow-x-auto scrollbar-thin">
       <table className={cn("w-full caption-bottom text-sm", className)} {...props} />
     </div>
   );

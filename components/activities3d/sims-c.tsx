@@ -94,7 +94,7 @@ function BeakerGlyph() {
 function BalanceTool({ mark }: { mark: (id: string) => void }) {
   const [obj, setObj] = useState(0);
   const [weights, setWeights] = useState<number[]>([]);
-  const [balanced, setBalanced] = useState<string[]>([]);
+  const [, setBalanced] = useState<string[]>([]);
   const [boom, setBoom] = useState(0);
   const o = WEIGH[obj]!;
   const right = weights.reduce((a, b) => a + b, 0);
@@ -230,7 +230,7 @@ const CM = 0.38;
 function RulerTool({ mark }: { mark: (id: string) => void }) {
   const [obj, setObj] = useState(0);
   const [reading, setReading] = useState(0);
-  const [done, setDone] = useState<string[]>([]);
+  const [, setDone] = useState<string[]>([]);
   const [boom, setBoom] = useState(0);
   const o = LENGTHS[obj]!;
   useEffect(() => {

@@ -43,7 +43,7 @@ export function Showcase({ eyebrow, tone = "orange", title, description, feature
   const green = tone === "green";
   return (
     <section className={cn("section overflow-hidden", className)}>
-      <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div className={cn("flex flex-col", reverse && "lg:order-2")}>
           <Reveal>
             <span
@@ -54,10 +54,10 @@ export function Showcase({ eyebrow, tone = "orange", title, description, feature
             >
               {eyebrow}
             </span>
-            <h2 className="mt-5 text-[2rem] font-bold leading-[1.1] tracking-[-0.03em] sm:text-[2.75rem]">{title}</h2>
+            <h2 className="mt-4 text-[1.75rem] font-bold leading-[1.12] tracking-[-0.03em] sm:mt-5 sm:text-[2.75rem]">{title}</h2>
             <p className="t-lead mt-4 max-w-xl">{description}</p>
           </Reveal>
-          <RevealGroup className="mt-9 grid gap-x-8 gap-y-7 sm:grid-cols-2">
+          <RevealGroup className="mt-7 grid gap-x-8 gap-y-5 sm:mt-9 sm:grid-cols-2 sm:gap-y-7">
             {features.map((f) => (
               <RevealItem key={f.title} className="flex gap-4">
                 <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-xl", green ? "bg-success-soft text-success" : "bg-primary-soft text-primary")}>
@@ -70,7 +70,7 @@ export function Showcase({ eyebrow, tone = "orange", title, description, feature
               </RevealItem>
             ))}
           </RevealGroup>
-          <Reveal delay={0.1} className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <Reveal delay={0.1} className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-9">
             <Button asChild size="lg" variant={green ? "success" : "primary"}>
               <Link href={cta.href}>
                 {cta.label} <ArrowRight />
@@ -83,7 +83,7 @@ export function Showcase({ eyebrow, tone = "orange", title, description, feature
             )}
           </Reveal>
         </div>
-        <Reveal delay={0.1} y={28} className={cn("w-full", reverse && "lg:order-1")}>
+        <Reveal delay={0.1} y={28} className={cn("hidden w-full sm:block", reverse && "lg:order-1")}>
           {mockup}
         </Reveal>
       </Container>

@@ -12,7 +12,7 @@ export function HomeHero() {
     <section className="relative isolate -mt-16 overflow-hidden pt-16">
       <GlowBlobs />
       <div aria-hidden className="absolute inset-0 -z-10 bg-dots opacity-50 [mask-image:radial-gradient(ellipse_at_top,#000_25%,transparent_70%)]" />
-      <Container className="grid items-center gap-14 py-16 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-24">
+      <Container className="grid items-center gap-10 py-10 sm:gap-14 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-24">
         <div className="flex flex-col items-start">
           <Reveal>
             <Link

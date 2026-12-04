@@ -8,7 +8,7 @@ import { EnrollStepper } from "@/components/enroll/enroll-stepper";
 import { GlowBlobs } from "@/components/ui/glow-blobs";
 import { Container } from "@/components/ui/misc";
 import { getCurrentUser } from "@/lib/auth/session";
-import { getPublishedCourseCard } from "@/lib/queries/courses";
+import { getPublicCourseCard } from "@/lib/queries/public";
 import { toPaise } from "@/lib/razorpay";
 import { formatDuration } from "@/lib/utils";
 import { effectivePrice } from "@/models";
@@ -19,7 +19,7 @@ type Params = Promise<{ courseId: string }>;
 
 export default async function EnrollPage({ params }: { params: Params }) {
   const { courseId } = await params;
-  const course = await getPublishedCourseCard(courseId);
+  const course = await getPublicCourseCard(courseId);
   if (!course) notFound();
 
   // Prefill for signed-in students buying another course.

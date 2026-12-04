@@ -143,6 +143,9 @@ export function TextBlock({
   );
 }
 
+/** True on phone-sized screens (client only). */
+const isSmallScreen = () => typeof window !== "undefined" && window.innerWidth < 640;
+
 // ── Scene ─────────────────────────────────────────────────────────────
 /** The 3D canvas every engine draws in: soft sky, warm lights, shadows. */
 export function Scene({
@@ -168,8 +171,9 @@ export function Scene({
   return (
     <div className={cn("relative h-[420px] w-full touch-none select-none overflow-hidden rounded-2xl sm:h-[470px]", className)} style={{ background: bg }}>
       <Canvas
-        shadows
-        dpr={[1, 1.75]}
+        // Phones: skip shadow maps and cap pixel density so games stay smooth.
+        shadows={!isSmallScreen()}
+        dpr={isSmallScreen() ? [1, 1.5] : [1, 1.75]}
         camera={{ position: camera.position, fov: camera.fov ?? 45 }}
         onCreated={({ camera: cam }) => cam.lookAt(...target)}
         gl={{ antialias: true, powerPreference: "high-performance" }}

@@ -12,14 +12,14 @@ import { Button } from "@/components/ui/button";
 import { GlowBlobs } from "@/components/ui/glow-blobs";
 import { Container } from "@/components/ui/misc";
 import { LESSON_META, LESSON_TYPE_LIST } from "@/lib/lesson-meta";
-import { getCourseDetail } from "@/lib/queries/courses";
+import { getPublicCourseDetail } from "@/lib/queries/public";
 import { formatDuration } from "@/lib/utils";
 
 type Params = Promise<{ slug: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
-  const course = await getCourseDetail(slug);
+  const course = await getPublicCourseDetail(slug);
   if (!course) return { title: "Course not found" };
   return {
     title: course.title,
@@ -39,7 +39,7 @@ const PLURAL: Record<string, string> = {
 
 export default async function CourseDetailPage({ params }: { params: Params }) {
   const { slug } = await params;
-  const course = await getCourseDetail(slug);
+  const course = await getPublicCourseDetail(slug);
   if (!course) notFound();
 
   const enrollHref = `/enroll/${course.id}`;
@@ -241,6 +241,21 @@ export default async function CourseDetailPage({ params }: { params: Params }) {
           </div>
         </aside>
       </Container>
+
+      {/* Phone/tablet: price and Enroll always in reach (sticks above the footer). */}
+      <div
+        className="sticky bottom-0 z-30 border-t border-border bg-surface/95 px-4 pt-3 shadow-[0_-8px_24px_rgb(28_25_23/0.08)] backdrop-blur lg:hidden"
+        style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
+      >
+        <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
+          <Price price={course.price} discountPrice={course.discountPrice} />
+          <Button asChild className="shrink-0">
+            <Link href={enrollHref}>
+              Enroll now <ArrowRight />
+            </Link>
+          </Button>
+        </div>
+      </div>
     </>
   );
 }

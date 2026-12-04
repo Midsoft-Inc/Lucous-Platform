@@ -21,6 +21,8 @@ export async function connectDB(): Promise<typeof mongoose> {
       .connect(env.MONGODB_URI, {
         bufferCommands: false,
         maxPoolSize: 10,
+        // Keep a couple of connections open so requests don't pay a new TLS handshake.
+        minPoolSize: 2,
         serverSelectionTimeoutMS: 10_000,
       })
       .catch((err) => {

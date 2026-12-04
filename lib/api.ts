@@ -1,6 +1,8 @@
+import { revalidateTag } from "next/cache";
 import { NextResponse, type NextRequest } from "next/server";
 import { ZodError, type ZodTypeAny, type output } from "zod";
 import { connectDB } from "@/lib/db";
+import { PUBLIC_TAGS } from "@/lib/queries/public";
 
 /** Consistent API envelope used by every route: { success, data, error }. */
 export type ApiResponse<T> =
@@ -51,7 +53,14 @@ export function route<P = Record<string, string>>(handler: Handler<P>) {
     try {
       await connectDB();
       const params = ctx?.params ? await ctx.params : ({} as P);
-      return await handler(req, { params });
+      const res = await handler(req, { params });
+      // Teacher/admin writes can change courses or site settings shown on the
+      // public website: drop those cached entries so visitors see it at once.
+      if (req.method !== "GET" && res.ok && /^\/api\/(teacher|admin)\//.test(req.nextUrl.pathname)) {
+        revalidateTag(PUBLIC_TAGS.courses);
+        if (req.nextUrl.pathname.startsWith("/api/admin/settings")) revalidateTag(PUBLIC_TAGS.settings);
+      }
+      return res;
     } catch (err) {
       if (err instanceof ApiError) {
         const res = fail(err.status, err.message, err.code, err.details);

@@ -38,7 +38,7 @@ import { CourseCard } from "@/components/courses/course-card";
 import { Button } from "@/components/ui/button";
 import { Container, EmptyState, SectionHeading } from "@/components/ui/misc";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/motion";
-import { listPublishedCourses } from "@/lib/queries/courses";
+import { getPublicCourses } from "@/lib/queries/public";
 import { HomeHero } from "@/components/site/home-hero";
 import { ParentMockup, Showcase, StudentMockup, TeacherMockup } from "@/components/site/showcase";
 
@@ -95,7 +95,7 @@ const FAQS = [
 ];
 
 export default async function HomePage() {
-  const courses = await listPublishedCourses();
+  const courses = await getPublicCourses();
 
   return (
     <>
@@ -104,16 +104,16 @@ export default async function HomePage() {
       {/* ── Courses (right after the hero) ───────────────────────────── */}
       <section className="section">
         <Container>
-          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end sm:gap-6">
             <SectionHeading eyebrow="Our courses" title="Start learning today" description="Complete, chapter-by-chapter courses. Every chapter has a video, a simulation, a game, a quiz and a worksheet." />
-            <Button asChild variant="secondary">
+            <Button asChild variant="secondary" className="w-fit">
               <Link href="/courses">
                 View all courses <ArrowRight />
               </Link>
             </Button>
           </div>
           {courses.length ? (
-            <RevealGroup className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <RevealGroup className="rail mt-6 grid gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3">
               {courses.slice(0, 6).map((c, i) => (
                 <RevealItem key={c.id} className="h-full">
                   <CourseCard course={c} priority={i === 0} />
@@ -149,18 +149,20 @@ export default async function HomePage() {
             description="Children don't just watch. They explore, play, check and practise, so every idea is understood before it is tested."
             align="center"
           />
-          <RevealGroup className="relative mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          <RevealGroup className="relative mt-8 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-5">
             <div aria-hidden className="absolute left-[10%] right-[10%] top-[52px] hidden border-t border-dashed border-primary/30 lg:block" />
             {PATH.map((s, i) => (
-              <RevealItem key={s.title} className="surface-pop relative flex flex-col items-center p-6 text-center">
-                <span className="relative flex size-12 items-center justify-center rounded-xl bg-brand text-white shadow-glow">
+              <RevealItem key={s.title} className="surface-pop relative flex items-center gap-4 p-4 text-left sm:flex-col sm:items-center sm:gap-0 sm:p-6 sm:text-center sm:last:col-span-2 lg:last:col-span-1">
+                <span className="relative flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand text-white shadow-glow sm:size-12">
                   <s.icon className="size-5" aria-hidden />
                   <span className="absolute -right-2 -top-2 flex size-5 items-center justify-center rounded-full border-2 border-surface bg-success text-[10px] font-bold text-white">
                     {i + 1}
                   </span>
                 </span>
-                <h3 className="t-h3 mt-4">{s.title}</h3>
-                <p className="t-small mt-1.5">{s.body}</p>
+                <div className="min-w-0">
+                  <h3 className="t-h3 sm:mt-4">{s.title}</h3>
+                  <p className="t-small mt-0.5 sm:mt-1.5">{s.body}</p>
+                </div>
               </RevealItem>
             ))}
           </RevealGroup>
@@ -229,14 +231,14 @@ export default async function HomePage() {
 
       {/* ── Games showcase ───────────────────────────────────────────── */}
       <section className="section">
-        <Container className="grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:items-center lg:gap-16">
-          <div className="flex flex-col gap-8">
+        <Container className="grid gap-8 sm:gap-12 lg:grid-cols-[1fr_1.35fr] lg:items-center lg:gap-16">
+          <div className="flex flex-col gap-6 sm:gap-8">
             <SectionHeading
               eyebrow="Games and simulations"
               title="Practice children ask for"
               description="Built-in games and simulations made for young learners: quick rounds, instant feedback, stars to win and instructions read aloud."
             />
-            <ul className="grid gap-3 sm:grid-cols-2">
+            <ul className="grid grid-cols-2 gap-3">
               {(
                 [
                   [Volume2, "Read-aloud instructions"],
@@ -254,7 +256,7 @@ export default async function HomePage() {
               ))}
             </ul>
           </div>
-          <RevealGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <RevealGroup className="rail grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {SHOWCASE.map((a) => {
               const Icon = ACTIVITY_ICON[a.key]!;
               const game = a.kind === "game";
@@ -279,17 +281,19 @@ export default async function HomePage() {
       <section className="section">
         <Container>
           <SectionHeading eyebrow="Getting started" title="From curious to confident in four steps" align="center" />
-          <RevealGroup className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <RevealGroup className="mt-8 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
             {STEPS.map((s, i) => (
-              <RevealItem key={s.title} className="surface-pop relative overflow-hidden p-6">
+              <RevealItem key={s.title} className="surface-pop relative flex items-start gap-4 overflow-hidden p-4 sm:block sm:p-6">
                 <span className="absolute right-5 top-4 text-4xl font-bold leading-none text-text/[0.06]" aria-hidden>
                   0{i + 1}
                 </span>
-                <span className="flex size-10 items-center justify-center rounded-xl bg-primary-soft text-primary">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
                   <s.icon className="size-5" aria-hidden />
                 </span>
-                <h3 className="t-h3 mt-5">{s.title}</h3>
-                <p className="t-small mt-1.5">{s.body}</p>
+                <div className="min-w-0 pr-8 sm:pr-0">
+                  <h3 className="t-h3 sm:mt-5">{s.title}</h3>
+                  <p className="t-small mt-0.5 sm:mt-1.5">{s.body}</p>
+                </div>
               </RevealItem>
             ))}
           </RevealGroup>
@@ -300,10 +304,10 @@ export default async function HomePage() {
       <section className="section border-y border-border bg-surface-2/60">
         <Container>
           <SectionHeading eyebrow="Voices" title="Loved by learners and parents" align="center" />
-          <RevealGroup className="mt-12 grid gap-5 md:grid-cols-3">
+          <RevealGroup className="rail mt-8 grid gap-5 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
             {TESTIMONIALS.map((t) => (
               <RevealItem key={t.name} className="h-full">
-                <figure className="surface-pop flex h-full flex-col p-6 sm:p-7">
+                <figure className="surface-pop flex h-full flex-col p-5 sm:p-7">
                   <div className="flex items-center justify-between">
                     <Quote className="size-6 text-primary" aria-hidden />
                     <span className="flex gap-0.5" role="img" aria-label="Rated 5 out of 5">

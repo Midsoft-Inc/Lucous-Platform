@@ -310,7 +310,32 @@
 
   /* Website section rhythm */
   .section {
-    @apply py-16 sm:py-20 lg:py-24;
+    @apply py-12 sm:py-16 lg:py-24;
+  }
+
+  /* Phone-only swipe row: a grid that becomes a horizontal snap carousel below
+     640px (one card and a peek of the next), and stays a grid from sm up. */
+  @media (max-width: 639px) {
+    .rail {
+      display: flex !important;
+      gap: 0.75rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      margin-inline: -1.25rem;
+      padding-inline: 1.25rem;
+      padding-bottom: 0.25rem;
+      scroll-padding-inline: 1.25rem;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .rail::-webkit-scrollbar {
+      display: none;
+    }
+    .rail > * {
+      flex: 0 0 84%;
+      min-width: 0;
+      scroll-snap-align: start;
+    }
   }
 
   /* Elevated "pop" surface used by cards, panels and forms */

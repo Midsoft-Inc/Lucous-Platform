@@ -1,14 +1,13 @@
 import { Footer } from "@/components/site/footer";
 import { Navbar } from "@/components/site/navbar";
-import { connectDB } from "@/lib/db";
-import { getSettings } from "@/models";
+import { getPublicSettings } from "@/lib/queries/public";
 
-// Public pages read courses and site settings from MongoDB on each request.
+// Rendered per request, but courses and settings come from the data cache
+// (lib/queries/public.ts), so a page view normally skips MongoDB entirely.
 export const dynamic = "force-dynamic";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  await connectDB();
-  const settings = await getSettings();
+  const settings = await getPublicSettings();
   return (
     <div className="flex min-h-dvh flex-col">
       <Navbar />

@@ -5,7 +5,7 @@ import { CourseCard } from "@/components/courses/course-card";
 import { CourseFilters } from "@/components/courses/course-filters";
 import { PageHero } from "@/components/site/page-hero";
 import { Container, EmptyState } from "@/components/ui/misc";
-import { listCategories, listPublishedCourses } from "@/lib/queries/courses";
+import { getPublicCategories, searchPublicCourses } from "@/lib/queries/public";
 
 export const metadata: Metadata = {
   title: "Courses",
@@ -17,8 +17,8 @@ type SearchParams = Promise<{ q?: string; category?: string }>;
 export default async function CoursesPage({ searchParams }: { searchParams: SearchParams }) {
   const { q = "", category = "" } = await searchParams;
   const [courses, categories] = await Promise.all([
-    listPublishedCourses({ q, category: category || undefined }),
-    listCategories(),
+    searchPublicCourses({ q, category: category || undefined }),
+    getPublicCategories(),
   ]);
 
   return (

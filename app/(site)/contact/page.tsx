@@ -3,12 +3,12 @@ import { Clock3, Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/site/contact-form";
 import { PageHero } from "@/components/site/page-hero";
 import { Container } from "@/components/ui/misc";
-import { getSettings } from "@/models";
+import { getPublicSettings } from "@/lib/queries/public";
 
 export const metadata: Metadata = { title: "Contact", description: "Get in touch with the Lucous team." };
 
 export default async function ContactPage() {
-  const settings = await getSettings();
+  const settings = await getPublicSettings();
   const details = [
     { icon: Mail, label: "Email", value: settings?.contactEmail ?? "", href: `mailto:${settings?.contactEmail}` },
     { icon: Phone, label: "Phone", value: settings?.contactPhone ?? "", href: `tel:${settings?.contactPhone?.replace(/\s/g, "")}` },
