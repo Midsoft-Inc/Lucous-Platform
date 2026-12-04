@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Gauge, Maximize, Minimize, Pause, Play, RotateCcw, SkipForward, Volume1, Volume2, VolumeX } from "lucide-react";
+import { Gauge, Maximize, Minimize, Pause, Play, RotateCcw, SkipForward } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // ── Minimal YouTube IFrame API types ──────────────────────────────────
@@ -95,7 +95,6 @@ export function YouTubePlayer({ videoId, title, startAt = 0, onReport, onEnded, 
   const [buffering, setBuffering] = useState(false);
   const [current, setCurrent] = useState(startAt);
   const [duration, setDuration] = useState(0);
-  const [volume, setVolume] = useState(100);
   const [muted, setMuted] = useState(false);
   const [rate, setRate] = useState(1);
   const [speedOpen, setSpeedOpen] = useState(false);
@@ -158,7 +157,6 @@ export function YouTubePlayer({ videoId, title, startAt = 0, onReport, onEnded, 
             onReady: (e: { target: YTPlayer }) => {
               setReady(true);
               setDuration(e.target.getDuration());
-              setVolume(e.target.getVolume());
               setMuted(e.target.isMuted());
             },
             onStateChange: (e: { data: number }) => {
@@ -251,14 +249,6 @@ export function YouTubePlayer({ videoId, title, startAt = 0, onReport, onEnded, 
     lastTime.current = clamped;
     setCurrent(clamped);
   };
-  const changeVolume = (v: number) => {
-    p()?.setVolume(v);
-    setVolume(v);
-    if (v > 0 && muted) {
-      p()?.unMute();
-      setMuted(false);
-    }
-  };
   const toggleMute = () => {
     if (muted) p()?.unMute();
     else p()?.mute();
@@ -311,7 +301,6 @@ export function YouTubePlayer({ videoId, title, startAt = 0, onReport, onEnded, 
     };
   });
 
-  const VolumeIcon = muted || volume === 0 ? VolumeX : volume < 50 ? Volume1 : Volume2;
   const pct = duration ? (current / duration) * 100 : 0;
 
   return (
@@ -329,7 +318,10 @@ export function YouTubePlayer({ videoId, title, startAt = 0, onReport, onEnded, 
       role="region"
       aria-label={`Video: ${title}`}
     >
-      <div ref={hostRef} className="absolute inset-0 [&_iframe]:size-full" />
+      {/* The YouTube frame is 128px taller than the box and centred, so the video
+          still fills it exactly while YouTube's title bar (top) and logo (bottom)
+          sit in the cropped-off strips and are never visible. */}
+      <div ref={hostRef} className="pointer-events-none absolute inset-x-0 -bottom-16 -top-16 [&_iframe]:size-full" />
 
       {/* Click shield: blocks YouTube's title, logo, "Watch on YouTube" and end-screen links. */}
       <div
@@ -355,9 +347,18 @@ export function YouTubePlayer({ videoId, title, startAt = 0, onReport, onEnded, 
         </button>
       )}
 
-      {/* Scrim while paused hides YouTube's pause overlays */}
-      {started && !playing && !ended && (
-        <div className="pointer-events-none absolute inset-0 z-[15] bg-gradient-to-b from-black/80 via-black/20 to-black/60" />
+      {/* While paused, cover the frame completely so YouTube's pause overlays
+          ("More videos", title, channel) never show. */}
+      {started && !playing && !ended && !buffering && (
+        <div
+          className="pointer-events-none absolute inset-0 z-[15] flex items-center justify-center bg-cover bg-center"
+          style={{ backgroundImage: `url(https://i.ytimg.com/vi/${videoId}/hqdefault.jpg)` }}
+        >
+          <span className="absolute inset-0 bg-black/55" />
+          <span className="relative flex size-16 items-center justify-center rounded-full bg-white/95 text-[#1C1917] shadow-lift">
+            <Play className="ml-1 size-7 fill-current" />
+          </span>
+        </div>
       )}
 
       {buffering && playing && (
@@ -411,21 +412,6 @@ export function YouTubePlayer({ videoId, title, startAt = 0, onReport, onEnded, 
             <button type="button" onClick={toggle} className="player-btn" aria-label={playing ? "Pause" : "Play"}>
               {playing ? <Pause className="fill-current" /> : <Play className="fill-current" />}
             </button>
-            <div className="group/vol flex items-center">
-              <button type="button" onClick={toggleMute} className="player-btn" aria-label={muted ? "Unmute" : "Mute"}>
-                <VolumeIcon />
-              </button>
-              <input
-                type="range"
-                min={0}
-                max={100}
-                value={muted ? 0 : volume}
-                onChange={(e) => changeVolume(Number(e.target.value))}
-                aria-label="Volume"
-                className="player-range hidden w-0 transition-all duration-200 group-hover/vol:w-20 focus:w-20 sm:block"
-                style={{ ["--pct" as string]: `${muted ? 0 : volume}%` }}
-              />
-            </div>
             <span className="ml-1 text-xs tabular-nums text-white/80">
               {fmt(current)} / {fmt(duration)}
             </span>

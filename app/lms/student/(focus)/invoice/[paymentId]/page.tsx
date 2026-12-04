@@ -35,10 +35,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ paymen
         <div className="absolute inset-x-0 top-0 h-1.5 bg-brand" aria-hidden />
         <header className="flex flex-col justify-between gap-6 sm:flex-row">
           <div>
-            <div className="flex items-center gap-2">
-              <LogoMark />
-              <span className="text-2xl font-bold tracking-tight">Lucous</span>
-            </div>
+            <LogoMark className="text-2xl" />
             <p className="mt-3 text-sm text-[#57534E]">{settings?.address}</p>
             <p className="text-sm text-[#57534E]">{settings?.contactEmail}</p>
           </div>
