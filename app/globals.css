@@ -1,0 +1,267 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Lucous design tokens. Values are RGB channels so Tailwind opacity modifiers work
+ * (e.g. bg-primary/10). Hex equivalents are noted alongside.
+ */
+@layer base {
+  :root {
+    --bg: 248 247 253;          /* #F8F7FD — near-white with a violet tint */
+    --surface: 255 255 255;     /* #FFFFFF */
+    --surface-2: 243 241 252;   /* #F3F1FC */
+    --border: 233 229 246;      /* #E9E5F6 */
+    --text: 23 19 41;           /* #171329 */
+    --muted: 104 99 128;        /* #686380 */
+    --primary: 124 58 237;      /* #7C3AED */
+    --primary-soft: 237 233 254;/* #EDE9FE */
+    --primary-fg: 255 255 255;
+    --accent: 109 40 217;       /* #6D28D9 */
+    --accent-soft: 243 238 255; /* #F3EEFF */
+    --success: 22 163 74;       /* #16A34A */
+    --success-soft: 220 252 231;
+    --warning: 217 119 6;       /* #D97706 */
+    --warning-soft: 254 243 199;
+    --danger: 220 38 38;        /* #DC2626 */
+    --danger-soft: 254 226 226;
+    --ink: 109 40 217;          /* solid primary buttons: deep violet #6D28D9 */
+    --ink-fg: 255 255 255;
+    /* Chart series (validated: CVD-safe pair, lightness band for this surface) */
+    --chart-1: 124 58 237;      /* #7C3AED */
+    --chart-2: 8 145 178;       /* #0891B2 */
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg: 14 11 24;             /* #0E0B18 */
+    --surface: 23 19 38;
+    --surface-2: 31 26 50;
+    --border: 46 40 72;
+    --text: 244 242 252;
+    --muted: 166 160 190;
+    --primary: 157 115 250;
+    --primary-soft: 44 30 84;
+    --primary-fg: 255 255 255;
+    --accent: 180 148 252;
+    --accent-soft: 38 28 70;
+    --success: 34 197 94;
+    --success-soft: 18 46 30;
+    --warning: 251 191 36;
+    --warning-soft: 52 40 12;
+    --danger: 248 113 113;
+    --danger-soft: 56 20 20;
+    --ink: 139 92 246;
+    --ink-fg: 255 255 255;
+    --chart-1: 139 92 246;      /* #8B5CF6 */
+    --chart-2: 14 165 198;      /* #0EA5C6 */
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg text-text font-sans antialiased;
+  }
+
+  /* Poppins everywhere; headings bold. */
+  h1, h2, h3, h4, .font-display {
+    @apply font-sans font-semibold tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-primary/20;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary/60 ring-offset-2 ring-offset-bg;
+  }
+}
+
+@layer utilities {
+  /* Legacy display class: now bold Poppins. */
+  .font-serif {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .text-gradient {
+    font-style: normal;
+    background-image: linear-gradient(135deg, #6D28D9 0%, #8B5CF6 50%, #C084FC 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Subtle film grain overlay; apply to a positioned container. */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+
+  /* Faint violet dot grid for section backdrops. */
+  .bg-dots {
+    background-image: radial-gradient(rgb(var(--primary) / 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Gradient hairline border for premium cards (container needs position: relative). */
+  .ring-gradient::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgb(124 58 237 / 0.55), rgb(192 132 252 / 0.15) 40%, rgb(124 58 237 / 0.05) 60%, rgb(192 132 252 / 0.45));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Fade the edges of a horizontally scrolling strip. */
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Video player controls ─────────────────────────────────────────── */
+@layer components {
+  .player-btn {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 [&_svg]:size-[18px];
+  }
+  .player-range {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 999px;
+    cursor: pointer;
+    background: linear-gradient(to right, #7C3AED 0%, #A855F7 var(--pct, 0%), rgb(255 255 255 / 0.25) var(--pct, 0%));
+  }
+  .player-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+  }
+  .player-range::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+  }
+}
+
+/* ── FullCalendar theme (uses Lucous tokens, so dark mode just works) ── */
+.lucous-calendar .fc {
+  --fc-border-color: rgb(var(--border));
+  --fc-page-bg-color: rgb(var(--surface));
+  --fc-neutral-bg-color: rgb(var(--surface-2));
+  --fc-today-bg-color: rgb(var(--primary-soft) / 0.55);
+  --fc-now-indicator-color: rgb(var(--primary));
+  --fc-event-border-color: transparent;
+  --fc-small-font-size: 0.75rem;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  color: rgb(var(--text));
+}
+.lucous-calendar .fc .fc-toolbar {
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.lucous-calendar .fc .fc-toolbar-title {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.lucous-calendar .fc .fc-button {
+  border-radius: 999px !important;
+  border: 1px solid rgb(var(--border));
+  background: rgb(var(--surface));
+  color: rgb(var(--text));
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 0.4rem 0.9rem;
+  text-transform: capitalize;
+  box-shadow: none !important;
+}
+.lucous-calendar .fc .fc-button:hover {
+  background: rgb(var(--surface-2));
+}
+.lucous-calendar .fc .fc-button-group {
+  gap: 0.25rem;
+}
+.lucous-calendar .fc .fc-button-primary:not(:disabled).fc-button-active,
+.lucous-calendar .fc .fc-button-primary:not(:disabled):active {
+  background: rgb(var(--ink));
+  border-color: rgb(var(--ink));
+  color: rgb(var(--ink-fg));
+}
+.lucous-calendar .fc .fc-button:focus-visible {
+  outline: 2px solid rgb(var(--primary) / 0.6);
+  outline-offset: 2px;
+}
+.lucous-calendar .fc .fc-scrollgrid {
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.lucous-calendar .fc .fc-col-header-cell-cushion {
+  padding: 0.6rem 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgb(var(--muted));
+}
+.lucous-calendar .fc .fc-daygrid-day-number {
+  font-size: 0.8125rem;
+  padding: 0.4rem 0.55rem;
+  color: rgb(var(--muted));
+}
+.lucous-calendar .fc .fc-day-today .fc-daygrid-day-number {
+  color: rgb(var(--primary));
+  font-weight: 600;
+}
+.lucous-calendar .fc .fc-event {
+  border-radius: 0.5rem;
+  padding: 1px 4px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.lucous-calendar .fc .fc-daygrid-event-dot {
+  border-color: currentColor;
+}
+.lucous-calendar .fc-theme-standard td,
+.lucous-calendar .fc-theme-standard th {
+  border-color: rgb(var(--border));
+}

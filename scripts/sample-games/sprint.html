@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>__TITLE__</title>
+<style>
+  :root { --bg:#F8F7FD; --ink:#171329; --muted:#686380; --line:#E9E5F6; --orange:#7C3AED; --indigo:#0891B2; --ok:#16A34A; --bad:#DC2626; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .glow { position:fixed; width:60vmax; height:60vmax; border-radius:50%; filter: blur(80px); opacity:.25; z-index:0; }
+  .g1 { background:#6D28D9; left:-20vmax; top:-25vmax; } .g2 { background:#C084FC; right:-20vmax; bottom:-25vmax; }
+  .card { position:relative; z-index:1; width:min(560px, 92vw); background:#fff; border:1px solid var(--line); border-radius:24px; padding:28px; box-shadow:0 20px 50px -20px rgba(0,0,0,.2); text-align:center; }
+  h1 { font-family: Georgia, serif; font-weight:400; font-size: clamp(26px, 5vw, 36px); margin:0 0 6px; letter-spacing:-.5px; }
+  p { color: var(--muted); margin: 0 0 18px; }
+  .hud { display:flex; justify-content:space-between; font-size:14px; color:var(--muted); margin-bottom:14px; }
+  .bar { height:6px; background:#F0ECE6; border-radius:99px; overflow:hidden; margin-bottom:22px; }
+  .bar > i { display:block; height:100%; width:100%; background: linear-gradient(90deg,#6D28D9,#8B5CF6,#C084FC); transition: width .25s linear; }
+  .q { font-family: Georgia, serif; font-size: clamp(34px, 8vw, 54px); margin: 6px 0 22px; letter-spacing:-1px; }
+  .opts { display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+  button { font: inherit; cursor:pointer; border-radius: 999px; border:1px solid var(--line); background:#fff; padding:14px 10px; font-size:20px; font-weight:600; transition: transform .1s, background .15s, border-color .15s; }
+  button:hover { border-color:#d9d3ca; transform: translateY(-1px); }
+  button:focus-visible { outline: 3px solid rgba(255,107,44,.4); outline-offset:2px; }
+  button.right { background:#DCFCE7; border-color: var(--ok); }
+  button.wrong { background:#FEE2E2; border-color: var(--bad); }
+  .primary { background: var(--ink); color:#F8F7FD; border-color: var(--ink); padding:14px 28px; font-size:16px; }
+  .primary:hover { background:#222; }
+  .big { font-family: Georgia, serif; font-size:64px; margin: 6px 0; }
+  .hint { font-size:12px; color: var(--muted); margin-top:16px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<main class="card" aria-live="polite">
+  <section id="start">
+    <h1>__TITLE__</h1>
+    <p>__SUBTITLE__</p>
+    <button class="primary" id="go">Start · 60 seconds</button>
+    <div class="hint">Tip: use keys 1–4 to answer</div>
+  </section>
+  <section id="play" class="hidden">
+    <div class="hud"><span id="qnum">Question 1 / 10</span><span id="score">Score 0</span><span id="time">60s</span></div>
+    <div class="bar"><i id="timebar"></i></div>
+    <div class="q" id="question"></div>
+    <div class="opts" id="opts"></div>
+  </section>
+  <section id="done" class="hidden">
+    <h1>Time's up!</h1>
+    <div class="big" id="final">0 / 10</div>
+    <p id="msg"></p>
+    <button class="primary" id="again">Play again</button>
+  </section>
+</main>
+<script>
+(function () {
+  var MODE = "__MODE__"; // "maths" | "sequence"
+  var TOTAL = 10, SECONDS = 60;
+  var questions = [], i = 0, score = 0, left = SECONDS, timer = null, locked = false;
+
+  function rnd(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+  function shuffle(a) { for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
+
+  function mathsQ() {
+    var ops = ["+", "−", "×"], op = ops[rnd(0, 2)], a, b, ans;
+    if (op === "+") { a = rnd(12, 89); b = rnd(11, 59); ans = a + b; }
+    else if (op === "−") { a = rnd(40, 99); b = rnd(11, a - 5); ans = a - b; }
+    else { a = rnd(3, 12); b = rnd(3, 12); ans = a * b; }
+    return { text: a + " " + op + " " + b, answer: ans };
+  }
+  function sequenceQ() {
+    var start = rnd(1, 9), kind = rnd(0, 2), seq = [], n;
+    if (kind === 0) { var step = rnd(2, 9); for (n = 0; n < 4; n++) seq.push(start + n * step); return { text: seq.join(", ") + ", ?", answer: start + 4 * step }; }
+    if (kind === 1) { var mul = rnd(2, 3); var v = start; for (n = 0; n < 4; n++) { seq.push(v); v *= mul; } return { text: seq.join(", ") + ", ?", answer: v }; }
+    var a = rnd(1, 3), b = rnd(2, 4); seq = [a, b]; for (n = 2; n < 5; n++) seq.push(seq[n - 1] + seq[n - 2]);
+    return { text: seq.slice(0, 4).join(", ") + ", ?", answer: seq[4] };
+  }
+  function build() {
+    questions = [];
+    for (var k = 0; k < TOTAL; k++) {
+      var q = MODE === "sequence" ? sequenceQ() : mathsQ(), opts = [q.answer];
+      while (opts.length < 4) { var d = q.answer + rnd(-10, 10); if (d !== q.answer && d >= 0 && opts.indexOf(d) < 0) opts.push(d); }
+      q.options = shuffle(opts); questions.push(q);
+    }
+  }
+  function $(id) { return document.getElementById(id); }
+  function show(id) { ["start", "play", "done"].forEach(function (s) { $(s).classList.toggle("hidden", s !== id); }); }
+
+  function render() {
+    var q = questions[i]; locked = false;
+    $("qnum").textContent = "Question " + (i + 1) + " / " + TOTAL;
+    $("score").textContent = "Score " + score;
+    $("question").textContent = q.text;
+    var box = $("opts"); box.innerHTML = "";
+    q.options.forEach(function (o, idx) {
+      var b = document.createElement("button"); b.textContent = o; b.setAttribute("aria-label", "Option " + (idx + 1) + ": " + o);
+      b.onclick = function () { choose(b, o); }; box.appendChild(b);
+    });
+  }
+  function choose(btn, value) {
+    if (locked) return; locked = true;
+    var right = value === questions[i].answer;
+    if (right) score++;
+    btn.classList.add(right ? "right" : "wrong");
+    setTimeout(function () { i++; if (i >= TOTAL) finish(); else render(); }, 350);
+  }
+  function tick() {
+    left--; $("time").textContent = left + "s"; $("timebar").style.width = (left / SECONDS * 100) + "%";
+    if (left <= 0) finish();
+  }
+  function start() { build(); i = 0; score = 0; left = SECONDS; $("time").textContent = left + "s"; $("timebar").style.width = "100%"; show("play"); render(); clearInterval(timer); timer = setInterval(tick, 1000); }
+  function finish() {
+    clearInterval(timer); timer = null; show("done");
+    $("final").textContent = score + " / " + TOTAL;
+    $("msg").textContent = score >= 8 ? "Brilliant! 🌟" : score >= 6 ? "Great work — you passed!" : "Good try — practice makes perfect.";
+    // Report the score to Lucous (the parent page validates origin and shape).
+    window.parent.postMessage({ type: "LUCOUS_SCORE", score: score, maxScore: TOTAL }, "*");
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if ($("play").classList.contains("hidden")) return;
+    var n = parseInt(e.key, 10); if (n >= 1 && n <= 4) { var b = $("opts").children[n - 1]; if (b) b.click(); }
+  });
+  $("go").onclick = start; $("again").onclick = start;
+})();
+</script>
+</body>
+</html>
