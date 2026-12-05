@@ -71,6 +71,8 @@ export async function fulfillEnrollment(orderId: string, paymentId: string, opts
 
   let plainPassword: string | null = null;
   let userCreated = false;
+  /** True when the email should read as a brand-new account (created now, or creation crashed before emailing). */
+  let newAccount = false;
   let learnerId = "";
   let courseTitle = "";
 
@@ -94,6 +96,7 @@ export async function fulfillEnrollment(orderId: string, paymentId: string, opts
           mustChangePassword: true,
         });
         userCreated = true;
+        newAccount = true;
         await Payment.updateOne({ _id: payment._id }, { $set: { createdUser: user._id } });
       } catch (err) {
         // Another purchase created this email in parallel: just enrol that account.
@@ -109,10 +112,18 @@ export async function fulfillEnrollment(orderId: string, paymentId: string, opts
     ) {
       // A previous attempt created this account but crashed before emailing the
       // credentials. Issue a fresh temporary password so the learner isn't locked out.
+      newAccount = true;
       plainPassword = generateInitialPassword(user.name);
       user.passwordHash = await hashPassword(plainPassword);
       user.mustChangePassword = true;
       user.sessionVersion = (user.sessionVersion ?? 0) + 1;
+      await user.save();
+    } else if (user.role === "STUDENT" && user.mustChangePassword) {
+      // Returning learner who never replaced their temporary password: we can't
+      // read the old one (only its hash is stored), so issue a fresh temporary
+      // password and include it in this enrolment email. It replaces the old one.
+      plainPassword = generateInitialPassword(user.name);
+      user.passwordHash = await hashPassword(plainPassword);
       await user.save();
     }
 
@@ -168,7 +179,7 @@ export async function fulfillEnrollment(orderId: string, paymentId: string, opts
   // ── Emails (after commit; failures are logged, never thrown) ─────────
   const welcomeSent = await sendEmail({
     to: payment.email,
-    ...welcomeEmail({ name: payment.name, email: payment.email, password: plainPassword, learnerId, courseTitle }),
+    ...welcomeEmail({ name: payment.name, email: payment.email, password: plainPassword, learnerId, courseTitle, newAccount }),
   });
   const receiptSent = await sendEmail({
     to: payment.email,

@@ -47,6 +47,7 @@ export function EnrollStepper({ courseId, courseTitle, amountPaise, initial }: P
   const [cooldown, setCooldown] = useState(0);
   const [otpError, setOtpError] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
+  const [checking, setChecking] = useState(false);
   const [verifying, setVerifying] = useState(false);
   const [token, setToken] = useState<{ email: string; value: string } | null>(null);
 
@@ -81,8 +82,27 @@ export function EnrollStepper({ courseId, courseTitle, amountPaise, initial }: P
       return;
     }
     setToken(null);
+    void continueWithEmail(normalised.email);
+  }
+
+  /** Existing students skip the code: their email was verified when the account was made. */
+  async function continueWithEmail(email: string) {
+    setChecking(true);
+    try {
+      const known = await api<{ verified: boolean; verificationToken?: string }>("/api/otp/known", { method: "POST", json: { email } });
+      if (known.verified && known.verificationToken) {
+        setToken({ email, value: known.verificationToken });
+        toast.success("Email already verified");
+        setStep(2);
+        return;
+      }
+    } catch {
+      // Fall back to the normal code step.
+    } finally {
+      setChecking(false);
+    }
     setStep(1);
-    if (otpSentTo !== normalised.email) void sendOtp(normalised.email);
+    if (otpSentTo !== email) void sendOtp(email);
   }
 
   // ── Step 2 ───────────────────────────────────────────────────────────
@@ -138,8 +158,7 @@ export function EnrollStepper({ courseId, courseTitle, amountPaise, initial }: P
     setToken(null);
     setOtpSentTo(null);
     toast.error("Your email verification expired. Please verify again.");
-    setStep(1);
-    void sendOtp(details.email);
+    void continueWithEmail(details.email);
   }
 
   // ── Layout ───────────────────────────────────────────────────────────
@@ -223,7 +242,7 @@ export function EnrollStepper({ courseId, courseTitle, amountPaise, initial }: P
                   />
                 </div>
               </Field>
-              <Button type="submit" size="lg">
+              <Button type="submit" size="lg" loading={checking}>
                 Continue <ArrowRight />
               </Button>
             </form>

@@ -79,7 +79,7 @@ export function otpEmail(code: string, purpose: "ENROLL" | "RESET_PASSWORD") {
 }
 
 export function passwordChangedEmail(name: string) {
-  const loginUrl = `${env.APP_URL}/lms/login`;
+  const loginUrl = env.LOGIN_URL;
   const html = emailLayout({
     preheader: "Your Lucous password was changed.",
     heading: "Password updated",
@@ -109,25 +109,30 @@ type WelcomeInput = {
   password: string | null;
   learnerId: string;
   courseTitle: string;
+  /** False when an existing account got a fresh temporary password. */
+  newAccount?: boolean;
 };
 
-export function welcomeEmail({ name, email, password, learnerId, courseTitle }: WelcomeInput) {
-  const loginUrl = `${env.APP_URL}/lms/login`;
+export function welcomeEmail({ name, email, password, learnerId, courseTitle, newAccount = true }: WelcomeInput) {
+  const loginUrl = env.LOGIN_URL;
+  const forgotUrl = loginUrl.replace(/\/lms\/login$/, "/lms/forgot-password");
   const first = name.split(" ")[0] ?? name;
   const rows: [string, string][] = [
     ["Course", courseTitle],
     ["Login email", email],
-    ...(password ? ([["Temporary password", password]] as [string, string][]) : []),
+    [password ? "Temporary password" : "Password", password ?? "The password you set for Lucous"],
     ["Learner ID", learnerId],
   ];
   const html = emailLayout({
     preheader: `You're enrolled in ${courseTitle}. Here's how to start.`,
-    heading: password ? `Welcome to Lucous, ${first}!` : `You're enrolled, ${first}!`,
+    heading: password && newAccount ? `Welcome to Lucous, ${first}!` : `You're enrolled, ${first}!`,
     body: `<p style="margin:0 0 8px 0;">You now have access to <strong>${esc(courseTitle)}</strong>.</p>
       ${
-        password
+        password && newAccount
           ? `<p style="margin:0;">We've created your Lucous account. Sign in with the details below — you'll be asked to choose your own password the first time.</p>`
-          : `<p style="margin:0;">The course has been added to your existing Lucous account. Sign in with your usual password.</p>`
+          : password
+          ? `<p style="margin:0;">The course has been added to your Lucous account. You hadn't chosen your own password yet, so here is a fresh temporary password. It replaces the one in your earlier email, and you'll be asked to choose your own when you sign in.</p>`
+          : `<p style="margin:0;">The course has been added to your existing Lucous account. Sign in with the email below and the password you set. Forgot it? <a href="${forgotUrl}" style="color:#EA580C;font-weight:600;">Reset your password</a> in a minute.</p>`
       }
       ${detailRows(rows)}
       <p style="margin:0;color:#57534E;font-size:13px;">Share your Learner ID with a parent or guardian so they can follow your progress.</p>`,
@@ -138,7 +143,7 @@ export function welcomeEmail({ name, email, password, learnerId, courseTitle }: 
     `Hi ${first}, you're enrolled in ${courseTitle} on Lucous.`,
     `Login: ${loginUrl}`,
     `Email: ${email}`,
-    password ? `Temporary password: ${password} (you'll be asked to change it)` : `Use your existing password.`,
+    password ? `Temporary password: ${password} (you'll be asked to change it)` : `Password: the one you set. Forgot it? Reset it at ${forgotUrl}`,
     `Learner ID: ${learnerId}`,
   ].join("\n");
   return { subject: `You're enrolled: ${courseTitle}`, html, text };
@@ -172,7 +177,7 @@ export function receiptEmail(r: ReceiptInput) {
         ["Payment ID", r.paymentId],
       ])}
       <p style="margin:0;color:#57534E;font-size:13px;">You can download a printable invoice any time from My Account → Payments.</p>`,
-    cta: { label: "Go to my courses", url: `${env.APP_URL}/lms/login` },
+    cta: { label: "Go to my courses", url: env.LOGIN_URL },
     footerNote: "Payments are securely processed by Razorpay.",
   });
   const text = `Payment receipt\nInvoice: ${r.invoiceNumber}\nCourse: ${r.courseTitle}\nAmount: ${amount}\nMethod: ${r.method}\nDate: ${date}\nOrder: ${r.orderId}\nPayment: ${r.paymentId}`;
@@ -195,7 +200,7 @@ export function contactEmail(input: { name: string; email: string; phone?: strin
 
 /** Sent when an admin creates an account or resets a password. */
 export function credentialsEmail(input: { name: string; loginId: string; password: string; learnerId?: string | null; reason: "created" | "reset" }) {
-  const loginUrl = `${env.APP_URL}/lms/login`;
+  const loginUrl = env.LOGIN_URL;
   const first = input.name.split(" ")[0] ?? input.name;
   const html = emailLayout({
     preheader: input.reason === "created" ? "Your Lucous account is ready." : "Your Lucous password was reset.",

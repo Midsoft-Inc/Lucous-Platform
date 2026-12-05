@@ -59,6 +59,10 @@ export const env = {
     const password = optional("ADMIN_PASS");
     return username && password ? { username, password } : null;
   },
+  /** Sign-in link used in every email (EMAIL_LOGIN_URL overrides it). */
+  get LOGIN_URL() {
+    return optional("EMAIL_LOGIN_URL", "https://www.lucous.in/lms/login");
+  },
   get isProd() {
     return process.env.NODE_ENV === "production";
   },

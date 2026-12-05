@@ -138,3 +138,33 @@ export async function consumeVerificationToken(email: string, purpose: OtpPurpos
   );
   if (!doc) throw new ApiError(401, "Email verification expired. Please verify your email again.", "OTP_TOKEN_INVALID");
 }
+
+/**
+ * Issues a checkout verification token without sending a code, for an email
+ * that is already proven (it belongs to an existing student account, verified
+ * when that account was first created). Same token format, lifetime and checks
+ * as a token earned by typing a code, so checkout treats both identically.
+ */
+export async function issueTrustedVerification(email: string, purpose: OtpPurpose) {
+  const now = new Date();
+  const token = randomBytes(32).toString("base64url");
+  const expiresAt = new Date(now.getTime() + VERIFICATION_TOKEN_TTL_MS);
+  await Otp.findOneAndUpdate(
+    { email, purpose },
+    {
+      $set: {
+        codeHash: hmac(`trusted:${randomBytes(16).toString("hex")}`), // no usable code
+        attempts: OTP_MAX_ATTEMPTS,
+        lastSentAt: new Date(0), // never blocks sending a real code later
+        expiresAt: now,
+        verifiedAt: now,
+        verificationTokenHash: hashToken(token),
+        verificationTokenExpiresAt: expiresAt,
+        purgeAt: new Date(now.getTime() + PURGE_AFTER_MS),
+      },
+      $unset: { consumedAt: 1 },
+    },
+    { upsert: true },
+  );
+  return { verificationToken: token, expiresAt };
+}
