@@ -24,7 +24,7 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/client/toast";
 import type { SessionUser } from "@/lib/auth/session";
 import { api } from "@/lib/client/api";
 import { cn } from "@/lib/utils";

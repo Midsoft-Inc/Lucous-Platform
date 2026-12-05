@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, CalendarDays, FileText, ListTree, Rocket, Undo2, Users } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/client/toast";
 import type { BuilderData } from "@/lib/queries/teacher";
 import { api, ClientApiError } from "@/lib/client/api";
 import { Badge } from "@/components/ui/badge";

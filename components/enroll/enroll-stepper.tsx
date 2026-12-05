@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check, MailCheck, Pencil } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/client/toast";
 import { api, ClientApiError } from "@/lib/client/api";
 import { cn } from "@/lib/utils";
 import { emailSchema, indianPhoneSchema, otpCodeSchema, personNameSchema } from "@/lib/validators";

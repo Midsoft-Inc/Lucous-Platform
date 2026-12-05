@@ -20,7 +20,8 @@ const nextConfig = {
     optimizePackageImports: ["lucide-react", "framer-motion", "recharts", "@react-three/drei"],
   },
   images: {
-    formats: ["image/avif", "image/webp"],
+    // WebP only: AVIF encoding is several times slower on small servers.
+    formats: ["image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30,
     remotePatterns: [
       { protocol: "https", hostname: "res.cloudinary.com" },

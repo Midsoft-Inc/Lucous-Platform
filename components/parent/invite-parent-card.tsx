@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Check, Copy, HeartHandshake } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/client/toast";
 import { api, ClientApiError } from "@/lib/client/api";
 import { formatDate } from "@/lib/utils";
 import { Button } from "@/components/ui/button";

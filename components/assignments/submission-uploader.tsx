@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { FileUp, Paperclip, X } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/client/toast";
 import type { AssignmentView } from "@/lib/queries/student";
 import { api, ClientApiError } from "@/lib/client/api";
 import { celebrateBadges } from "@/lib/client/celebrate";

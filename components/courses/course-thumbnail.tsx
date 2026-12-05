@@ -26,13 +26,32 @@ function hash(text: string) {
 }
 
 /** Course image, or an on-brand tile (orange, green or amber, chosen per course) when none is uploaded. */
+/**
+ * Cloudinary uploads are resized and compressed by Cloudinary's own CDN
+ * (f_auto/q_auto) instead of our server's image optimiser, which timed out
+ * fetching large originals when a page showed many thumbnails at once.
+ */
+function imageSource(src: string, compact?: boolean): { src: string; unoptimized?: boolean } {
+  if (/^https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\//.test(src) && !src.includes("/upload/f_auto")) {
+    return { src: src.replace("/image/upload/", `/image/upload/f_auto,q_auto,c_limit,w_${compact ? 320 : 900}/`), unoptimized: true };
+  }
+  return { src };
+}
+
 export function CourseThumbnail({ title, category, src, className, priority, compact }: Props) {
   const Icon = ICONS.find(([re]) => re.test(category))?.[1] ?? BookOpen;
   const tone = TONES[hash(title) % TONES.length]!;
   return (
     <div className={cn("relative aspect-[16/10] overflow-hidden rounded-xl bg-surface-2", className)}>
       {src ? (
-        <Image src={src} alt={title} fill priority={priority} sizes="(min-width: 1024px) 400px, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+        <Image
+          {...imageSource(src, compact)}
+          alt={title}
+          fill
+          priority={priority}
+          sizes="(min-width: 1024px) 400px, 100vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        />
       ) : (
         <div aria-hidden className={cn("absolute inset-0 isolate overflow-hidden bg-gradient-to-br", tone.bg)}>
           <div className={cn("absolute -right-8 -top-10 size-40 rounded-full opacity-50 blur-2xl", tone.glow)} />

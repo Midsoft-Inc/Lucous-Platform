@@ -15,7 +15,7 @@ import {
 import { SortableContext, arrayMove, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { AlertTriangle, Eye, GripVertical, Pencil, Plus, Trash2 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/client/toast";
 import type { BuilderData, BuilderLesson } from "@/lib/queries/teacher";
 import { api, ClientApiError } from "@/lib/client/api";
 import { LESSON_META } from "@/lib/lesson-meta";

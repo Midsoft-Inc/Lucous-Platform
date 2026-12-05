@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, CalendarClock, CheckCircle2, Clock, FileQuestion, ListChecks, Play, RotateCcw, Target, Timer, Trophy, XCircle } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/client/toast";
 import type { StudentTestSummary } from "@/lib/queries/quiz";
 import { api, ClientApiError } from "@/lib/client/api";
 import { formatDate } from "@/lib/utils";

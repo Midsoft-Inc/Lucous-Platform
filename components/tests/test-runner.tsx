@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, Bookmark, CheckCircle2, ChevronLeft, ChevronRight, Clock, Eraser, LayoutGrid, Loader2, Send, X } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/client/toast";
 import type { AttemptView } from "@/lib/queries/quiz";
 import { api, ClientApiError } from "@/lib/client/api";
 import { celebrateBadges } from "@/lib/client/celebrate";

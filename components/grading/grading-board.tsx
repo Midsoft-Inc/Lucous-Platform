@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Download, ExternalLink, FileText, MessageSquareText, PenLine, Trash2 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/client/toast";
 import type { GradingRow } from "@/lib/queries/teacher";
 import { api, ClientApiError } from "@/lib/client/api";
 import { formatDate } from "@/lib/utils";

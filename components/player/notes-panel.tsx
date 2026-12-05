@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Clock, Pencil, Pin, PinOff, StickyNote, Trash2, X } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/client/toast";
 import { api, ClientApiError } from "@/lib/client/api";
 import { formatVideoTime, NOTE_STYLES, type NoteView } from "@/lib/notes";
 import { cn } from "@/lib/utils";

@@ -22,7 +22,7 @@ import {
   StickyNote,
   X,
 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/client/toast";
 import type { AssignmentView, PlayerData, PlayerLesson } from "@/lib/queries/student";
 import type { StudentTestSummary } from "@/lib/queries/quiz";
 import { api, ClientApiError } from "@/lib/client/api";

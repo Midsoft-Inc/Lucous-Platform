@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { BarChart3, Check, Copy, KeyRound, Link2, MoreHorizontal, Pencil, Power, Trash2, UserPlus, X } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/client/toast";
 import type { AdminUserRow } from "@/lib/queries/admin";
 import { api, ClientApiError } from "@/lib/client/api";
 import { formatDate } from "@/lib/utils";
@@ -80,7 +80,14 @@ export function UsersTable({ rows, currentUserId }: { rows: AdminUserRow[]; curr
                   <Badge variant={ROLE_BADGE[u.role]}>{u.role.toLowerCase()}</Badge>
                 </TD>
                 <TD className="text-sm">
-                  <p>{u.email ?? u.username}</p>
+                  {/* The console admin signs in with ADMIN_USERNAME, not this internal address. */}
+                  {u.email && /@(console\.)?lucous\.local$/.test(u.email) ? (
+                    <p>
+                      {u.username} <span className="text-xs text-muted">· Console sign-in</span>
+                    </p>
+                  ) : (
+                    <p>{u.email ?? u.username}</p>
+                  )}
                   {u.learnerId && <p className="font-mono text-xs text-muted">{u.learnerId}</p>}
                 </TD>
                 <TD>
@@ -103,7 +110,7 @@ export function UsersTable({ rows, currentUserId }: { rows: AdminUserRow[]; curr
                       {u.role === "PARENT" && <DropdownMenuItem onSelect={() => setChildren(u)}><Link2 /> Linked children</DropdownMenuItem>}
                       {u.role === "STUDENT" && (
                         <DropdownMenuItem asChild>
-                          <Link href={`/lms/admin/users/${u.id}`}><BarChart3 /> Performance</Link>
+                          <Link href={`/lms/admin/users/${u.id}`}><BarChart3 /> View details</Link>
                         </DropdownMenuItem>
                       )}
                       {u.id !== currentUserId && (

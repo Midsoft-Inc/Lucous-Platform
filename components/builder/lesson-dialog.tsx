@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Download, FileUp, ListChecks, Upload } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/client/toast";
 import type { BuilderLesson } from "@/lib/queries/teacher";
 import { api, ClientApiError } from "@/lib/client/api";
 import { ACTIVITIES, getActivity } from "@/lib/activities";

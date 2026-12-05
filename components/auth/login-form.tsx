@@ -4,8 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, GraduationCap, HeartHandshake } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/client/toast";
 import { api, ClientApiError } from "@/lib/client/api";
+import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { Input, PasswordInput } from "@/components/ui/input";
 import { Field } from "@/components/ui/label";
@@ -58,6 +59,7 @@ export function LoginForm() {
     <div className="flex min-h-screen items-center justify-center px-4 py-10">
       <div className="w-full max-w-md">
         <div className="mb-6 text-center">
+          <Logo className="mb-5" />
           <h1 className="text-2xl font-semibold">Welcome back</h1>
           <p className="mt-1 text-sm text-muted">Sign in to continue learning with Lucous.</p>
         </div>

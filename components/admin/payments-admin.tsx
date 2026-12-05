@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { CreditCard, RefreshCw, Undo2 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/client/toast";
 import type { AdminPaymentRow } from "@/lib/queries/admin";
 import { api, ClientApiError } from "@/lib/client/api";
 import { formatDate, formatPaise } from "@/lib/utils";

@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, ImagePlus, Save, Trash2 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/client/toast";
 import type { BuilderData } from "@/lib/queries/teacher";
 import { api, ClientApiError } from "@/lib/client/api";
 import { CourseThumbnail } from "@/components/courses/course-thumbnail";

@@ -1,12 +1,12 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, ClipboardCheck, FlaskConical, Gamepad2, HeartHandshake, ListChecks, PlayCircle, ShieldCheck, Sparkles, Star, Trophy } from "lucide-react";
+import { ArrowRight, HeartHandshake, ShieldCheck, Sparkles, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { GlowBlobs } from "@/components/ui/glow-blobs";
 import { Container } from "@/components/ui/misc";
 import { Reveal } from "@/components/ui/motion";
-import { Progress } from "@/components/ui/progress";
 
-/** Home hero: copy on the left, a live-looking product preview with a progress bar on the right. */
+/** Home hero: copy on the left, a photo of a learner at her laptop on the right. */
 export function HomeHero() {
   return (
     <section className="relative isolate -mt-16 overflow-hidden pt-16">
@@ -60,71 +60,19 @@ export function HomeHero() {
           </Reveal>
         </div>
 
-        {/* Product preview */}
-        <Reveal delay={0.15} y={24} className="relative mx-auto w-full max-w-[520px]" aria-hidden>
-          <div className="rounded-2xl border border-border bg-surface p-2 shadow-pop">
-            <div className="flex items-center gap-1.5 px-3 py-2">
-              <span className="size-2.5 rounded-full bg-[#F87171]" />
-              <span className="size-2.5 rounded-full bg-[#FBBF24]" />
-              <span className="size-2.5 rounded-full bg-[#4ADE80]" />
-              <span className="ml-3 h-5 flex-1 rounded-md bg-surface-2" />
-            </div>
-            <div className="grid gap-2 rounded-xl bg-surface-2 p-2.5 sm:grid-cols-[150px_1fr]">
-              <div className="hidden flex-col gap-1 rounded-lg bg-surface p-2.5 sm:flex">
-                <p className="px-1.5 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted">Chapter 4</p>
-                {(
-                  [
-                    [PlayCircle, "Video", true],
-                    [FlaskConical, "Simulation", true],
-                    [Gamepad2, "Game", false],
-                    [ListChecks, "Quiz", false],
-                    [ClipboardCheck, "Worksheet", false],
-                  ] as const
-                ).map(([Icon, l, done], i) => (
-                  <div key={l} className={`flex items-center gap-2 rounded-md px-1.5 py-1.5 text-[11px] font-medium ${i === 2 ? "bg-primary-soft text-primary" : "text-muted"}`}>
-                    {done ? <CheckCircle2 className="size-3.5 text-success" /> : <Icon className="size-3.5" />}
-                    {l}
-                  </div>
-                ))}
-              </div>
-              <div className="flex flex-col gap-2">
-                <div className="rounded-lg bg-gradient-to-br from-[#FFF7ED] to-[#FFEDD5] p-4 text-[#1C1917]">
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 rounded-md bg-white px-2 py-1 text-[11px] font-semibold">
-                      <Gamepad2 className="size-3.5 text-[#EA580C]" /> Balloon Pop Sums
-                    </span>
-                    <span className="inline-flex items-center gap-1 rounded-md bg-white px-2 py-1 text-[11px] font-semibold">
-                      <Star className="size-3 fill-[#F59E0B] text-[#F59E0B]" /> 7 / 10
-                    </span>
-                  </div>
-                  <p className="mt-4 text-center text-2xl font-bold text-[#C2410C]">4 + 3 = ?</p>
-                  <div className="mt-4 flex justify-center gap-3">
-                    {(
-                      [
-                        ["6", "#F97316"],
-                        ["7", "#16A34A"],
-                        ["5", "#F59E0B"],
-                      ] as const
-                    ).map(([n, c], i) => (
-                      <span
-                        key={n}
-                        className="flex h-12 w-10 animate-float items-center justify-center rounded-[50%] text-base font-bold text-white shadow-[inset_-4px_-5px_0_rgba(0,0,0,0.12)]"
-                        style={{ background: c, animationDelay: `${i * 0.5}s` }}
-                      >
-                        {n}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <div className="rounded-lg bg-surface p-3">
-                  <div className="flex items-center justify-between text-[11px] font-medium">
-                    <span className="text-muted">Course progress</span>
-                    <span className="tabular-nums">64%</span>
-                  </div>
-                  <Progress value={64} size="sm" className="mt-2" />
-                </div>
-              </div>
-            </div>
+        {/* Photo: a learner at her laptop, with soft brand shapes behind */}
+        <Reveal delay={0.15} y={24} className="relative mx-auto w-full max-w-[540px]">
+          <div aria-hidden className="absolute -right-3 -top-3 h-[78%] w-[70%] rotate-6 rounded-[2rem] bg-primary-soft sm:-right-5 sm:-top-5" />
+          <div aria-hidden className="absolute -bottom-3 -left-3 size-28 rounded-full bg-success-soft sm:-bottom-6 sm:-left-6 sm:size-40" />
+          <div className="relative aspect-[6/5] overflow-hidden rounded-[2rem] border-4 border-surface bg-surface-2 shadow-pop">
+            <Image
+              src="/images/hero-student.avif"
+              alt="A smiling girl learning on her laptop at home"
+              fill
+              priority
+              sizes="(min-width: 1024px) 540px, 92vw"
+              className="object-cover object-[85%_center]"
+            />
           </div>
           <div className="absolute -bottom-5 -left-5 hidden animate-float items-center gap-2.5 rounded-xl border border-border bg-surface px-3.5 py-2.5 shadow-lift sm:flex">
             <span className="flex size-8 items-center justify-center rounded-lg bg-success-soft text-success">

@@ -14,7 +14,7 @@ const ROLE_SEGMENTS: Record<string, Role> = {
   parent: "PARENT",
 };
 
-const PUBLIC_LMS_PATHS = ["/lms/login", "/lms/forgot-password", "/lms/parent-signup"];
+const PUBLIC_LMS_PATHS = ["/lms/login", "/lms/forgot-password", "/lms/parent-signup", "/lms/console/login"];
 
 function apiError(status: number, message: string, code: string) {
   return NextResponse.json({ success: false, data: null, error: { message, code } }, { status });
@@ -44,6 +44,10 @@ export async function middleware(req: NextRequest) {
   }
 
   if (!session) {
+    // The admin area signs in through the console (ADMIN_USERNAME / ADMIN_PASS).
+    if (pathname === "/lms/console" || pathname.startsWith("/lms/admin")) {
+      return NextResponse.redirect(new URL("/lms/console/login", req.url));
+    }
     const login = new URL("/lms/login", req.url);
     if (pathname !== "/lms") login.searchParams.set("next", `${pathname}${search}`);
     return NextResponse.redirect(login);

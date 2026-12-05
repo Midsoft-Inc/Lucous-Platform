@@ -53,6 +53,12 @@ export const env = {
   get CRON_SECRET() {
     return required("CRON_SECRET");
   },
+  /** Console admin (/lms/console/login). Null when either variable is missing. */
+  get CONSOLE_ADMIN(): { username: string; password: string } | null {
+    const username = optional("ADMIN_USERNAME").trim().toLowerCase();
+    const password = optional("ADMIN_PASS");
+    return username && password ? { username, password } : null;
+  },
   get isProd() {
     return process.env.NODE_ENV === "production";
   },

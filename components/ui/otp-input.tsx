@@ -80,7 +80,7 @@ export function OtpInput({
   };
 
   return (
-    <div className="flex gap-2 sm:gap-3" role="group" aria-label="One-time code" onPaste={handlePaste}>
+    <div className="flex w-full max-w-[22rem] gap-1.5 sm:gap-2.5" role="group" aria-label="One-time code" onPaste={handlePaste}>
       {digits.map((d, i) => (
         <input
           key={i}
@@ -101,8 +101,9 @@ export function OtpInput({
           onKeyDown={(e) => handleKeyDown(i, e)}
           onFocus={(e) => e.target.select()}
           className={cn(
-            "size-12 rounded-xl border border-border bg-surface text-center font-mono text-xl font-semibold text-text transition-colors focus-visible:border-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/15 focus-visible:ring-offset-0 disabled:opacity-60 sm:size-14",
-            d && "border-text/25",
+            // Boxes share the row width, so six fit on any phone while staying large on desktop.
+            "aspect-square h-auto min-w-0 flex-1 rounded-xl border border-border bg-surface text-center font-mono text-xl font-semibold text-text caret-primary transition-[border-color,box-shadow,background-color] duration-150 focus-visible:border-primary focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/15 focus-visible:ring-offset-0 disabled:opacity-60 sm:text-2xl",
+            d && "border-primary/40 bg-primary-soft/30",
             invalid && "border-danger",
           )}
         />

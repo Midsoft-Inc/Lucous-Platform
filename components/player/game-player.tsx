@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Maximize, RotateCcw, Trophy } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/client/toast";
 import { api, ClientApiError } from "@/lib/client/api";
 import { celebrateBadges } from "@/lib/client/celebrate";
 import type { LucousScoreMessage } from "@/lib/game";

@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Clock, ExternalLink, Pin, Search, StickyNote, Trash2 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/client/toast";
 import { api } from "@/lib/client/api";
 import { formatVideoTime, NOTE_STYLES, type NoteView } from "@/lib/notes";
 import { cn, formatDate } from "@/lib/utils";

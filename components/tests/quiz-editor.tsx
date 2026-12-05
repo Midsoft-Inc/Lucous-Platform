@@ -21,7 +21,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/lib/client/toast";
 import type { QuizEditorData, QuizResults } from "@/lib/queries/quiz";
 import { api, ClientApiError } from "@/lib/client/api";
 import { questionInputSchema, type QuestionInput } from "@/lib/schemas/quiz";
