@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BookOpen, Clock, ShieldCheck } from "lucide-react";
+import { BookOpen, Clock } from "lucide-react";
 import { CourseThumbnail } from "@/components/courses/course-thumbnail";
 import { Price } from "@/components/courses/price";
 import { EnrollStepper } from "@/components/enroll/enroll-stepper";
@@ -50,10 +50,6 @@ export default async function EnrollPage({ params }: { params: Params }) {
                 <li className="inline-flex items-center gap-1.5"><Clock className="size-4" aria-hidden /> {formatDuration(course.durationMinutes)}</li>
               </ul>
               <Price price={course.price} discountPrice={course.discountPrice} className="mt-4 border-t border-border pt-4" />
-              <p className="mt-4 flex items-start gap-2 rounded-lg bg-success-soft/60 p-3 text-xs leading-relaxed text-muted">
-                <ShieldCheck className="size-4 shrink-0 text-success" aria-hidden />
-                Your account is created automatically after payment and login details are emailed to you.
-              </p>
               <Link href={`/courses/${course.slug}`} className="mt-3 inline-block text-[13px] font-medium text-primary underline-offset-4 hover:underline">
                 View course details
               </Link>

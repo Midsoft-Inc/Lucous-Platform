@@ -4,7 +4,8 @@
   "private": true,
   "description": "Lucous — a gamified learning platform: course storefront + LMS.",
   "scripts": {
-    "dev": "next dev --turbopack",
+    "dev": "next dev",
+    "dev:turbo": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",

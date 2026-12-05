@@ -24,7 +24,6 @@ export function CourseCard({ course, priority }: { course: CourseCardData; prior
             {course.title}
           </Link>
         </h3>
-        <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted">{course.shortDescription}</p>
         <ul className="mb-4 mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-muted">
           <li className="inline-flex items-center gap-1.5">
             <UserRound className="size-3.5" aria-hidden /> {course.teacherName}
@@ -36,14 +35,19 @@ export function CourseCard({ course, priority }: { course: CourseCardData; prior
             <Clock className="size-3.5" aria-hidden /> {formatDuration(course.durationMinutes)}
           </li>
         </ul>
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-4">
+        <div className="mt-auto border-t border-border pt-4">
           <Price price={course.price} discountPrice={course.discountPrice} />
-          {/* Sits above the stretched link. */}
-          <Button asChild size="sm" className="relative z-10">
-            <Link href={`/enroll/${course.id}`}>
-              Enroll <ArrowRight />
-            </Link>
-          </Button>
+          {/* Buttons sit above the stretched link. */}
+          <div className="relative z-10 mt-3 grid grid-cols-2 gap-2">
+            <Button asChild size="sm" variant="secondary">
+              <Link href={`/courses/${course.slug}`}>View details</Link>
+            </Button>
+            <Button asChild size="sm">
+              <Link href={`/enroll/${course.id}`}>
+                Enroll now <ArrowRight />
+              </Link>
+            </Button>
+          </div>
         </div>
       </div>
     </article>

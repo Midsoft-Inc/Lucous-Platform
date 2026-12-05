@@ -377,7 +377,7 @@ export default async function HomePage() {
               खेलेगा इंडिया, <span className="text-[#FB923C]">तो सीखेगा</span> <span className="text-[#4ADE80]">इंडिया</span>
             </h2>
             <p className="mx-auto mt-4 max-w-md text-[15px] leading-relaxed text-white/70">
-              When India plays, India learns. Enrol in minutes and your account is created automatically after payment.
+              When India plays, India learns.
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Button asChild size="lg">
