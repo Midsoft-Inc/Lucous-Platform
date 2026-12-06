@@ -1,7 +1,7 @@
 import type { Types } from "mongoose";
 import { connectDB } from "@/lib/db";
 import { escapeRegex } from "@/lib/utils";
-import { AuditLog, Course, Enrollment, Payment, User, type Role } from "@/models";
+import { AuditLog, Course, Enrollment, Inquiry, Payment, User, type InquiryKind, type InquiryStatus, type Role } from "@/models";
 
 const s = (v: unknown) => String(v);
 export const PAGE_SIZE = 25;
@@ -270,6 +270,69 @@ export async function listPayments(f: { q?: string; status?: string; course?: st
       lastSyncedAt: p.lastSyncedAt ? p.lastSyncedAt.toISOString() : null,
     })),
     summary: Object.fromEntries(sums.map((x) => [x._id, { amount: x.amount, count: x.n }])) as Record<string, { amount: number; count: number }>,
+    total,
+    page,
+    pages: Math.max(1, Math.ceil(total / PAGE_SIZE)),
+  };
+}
+
+// ── Inquiries (public form responses) ─────────────────────────────────
+export type AdminInquiryRow = {
+  id: string;
+  kind: InquiryKind;
+  status: InquiryStatus;
+  name: string;
+  email: string;
+  phone: string;
+  organisation: string;
+  role: string;
+  city: string;
+  size: string;
+  partnerType: string;
+  message: string;
+  adminNote: string;
+  createdAt: string;
+};
+
+export async function listInquiries(f: { q?: string; kind?: string; status?: string; from?: string; to?: string; page?: string }) {
+  await connectDB();
+  const query: Record<string, unknown> = {};
+  if (f.kind && ["demo", "partner", "contact"].includes(f.kind)) query.kind = f.kind;
+  if (f.status && ["new", "contacted", "closed"].includes(f.status)) query.status = f.status;
+  const range = dateRange(f.from, f.to);
+  if (range) query.createdAt = range;
+  if (f.q?.trim()) {
+    const rx = new RegExp(escapeRegex(f.q.trim().slice(0, 80)), "i");
+    query.$or = [{ name: rx }, { email: rx }, { phone: rx }, { organisation: rx }, { city: rx }, { message: rx }];
+  }
+  const page = pageOf(f.page);
+  const [total, counts, rows] = await Promise.all([
+    Inquiry.countDocuments(query),
+    Inquiry.aggregate<{ _id: string; n: number }>([{ $group: { _id: "$status", n: { $sum: 1 } } }]),
+    Inquiry.find(query)
+      .sort({ createdAt: -1 })
+      .skip((page - 1) * PAGE_SIZE)
+      .limit(PAGE_SIZE)
+      .lean(),
+  ]);
+  return {
+    rows: rows.map<AdminInquiryRow>((r) => ({
+      id: s(r._id),
+      kind: r.kind as InquiryKind,
+      status: r.status as InquiryStatus,
+      name: r.name,
+      email: r.email,
+      phone: r.phone ?? "",
+      organisation: r.organisation ?? "",
+      role: r.role ?? "",
+      city: r.city ?? "",
+      size: r.size ?? "",
+      partnerType: r.partnerType ?? "",
+      message: r.message ?? "",
+      adminNote: r.adminNote ?? "",
+      createdAt: r.createdAt.toISOString(),
+    })),
+    counts: Object.fromEntries(counts.map((c) => [c._id, c.n])) as Partial<Record<InquiryStatus, number>>,
     total,
     page,
     pages: Math.max(1, Math.ceil(total / PAGE_SIZE)),

@@ -36,6 +36,15 @@ const ENGINES: Record<Activity3D["engine"], Engine> = {
   symmetry: dynamic(() => import("./sims-c").then((m) => m.Symmetry as unknown as Engine), { ssr: false, loading: Loading }),
   graph: dynamic(() => import("./sims-c").then((m) => m.Graph as unknown as Engine), { ssr: false, loading: Loading }),
   area: dynamic(() => import("./sims-c").then((m) => m.AreaBuilder as unknown as Engine), { ssr: false, loading: Loading }),
+  magic: dynamic(() => import("./games-c").then((m) => m.MagicSquare as unknown as Engine), { ssr: false, loading: Loading }),
+  angles: dynamic(() => import("./games-c").then((m) => m.AngleLauncher as unknown as Engine), { ssr: false, loading: Loading }),
+  tiles: dynamic(() => import("./games-c").then((m) => m.TileFit as unknown as Engine), { ssr: false, loading: Loading }),
+  balance: dynamic(() => import("./games-c").then((m) => m.BalanceEquations as unknown as Engine), { ssr: false, loading: Loading }),
+  ladder: dynamic(() => import("./games-c").then((m) => m.LadderGame as unknown as Engine), { ssr: false, loading: Loading }),
+  interest: dynamic(() => import("./games-c").then((m) => m.InterestVault as unknown as Engine), { ssr: false, loading: Loading }),
+  ratio: dynamic(() => import("./sims-d").then((m) => m.RatioMixer as unknown as Engine), { ssr: false, loading: Loading }),
+  triangle: dynamic(() => import("./sims-d").then((m) => m.TriangleLab as unknown as Engine), { ssr: false, loading: Loading }),
+  shop: dynamic(() => import("./sims-d").then((m) => m.ShopStall as unknown as Engine), { ssr: false, loading: Loading }),
 };
 
 /** Runs a built-in 3D activity. */

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -30,7 +31,7 @@ import {
   UsersRound,
   type LucideIcon,
 } from "lucide-react";
-import { SchoolDemoForm } from "@/components/site/school-demo-form";
+import { InquiryForm } from "@/components/site/inquiry-form";
 import { Button } from "@/components/ui/button";
 import { GlowBlobs } from "@/components/ui/glow-blobs";
 import { Container, SectionHeading } from "@/components/ui/misc";
@@ -131,6 +132,13 @@ const FAQS = [
   },
 ];
 
+const GALLERY: { src: string; alt: string; caption: string }[] = [
+  { src: "/images/schools/teacher-classroom.jpg", alt: "Teachers leading a lesson in a colourful classroom", caption: "Teacher-led lessons" },
+  { src: "/images/schools/girls-drawing.jpg", alt: "Two girls drawing at a classroom table", caption: "Hands-on activities" },
+  { src: "/images/schools/students-smiling.jpg", alt: "Smiling schoolboys in uniform", caption: "Confident learners" },
+  { src: "/images/schools/school-friends.jpg", alt: "Three school friends in uniform outdoors", caption: "Learning together" },
+];
+
 const DEMO_POINTS: { icon: LucideIcon; text: string }[] = [
   { icon: CalendarCheck2, text: "A time that suits your school" },
   { icon: Target, text: "Tailored to your classes and boards" },
@@ -176,22 +184,30 @@ export default function SchoolsPage() {
             </Reveal>
           </div>
 
-          <Reveal delay={0.12} y={24} className="w-full">
-            <div className="surface-card overflow-hidden p-6 shadow-pop sm:p-7">
-              <p className="t-eyebrow">What your school gets</p>
-              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-                {INCLUDED.map(({ icon: Icon, text }) => (
-                  <li key={text} className="flex items-center gap-3 rounded-xl border border-border bg-surface-2/50 p-3 text-[13px] font-medium">
-                    <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
-                      <Icon className="size-4" aria-hidden />
-                    </span>
-                    {text}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-5 flex items-center gap-2 border-t border-border pt-5 text-[13px] text-muted">
-                <ShieldCheck className="size-4 shrink-0 text-success" aria-hidden /> Onboarding and support for your teachers included.
-              </p>
+          <Reveal delay={0.12} y={24} className="relative w-full pb-10 sm:pb-12">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-3xl shadow-pop ring-1 ring-border">
+              <Image
+                src="/images/schools/classroom-uniform.jpg"
+                alt="Students in school uniform listening attentively in class"
+                fill
+                priority
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="absolute bottom-0 left-4 w-[44%] overflow-hidden rounded-2xl border-4 border-surface shadow-pop sm:left-6">
+              <div className="relative aspect-[4/3]">
+                <Image src="/images/schools/primary-class.jpg" alt="Young students working together at a classroom table" fill sizes="260px" className="object-cover" />
+              </div>
+            </div>
+            <div className="absolute bottom-2 right-3 flex items-center gap-2.5 rounded-2xl border border-border bg-surface/95 px-3.5 py-2.5 shadow-pop backdrop-blur sm:bottom-4 sm:right-5">
+              <span className="flex size-9 items-center justify-center rounded-xl bg-success-soft text-success">
+                <ShieldCheck className="size-5" aria-hidden />
+              </span>
+              <span className="text-xs leading-tight">
+                <span className="block font-semibold text-text">Teacher onboarding</span>
+                <span className="text-muted">and support included</span>
+              </span>
             </div>
           </Reveal>
         </Container>
@@ -221,6 +237,30 @@ export default function SchoolsPage() {
         </Container>
       </section>
 
+      {/* ── What's included ─────────────────────────────────────────── */}
+      <section className="section border-t border-border bg-surface-2/60">
+        <Container className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+          <Reveal y={24} className="relative order-last overflow-hidden rounded-3xl shadow-pop ring-1 ring-border lg:order-first">
+            <div className="relative aspect-[4/3]">
+              <Image src="/images/schools/classroom-desks.jpg" alt="Children at their desks in a bright classroom" fill sizes="(min-width: 1024px) 520px, 100vw" className="object-cover" />
+            </div>
+          </Reveal>
+          <div>
+            <SectionHeading eyebrow="What your school gets" title="Everything a classroom needs, in one place" />
+            <RevealGroup className="mt-8 grid gap-3 sm:grid-cols-2">
+              {INCLUDED.map(({ icon: Icon, text }) => (
+                <RevealItem key={text} className="flex items-center gap-3 rounded-xl border border-border bg-surface p-3 text-[13px] font-medium shadow-soft">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
+                    <Icon className="size-4" aria-hidden />
+                  </span>
+                  {text}
+                </RevealItem>
+              ))}
+            </RevealGroup>
+          </div>
+        </Container>
+      </section>
+
       {/* ── Roles ────────────────────────────────────────────────────── */}
       <section className="section border-y border-border bg-surface-2/60">
         <Container>
@@ -240,6 +280,22 @@ export default function SchoolsPage() {
                     </li>
                   ))}
                 </ul>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        </Container>
+      </section>
+
+      {/* ── Gallery ──────────────────────────────────────────────────── */}
+      <section className="section pb-0">
+        <Container>
+          <SectionHeading eyebrow="Made for Indian classrooms" title="Learning that feels like play" align="center" />
+          <RevealGroup className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {GALLERY.map((g) => (
+              <RevealItem key={g.src} className="group relative aspect-[4/5] overflow-hidden rounded-2xl shadow-card ring-1 ring-border">
+                <Image src={g.src} alt={g.alt} fill sizes="(min-width: 1024px) 280px, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 to-transparent" />
+                <p className="absolute bottom-3 left-3 right-3 text-sm font-semibold text-white">{g.caption}</p>
               </RevealItem>
             ))}
           </RevealGroup>
@@ -270,30 +326,41 @@ export default function SchoolsPage() {
 
       {/* ── Partner ──────────────────────────────────────────────────── */}
       <section id="partner" className="section scroll-mt-16 border-y border-border bg-surface-2/60">
-        <Container className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
+        <Container className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
           <div className="flex flex-col gap-6">
             <SectionHeading
               eyebrow="Partner with us"
               title="Grow with Lucous"
               description="We work with organisations that share our belief that learning should feel like play. Tell us how you'd like to work together."
             />
-            <Button asChild variant="secondary" className="w-fit">
-              <Link href="/contact">
-                <Handshake /> Talk to our partnerships team
-              </Link>
-            </Button>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {PARTNERS.map((p) => (
+                <li key={p.title} className="flex gap-3 rounded-xl border border-border bg-surface p-3.5 shadow-soft">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
+                    <p.icon className="size-4" aria-hidden />
+                  </span>
+                  <span>
+                    <span className="block text-sm font-semibold">{p.title}</span>
+                    <span className="mt-0.5 block text-xs leading-relaxed text-muted">{p.body}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <RevealGroup className="grid gap-4 sm:grid-cols-2">
-            {PARTNERS.map((p) => (
-              <RevealItem key={p.title} className="surface-pop p-5">
-                <span className="flex size-10 items-center justify-center rounded-xl bg-primary-soft text-primary">
-                  <p.icon className="size-5" aria-hidden />
-                </span>
-                <h3 className="mt-4 text-[15px] font-semibold">{p.title}</h3>
-                <p className="t-small mt-1">{p.body}</p>
-              </RevealItem>
-            ))}
-          </RevealGroup>
+          <Reveal y={24} className="mx-auto w-full max-w-lg rounded-2xl border border-border bg-surface p-5 shadow-pop sm:p-6">
+            <div className="flex items-center gap-2.5">
+              <span className="flex size-9 items-center justify-center rounded-lg bg-brand text-white">
+                <Handshake className="size-4" aria-hidden />
+              </span>
+              <div>
+                <h3 className="text-base font-semibold">Partnership enquiry</h3>
+                <p className="text-xs text-muted">We reply within two working days.</p>
+              </div>
+            </div>
+            <div className="mt-4">
+              <InquiryForm kind="partner" />
+            </div>
+          </Reveal>
         </Container>
       </section>
 
@@ -339,11 +406,11 @@ export default function SchoolsPage() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-2xl bg-surface p-6 text-text shadow-pop sm:p-7">
-              <h3 className="t-h3">Request your demo</h3>
-              <p className="t-small mt-1">Fields marked * are required.</p>
-              <div className="mt-5">
-                <SchoolDemoForm />
+            <div className="mx-auto w-full max-w-lg rounded-2xl bg-surface p-5 text-text shadow-pop sm:p-6">
+              <h3 className="text-base font-semibold">Request your demo</h3>
+              <p className="text-xs text-muted">Fields marked * are required. No payment or commitment.</p>
+              <div className="mt-4">
+                <InquiryForm kind="demo" />
               </div>
             </div>
           </div>

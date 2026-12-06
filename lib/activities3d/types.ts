@@ -35,7 +35,16 @@ export type GameConfig =
   | { engine: "catch"; rounds: RoundSource }
   | { engine: "sorter"; prompt: string; bins: string[]; items: { label: string; bin: string }[] }
   | { engine: "stacker"; rounds: StackRound[] | (() => StackRound[]) }
-  | { engine: "quest"; rule: string; pool: () => { good: string[]; bad: string[] } };
+  | { engine: "quest"; rule: string; pool: () => { good: string[]; bad: string[] } }
+  // Interactive puzzle engines: the maths happens inside the gameplay.
+  | { engine: "magic"; level: 1 | 2 }
+  | { engine: "angles" }
+  | { engine: "tiles" }
+  | { engine: "balance" }
+  | { engine: "ladder" }
+  | { engine: "interest" }
+  | { engine: "triangle"; mode: "game" }
+  | { engine: "shop"; mode: "game" };
 
 export type SimConfig =
   | { engine: "letters"; mode: "alphabet" }
@@ -52,7 +61,10 @@ export type SimConfig =
   | { engine: "fractions"; targets: [number, number][] }
   | { engine: "symmetry" }
   | { engine: "graph"; title: string; categories: { label: string; model: ModelName; count: number }[]; question: Round }
-  | { engine: "area"; targets: { area: number; perimeter?: number }[] };
+  | { engine: "area"; targets: { area: number; perimeter?: number }[] }
+  | { engine: "ratio"; tasks: { a: number; b: number; label: string }[] }
+  | { engine: "triangle"; mode: "sim" }
+  | { engine: "shop"; mode: "sim" };
 
 export type Activity3D = ActivityMeta & { engine: GameConfig["engine"] | SimConfig["engine"]; config: GameConfig | SimConfig };
 
@@ -87,6 +99,46 @@ const GAME_STEPS: Record<GameConfig["engine"], string[]> = {
     "Read the rule at the top.",
     "Walk around the island with the arrow keys or the on-screen pad (or tap a tile).",
     "Step on coins that follow the rule and avoid the others. 10 pickups end the game.",
+  ],
+  magic: [
+    "Tap a number tile, then tap an empty square to place it. Tap a placed tile to take it back.",
+    "Every row, column and diagonal must add up to the magic sum. Line totals turn green when they match.",
+    "Fill the square to finish each puzzle. 10 puzzles, a star for each one solved.",
+  ],
+  angles: [
+    "Read the target angle. Some need working out: complement, supplement or opposite angles.",
+    "Turn the cannon with the slider, the arrow keys or the buttons, using the protractor.",
+    "Press Fire. Land within 2° of the target to earn the star.",
+  ],
+  tiles: [
+    "Read the challenge: the largest square tile for a floor, or where two rows of rods first end together.",
+    "Change the size with + and − and watch the floor or rods update.",
+    "Press Check when it fits exactly. 10 challenges.",
+  ],
+  balance: [
+    "The scale shows an equation. Green boxes are x; orange cubes are 1 each.",
+    "Use the buttons to remove cubes or split into equal groups. Do the same to both sides to keep it balanced.",
+    "Get one x alone to solve it. Tipping the scale loses the star.",
+  ],
+  ladder: [
+    "A ladder must reach a window exactly. Read the heights and distances.",
+    "Set the length (or the distance from the wall) with the slider, using a² + b² = c².",
+    "Press Place ladder. It must touch the window exactly to earn the star.",
+  ],
+  interest: [
+    "Read the deposit, the rate and the goal.",
+    "Set the years or the rate with the slider and watch the interest coins grow.",
+    "Press Check when the vault holds exactly the goal amount.",
+  ],
+  triangle: [
+    "Read the challenge at the top.",
+    "Set the three side lengths with the sliders and watch the triangle form.",
+    "Press Check when your triangle matches. 10 challenges.",
+  ],
+  shop: [
+    "Read the shop order: a profit, a loss or a discount.",
+    "Set the price with the slider and watch the profit or loss change.",
+    "Press Check when the price is exactly right. 10 orders.",
   ],
 };
 

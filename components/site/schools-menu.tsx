@@ -55,16 +55,16 @@ export function SchoolsMenu({ onNavigate }: { onNavigate: () => void }) {
         </div>
       </div>
 
-      {/* Visual card: a real classroom photo with a dark scrim for legible text */}
+      {/* Visual card: a real school photo with a dark scrim for legible text */}
       <div className="relative isolate hidden min-h-[15rem] overflow-hidden rounded-2xl p-6 text-white lg:flex lg:flex-col">
         <Image
-          src="/images/schools-classroom.jpg"
-          alt="Students in school uniform listening in an Indian classroom"
+          src="/images/schools/building.jpg"
+          alt="A red-brick school building with tall arched windows"
           fill
           sizes="480px"
-          className="-z-20 object-cover object-[center_35%]"
+          className="-z-20 object-cover object-center"
         />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-black/75 via-black/40 to-black/75" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-black/80 via-black/35 to-black/75" />
         <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FDBA74]">Lucous for Schools</p>
         <p className="mt-2 max-w-[18rem] text-xl font-bold leading-snug">Let&rsquo;s build future-ready learners together.</p>
         <div className="mt-auto flex flex-wrap gap-2 pt-5">

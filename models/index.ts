@@ -18,3 +18,4 @@ export * from "./ParentInvite";
 export * from "./Quiz";
 export * from "./QuizAttempt";
 export * from "./Note";
+export * from "./Inquiry";
