@@ -1,0 +1,153 @@
+import type { CourseDef } from "../seed-course";
+import { act, describe } from "./helpers";
+
+const CH = ["Health, Games and Physical Activities", "Work Education and Practical Activities", "Art, Music, Dance and Drama"];
+
+export const PDL5: CourseDef = {
+  course: {
+    slug: "class-5-play-do-learn",
+    title: "Class 5 – Play, Do, Learn",
+    shortDescription:
+      "Class 5 Play, Do, Learn in 3 chapters: health, games and exercise; work education and practical skills; and art, music, dance and drama.",
+    description: describe(
+      "Class 5 – Play, Do, Learn helps children grow healthy, skilful and creative. They learn movements, games, exercises and healthy habits; do need-based, skill-based and productive activities; and explore picture-making, sculpture, singing, instruments, dance and drama.",
+      CH,
+      [
+        "Every topic of the Class 5 Play, Do, Learn book, including the compulsory and optional work activities.",
+        "Practical worksheets: exercise charts, crafts, a rangoli design and a short drama script.",
+        "6 interactive 3D activities: 3 to explore and 3 games to practise.",
+        "Parents see progress, scores and worksheet feedback in the parent portal.",
+      ],
+      "Class 5 Play, Do, Learn Test",
+    ),
+    price: 1299,
+    discountPrice: 699,
+    category: "Play, Do, Learn",
+    level: "BEGINNER",
+    whatYoullLearn: [
+      "Build healthy habits for food, sleep, hygiene and posture",
+      "Perform basic movements, simple exercises and yoga poses safely",
+      "Play team games and know their basic rules",
+      "Do need-based and skill-based activities such as stitching, gardening and paper craft",
+      "Explore productive fields of work like gardening, clay work and woodwork",
+      "Draw, design symmetrical patterns and make simple clay models",
+      "Recognise string, wind and percussion instruments, Indian dance forms and the basics of drama",
+    ],
+    requirements: ["Suitable for ages 9 to 11", "A tablet, laptop or computer with sound", "Basic craft material (paper, colours, clay, thread) for the worksheets"],
+  },
+  quizInstructions: "Read each question carefully, pick one answer, then press Submit. You can try again as many times as you like.",
+  chapters: [
+    {
+      title: `Chapter 1 · ${CH[0]}`,
+      description: "Health, various movements, skill-based activities, various games and exercises.",
+      covers: ["Health", "Various Movements", "Skill-based Activities", "Various Games", "Exercises"],
+      topics: ["Health", "Various movements", "Various games", "Exercises"],
+      video: { title: "Video: Health, Games and Physical Activities", summary: "Healthy habits, basic body movements, skill-based activities, popular games and their rules, and simple exercises and yoga.", minutes: 15 },
+      simulation: act("p5-play-park"),
+      game: act("p5-health-runner"),
+      quiz: [
+        ["Before playing a game, we should…", ["warm up", "eat a heavy meal", "sleep", "skip water"], 0, "Warming up prepares muscles and prevents injury."],
+        ["Kabaddi is a…", ["team game", "board game", "card game", "water sport"], 0, "Kabaddi is played between two teams."],
+        ["Which food gives quick energy and fibre?", ["Fruits", "Fried chips", "Soft drinks", "Candy"], 0, "Fruits are healthy and full of fibre."],
+        ["Bhujangasana (cobra pose) is a…", ["yoga pose", "dance", "game", "song"], 0, "It is a yoga pose that stretches the back."],
+        ["Jumping forward on alternate feet with a hop is called…", ["skipping", "crawling", "rolling", "walking"], 0, "Skipping is a step and a hop on alternate feet."],
+      ],
+      worksheet: {
+        title: "My Healthy Week",
+        instructions: "Fill in the chart for one week and answer the questions.",
+        questions: [
+          "Make a one-week chart: hours of sleep, glasses of water and minutes of play each day.",
+          "List 5 healthy foods and 3 unhealthy foods.",
+          "Name 4 body movements and do each one 5 times.",
+          "Write the rules of one game you like (kho-kho, kabaddi or any other).",
+          "Draw and name 2 yoga poses you can do.",
+          "Write 3 safety rules for the playground.",
+        ],
+      },
+    },
+    {
+      title: `Chapter 2 · ${CH[1]}`,
+      description:
+        "Compulsory activities (need-based activities, activities of interest, skill-based activities) and optional activities (productive fields of work and other areas).",
+      covers: [
+        "Need-based Activities",
+        "Activities of Interest",
+        "Skill-based Activities",
+        "Productive Fields of Work",
+        "Other Areas",
+      ],
+      topics: ["Need-based activities", "Activities of interest", "Skill-based activities", "Productive fields of work"],
+      video: { title: "Video: Work Education and Practical Activities", summary: "Everyday need-based skills, activities you enjoy, skill-based crafts, and productive work like gardening, clay work and woodwork.", minutes: 15 },
+      simulation: act("p5-work-town"),
+      game: act("p5-steps-builder"),
+      quiz: [
+        ["Sewing on a loose button is a…", ["need-based activity", "game", "festival", "song"], 0, "It meets an everyday need."],
+        ["Gardening is a…", ["productive field of work", "board game", "dance form", "musical instrument"], 0, "It produces vegetables, fruit and flowers."],
+        ["Paper bags are better than plastic bags because they…", ["are eco-friendly", "last forever", "are heavier", "cost more"], 0, "Paper breaks down naturally."],
+        ["Making clay diyas uses…", ["clay", "glass", "iron", "plastic"], 0, "Diyas are shaped from clay and dried."],
+        ["An activity you enjoy doing in your free time is an…", ["activity of interest", "exam", "punishment", "chore only"], 0, "Hobbies are activities of interest."],
+      ],
+      worksheet: {
+        title: "Hands at Work",
+        instructions: "Do the activities with an adult nearby and write about them.",
+        questions: [
+          "Make a paper bag. Write the steps and paste it or draw it.",
+          "Sew a button on an old piece of cloth. Write what you used.",
+          "Sow a seed in a pot and note its growth for 7 days.",
+          "Write 3 activities of interest you enjoy and why.",
+          "Name 3 productive fields of work in your area.",
+          "Make something useful from waste material and describe it.",
+        ],
+      },
+    },
+    {
+      title: `Chapter 3 · ${CH[2]}`,
+      description: "Picture, sculpture, singing, instrumental music, dance and drama.",
+      covers: ["Picture", "Sculpture", "Singing", "Instrumental Music", "Dance", "Drama"],
+      topics: ["Picture", "Sculpture", "Singing", "Instrumental music", "Dance", "Drama"],
+      video: { title: "Video: Art, Music, Dance and Drama", summary: "Drawing and colouring, clay modelling, singing in tune, Indian instruments, classical and folk dances, and acting out a short play.", minutes: 15 },
+      simulation: act("p5-rangoli-studio"),
+      game: act("p5-instrument-sorter"),
+      quiz: [
+        ["A sitar is a…", ["string instrument", "wind instrument", "percussion instrument", "dance"], 0, "It is played by plucking strings."],
+        ["The tabla is a…", ["percussion instrument", "string instrument", "wind instrument", "painting"], 0, "It is played by striking with the hands."],
+        ["Bharatanatyam is a classical dance from…", ["Tamil Nadu", "Punjab", "Assam", "Gujarat"], 0, "Bharatanatyam comes from Tamil Nadu."],
+        ["Making a model from clay is called…", ["sculpture", "singing", "drama", "dance"], 0, "Sculpture is 3D art made by shaping material."],
+        ["In a drama, the words spoken by actors are called…", ["dialogues", "colours", "notes", "steps"], 0, "Actors speak dialogues."],
+      ],
+      worksheet: {
+        title: "My Art and Music Book",
+        instructions: "Create, colour and write. Show your work to your family.",
+        questions: [
+          "Draw and colour a symmetrical rangoli design.",
+          "Make a small clay model (an animal, fruit or diya). Draw it.",
+          "Write the first lines of a song you like to sing.",
+          "Name 2 string, 2 wind and 2 percussion instruments.",
+          "Name 3 Indian dance forms and the state each comes from.",
+          "Write a short drama (5 to 6 dialogues) between two characters.",
+        ],
+      },
+    },
+  ],
+  finalTest: {
+    title: "Class 5 Play, Do, Learn Test",
+    minutes: 15,
+    items: [
+      { topic: "Health", mcq: ["We should wash our hands…", ["before eating", "only once a week", "never", "only after sleeping"], 0, "Washing before meals keeps germs away."] },
+      { topic: "Exercises", mcq: ["After exercise, the body needs…", ["water and rest", "a heavy meal at once", "cold drinks only", "no rest"], 0, "Rest and water help the body recover."] },
+      { topic: "Various movements", mcq: ["Moving forward on hands and knees is…", ["crawling", "hopping", "skipping", "jumping"], 0, "That is crawling."] },
+      { topic: "Various games", mcq: ["In kho-kho, players sit in a…", ["row", "circle", "square", "pool"], 0, "Players sit in a line (row) facing alternate sides."] },
+      { topic: "Health", mcq: ["Good posture while reading means sitting…", ["straight", "bent over", "lying down", "on one leg"], 0, "Sit straight with the book at a comfortable distance."] },
+      { topic: "Need-based activities", mcq: ["Mending torn clothes is a…", ["need-based activity", "dance", "game", "painting"], 0, "It meets a daily need."] },
+      { topic: "Productive fields of work", mcq: ["Which is a productive field of work?", ["Pottery", "Watching TV", "Sleeping", "Gossiping"], 0, "Pottery produces useful things."] },
+      { topic: "Skill-based activities", mcq: ["Woodwork should be done…", ["with an adult nearby", "alone at night", "without tools", "with wet hands"], 0, "Tools can be sharp; an adult keeps you safe."] },
+      { topic: "Activities of interest", mcq: ["A hobby like painting is an…", ["activity of interest", "exam", "chore", "illness"], 0, "Hobbies are activities of interest."] },
+      { topic: "Instrumental music", mcq: ["The flute is a…", ["wind instrument", "string instrument", "percussion instrument", "dance"], 0, "You blow air into a flute."] },
+      { topic: "Singing", mcq: ["Singing together in a group is called…", ["chorus", "solo", "duet", "silence"], 0, "A chorus is a group of singers."] },
+      { topic: "Dance", mcq: ["Kathak is a classical dance from…", ["North India", "Kerala", "Manipur", "Odisha"], 0, "Kathak comes from North India."] },
+      { topic: "Picture", mcq: ["Mixing blue and yellow makes…", ["green", "orange", "purple", "pink"], 0, "Blue + yellow = green."] },
+      { topic: "Sculpture", mcq: ["Which material is used for sculpture?", ["Clay", "Water", "Air", "Sound"], 0, "Clay can be shaped into models."] },
+      { topic: "Drama", mcq: ["The place where a drama is performed is the…", ["stage", "kitchen", "garden", "bus"], 0, "Dramas are performed on a stage."] },
+    ],
+  },
+};

@@ -53,14 +53,6 @@ const PILLARS: { icon: LucideIcon; label: string }[] = [
   { icon: HeartHandshake, label: "Parent dashboard" },
 ];
 
-const PATH: { icon: LucideIcon; title: string; body: string }[] = [
-  { icon: PlayCircle, title: "Watch", body: "A short video explains one idea with everyday examples." },
-  { icon: FlaskConical, title: "Explore", body: "A simulation lets learners move, build and test the idea." },
-  { icon: Gamepad2, title: "Play", body: "A 10-round game turns practice into something fun." },
-  { icon: ListChecks, title: "Check", body: "A quick quiz shows what stuck, with explanations." },
-  { icon: ClipboardCheck, title: "Practise", body: "A worksheet, uploaded and graded with teacher feedback." },
-];
-
 const ACTIVITY_ICON: Record<string, LucideIcon> = {
   "balloon-pop": Sparkles,
   "number-train": TrainFront,
@@ -138,35 +130,6 @@ export default async function HomePage() {
             ))}
           </ul>
         </div>
-      </section>
-
-      {/* ── Method ───────────────────────────────────────────────────── */}
-      <section id="how-it-works" className="section scroll-mt-16">
-        <Container>
-          <SectionHeading
-            eyebrow="The Lucous method"
-            title="One proven rhythm in every chapter"
-            description="Children don't just watch. They explore, play, check and practise, so every idea is understood before it is tested."
-            align="center"
-          />
-          <RevealGroup className="relative mt-8 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-5">
-            <div aria-hidden className="absolute left-[10%] right-[10%] top-[52px] hidden border-t border-dashed border-primary/30 lg:block" />
-            {PATH.map((s, i) => (
-              <RevealItem key={s.title} className="surface-pop relative flex items-center gap-4 p-4 text-left sm:flex-col sm:items-center sm:gap-0 sm:p-6 sm:text-center sm:last:col-span-2 lg:last:col-span-1">
-                <span className="relative flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand text-white shadow-glow sm:size-12">
-                  <s.icon className="size-5" aria-hidden />
-                  <span className="absolute -right-2 -top-2 flex size-5 items-center justify-center rounded-full border-2 border-surface bg-success text-[10px] font-bold text-white">
-                    {i + 1}
-                  </span>
-                </span>
-                <div className="min-w-0">
-                  <h3 className="t-h3 sm:mt-4">{s.title}</h3>
-                  <p className="t-small mt-0.5 sm:mt-1.5">{s.body}</p>
-                </div>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </Container>
       </section>
 
       {/* ── Dashboards ───────────────────────────────────────────────── */}

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BarChart3, CalendarCheck2, Gamepad2, Handshake, HeartHandshake, HelpCircle, School, Sparkles, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -54,15 +55,19 @@ export function SchoolsMenu({ onNavigate }: { onNavigate: () => void }) {
         </div>
       </div>
 
-      {/* Visual card */}
-      <div aria-hidden className="relative isolate hidden overflow-hidden rounded-2xl bg-[#1C1917] p-6 text-white lg:block">
-        <div className="absolute -right-16 -top-16 -z-10 size-56 rounded-full bg-[#EA580C] opacity-50 blur-3xl" />
-        <div className="absolute -bottom-20 -left-10 -z-10 size-56 rounded-full bg-[#16A34A] opacity-40 blur-3xl" />
-        <div className="absolute inset-0 -z-10 opacity-[0.07] [background-image:radial-gradient(rgb(255_255_255)_1px,transparent_1px)] [background-size:18px_18px]" />
-        <School className="absolute -bottom-6 -right-4 size-40 text-white/10" strokeWidth={1.25} />
+      {/* Visual card: a real classroom photo with a dark scrim for legible text */}
+      <div className="relative isolate hidden min-h-[15rem] overflow-hidden rounded-2xl p-6 text-white lg:flex lg:flex-col">
+        <Image
+          src="/images/schools-classroom.jpg"
+          alt="Students in school uniform listening in an Indian classroom"
+          fill
+          sizes="480px"
+          className="-z-20 object-cover object-[center_35%]"
+        />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-black/75 via-black/40 to-black/75" />
         <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FDBA74]">Lucous for Schools</p>
         <p className="mt-2 max-w-[18rem] text-xl font-bold leading-snug">Let&rsquo;s build future-ready learners together.</p>
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className="mt-auto flex flex-wrap gap-2 pt-5">
           {(
             [
               [Gamepad2, "Games in class"],
@@ -71,8 +76,8 @@ export function SchoolsMenu({ onNavigate }: { onNavigate: () => void }) {
               [Sparkles, "Teacher onboarding"],
             ] as const
           ).map(([Icon, t]) => (
-            <span key={t} className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium ring-1 ring-white/15 backdrop-blur">
-              <Icon className="size-3.5 text-[#FDBA74]" /> {t}
+            <span key={t} className="inline-flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1.5 text-xs font-medium ring-1 ring-white/20 backdrop-blur">
+              <Icon className="size-3.5 text-[#FDBA74]" aria-hidden /> {t}
             </span>
           ))}
         </div>
