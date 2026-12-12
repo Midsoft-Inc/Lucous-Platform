@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
+  ArrowRight,
   Bookmark,
   BookmarkCheck,
   CheckCircle2,
@@ -15,25 +16,24 @@ import {
   ClipboardList,
   Flag,
   Gamepad2,
+  ListTree,
   PanelLeftClose,
   PanelLeftOpen,
   PlayCircle,
-  Search,
   StickyNote,
   X,
 } from "lucide-react";
 import { toast } from "@/lib/client/toast";
-import type { AssignmentView, PlayerData, PlayerLesson } from "@/lib/queries/student";
+import type { AssignmentView, PlayerData } from "@/lib/queries/student";
 import type { StudentTestSummary } from "@/lib/queries/quiz";
 import { api, ClientApiError } from "@/lib/client/api";
 import { celebrateBadges } from "@/lib/client/celebrate";
-import { LESSON_META } from "@/lib/lesson-meta";
+import { LESSON_META, STUDENT_LESSON_LABEL, lessonTitle, moduleParts } from "@/lib/lesson-meta";
 import { cn } from "@/lib/utils";
 import { AssignmentCard } from "@/components/assignments/assignment-card";
 import { LogoMark } from "@/components/brand/logo";
 import { TestPanel } from "@/components/tests/test-panel";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/misc";
 import { Progress } from "@/components/ui/progress";
@@ -43,7 +43,6 @@ import { NotesPanel } from "./notes-panel";
 import { YouTubePlayer, type PlayerControl, type WatchReport } from "./youtube-player";
 
 type Badge_ = { key: string; name: string; description: string };
-type Filter = "all" | "todo" | "review";
 
 type Props = { data: PlayerData; assignment: AssignmentView | null; test: StudentTestSummary | null };
 
@@ -66,8 +65,10 @@ export function CoursePlayer({ data, assignment: initialAssignment, test }: Prop
   const isDone = completed.has(current.id);
   const isFlagged = review.has(current.id);
   const meta = LESSON_META[current.type];
-  const canManuallyComplete = current.type === "video" || current.type === "game" || current.type === "simulation";
-  const lessonTitles = useMemo(() => Object.fromEntries(allLessons.map((l) => [l.id, l.title])), [allLessons]);
+  const index = allLessons.findIndex((l) => l.id === current.id);
+  const next = data.nextId ? allLessons.find((l) => l.id === data.nextId) : undefined;
+  const chapter = moduleParts(data.modules.find((m) => m.id === current.moduleId)?.title ?? "");
+  const lessonTitles = useMemo(() => Object.fromEntries(allLessons.map((l) => [l.id, lessonTitle(l.title)])), [allLessons]);
 
   useEffect(() => setMobileMap(false), [current.id]);
   // Remember map/notes preference.
@@ -90,10 +91,10 @@ export function CoursePlayer({ data, assignment: initialAssignment, test }: Prop
 
   const markLocal = useCallback((id: string, done: boolean, courseProgress: number | null) => {
     setCompleted((prev) => {
-      const next = new Set(prev);
-      if (done) next.add(id);
-      else next.delete(id);
-      return next;
+      const nextSet = new Set(prev);
+      if (done) nextSet.add(id);
+      else nextSet.delete(id);
+      return nextSet;
     });
     if (courseProgress != null) setProgress(courseProgress);
   }, []);
@@ -122,31 +123,32 @@ export function CoursePlayer({ data, assignment: initialAssignment, test }: Prop
   async function toggleReview() {
     const marked = !isFlagged;
     setReview((prev) => {
-      const next = new Set(prev);
-      if (marked) next.add(current.id);
-      else next.delete(current.id);
-      return next;
+      const nextSet = new Set(prev);
+      if (marked) nextSet.add(current.id);
+      else nextSet.delete(current.id);
+      return nextSet;
     });
     try {
       await api(`/api/student/lessons/${current.id}/review`, { method: "POST", json: { marked } });
-      toast.success(marked ? "Marked for review" : "Removed from review");
+      toast.success(marked ? "Saved for revision" : "Removed from revision");
     } catch {
       setReview((prev) => {
-        const next = new Set(prev);
-        if (marked) next.delete(current.id);
-        else next.add(current.id);
-        return next;
+        const nextSet = new Set(prev);
+        if (marked) nextSet.delete(current.id);
+        else nextSet.add(current.id);
+        return nextSet;
       });
-      toast.error("Couldn't update review flag");
+      toast.error("Couldn't update. Please try again.");
     }
   }
 
   const reportWatch = useCallback(
     (r: WatchReport) => {
-      void api<{ completed: boolean; courseProgress: number | null; xp: { gained: number; leveledUp: boolean } | null; badges: Badge_[] }>(
-        "/api/student/progress",
-        { method: "POST", json: { lessonId: current.id, ...r }, keepalive: true },
-      )
+      void api<{ completed: boolean; courseProgress: number | null; xp: { gained: number; leveledUp: boolean } | null; badges: Badge_[] }>("/api/student/progress", {
+        method: "POST",
+        json: { lessonId: current.id, ...r },
+        keepalive: true,
+      })
         .then((res) => {
           if (res.completed && !completed.has(current.id)) {
             markLocal(current.id, true, res.courseProgress);
@@ -160,31 +162,21 @@ export function CoursePlayer({ data, assignment: initialAssignment, test }: Prop
   );
 
   const goNext = data.nextId ? () => router.push(lessonHref(data.nextId!)) : undefined;
-  const doneCount = completed.size;
 
   const map = (
-    <CourseMap
-      modules={data.modules}
-      currentId={current.id}
-      completed={completed}
-      review={review}
-      doneCount={doneCount}
-      total={allLessons.length}
-      progress={progress}
-      lessonHref={lessonHref}
-    />
+    <CourseMap modules={data.modules} currentId={current.id} completed={completed} review={review} total={allLessons.length} progress={progress} lessonHref={lessonHref} />
   );
 
   return (
     <div className="flex min-h-dvh flex-col bg-bg">
       {/* ── Top bar ─────────────────────────────────────────────────── */}
-      <header className="sticky top-0 z-40 flex h-16 items-center gap-2 border-b border-border bg-surface/95 px-3 backdrop-blur-xl sm:px-4">
+      <header className="sticky top-0 z-40 flex h-14 items-center gap-2 border-b border-border bg-surface/95 px-3 backdrop-blur-xl sm:px-4">
         <Button asChild variant="ghost" size="icon-sm" aria-label="Back to my courses">
           <Link href="/lms/student/courses">
             <ArrowLeft />
           </Link>
         </Button>
-        <Link href="/lms/student" className="hidden items-center gap-2 sm:flex" aria-label="Lucous dashboard">
+        <Link href="/lms/student" className="hidden items-center sm:flex" aria-label="Lucous home">
           <LogoMark />
         </Link>
         <span className="mx-1 hidden h-6 w-px bg-border sm:block" aria-hidden />
@@ -193,7 +185,7 @@ export function CoursePlayer({ data, assignment: initialAssignment, test }: Prop
           size="icon-sm"
           className="hidden lg:inline-flex"
           onClick={() => setMapOpen((o) => !o)}
-          aria-label={mapOpen ? "Hide course map" : "Show course map"}
+          aria-label={mapOpen ? "Hide lessons" : "Show lessons"}
           aria-pressed={mapOpen}
         >
           {mapOpen ? <PanelLeftClose /> : <PanelLeftOpen />}
@@ -201,53 +193,42 @@ export function CoursePlayer({ data, assignment: initialAssignment, test }: Prop
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold leading-tight">{course.title}</p>
           <div className="mt-1 flex items-center gap-2">
-            <Progress value={progress} size="sm" className="h-1.5 max-w-[200px]" />
-            <span className="text-xs tabular-nums text-muted">{progress}%</span>
+            <Progress value={progress} size="sm" className="h-1.5 max-w-[160px]" />
+            <span className="text-xs tabular-nums text-muted">{progress}% complete</span>
           </div>
         </div>
         <div className="flex items-center gap-1">
-          <Button asChild variant="secondary" size="sm" className={cn("hidden md:inline-flex", !data.prevId && "pointer-events-none opacity-40")}>
-            <Link href={data.prevId ? lessonHref(data.prevId) : "#"} aria-disabled={!data.prevId}>
-              <ChevronLeft /> Prev
-            </Link>
-          </Button>
-          <Button asChild size="sm" className={cn("hidden md:inline-flex", !data.nextId && "pointer-events-none opacity-40")}>
-            <Link href={data.nextId ? lessonHref(data.nextId) : "#"} aria-disabled={!data.nextId}>
-              Next <ChevronRight />
-            </Link>
-          </Button>
-          <Button
-            variant={notesOpen ? "soft" : "ghost"}
-            size="sm"
-            onClick={() => setNotesOpen((o) => !o)}
-            aria-pressed={notesOpen}
-            aria-label="Sticky notes"
-            className="relative"
-          >
+          <Button variant={notesOpen ? "soft" : "ghost"} size="sm" onClick={() => setNotesOpen((o) => !o)} aria-pressed={notesOpen} aria-label="Notes">
             <StickyNote /> <span className="hidden sm:inline">Notes</span>
             {noteCount ? <span className="rounded-full bg-primary px-1.5 text-[10px] font-bold text-primary-fg">{noteCount}</span> : null}
           </Button>
-          <Button variant="secondary" size="sm" className="lg:hidden" onClick={() => setMobileMap(true)} aria-label="Course map">
-            <ClipboardList /> <span className="hidden sm:inline">Lessons</span>
+          <Button variant="ghost" size="sm" className="lg:hidden" onClick={() => setMobileMap(true)} aria-label="Lessons">
+            <ListTree /> <span className="hidden sm:inline">Lessons</span>
           </Button>
           <ThemeToggle />
         </div>
       </header>
 
       <div className="flex flex-1">
-        {/* ── Course map (left) ─────────────────────────────────────── */}
+        {/* ── Lessons (left) ────────────────────────────────────────── */}
         {mapOpen && (
-          <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-[320px] shrink-0 animate-fade-up overflow-y-auto border-r border-border bg-surface scrollbar-thin lg:block" aria-label="Course map">
+          <aside
+            className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-[300px] shrink-0 overflow-y-auto border-r border-border bg-surface scrollbar-thin lg:block"
+            aria-label="Lessons"
+          >
             {map}
           </aside>
         )}
         {mobileMap && (
           <>
             <div className="fixed inset-0 z-40 animate-in fade-in-0 bg-[rgb(28_25_23/0.45)] backdrop-blur-[3px] lg:hidden" onClick={() => setMobileMap(false)} aria-hidden />
-            <aside className="fixed inset-y-0 left-0 z-50 w-[320px] max-w-[88vw] animate-in slide-in-from-left duration-300 overflow-y-auto bg-surface shadow-pop lg:hidden" aria-label="Course map">
+            <aside
+              className="fixed inset-y-0 left-0 z-50 w-[320px] max-w-[88vw] animate-in slide-in-from-left duration-300 overflow-y-auto bg-surface shadow-pop lg:hidden"
+              aria-label="Lessons"
+            >
               <div className="flex items-center justify-between border-b border-border px-4 py-3">
-                <p className="font-semibold">Course map</p>
-                <Button variant="ghost" size="icon-sm" onClick={() => setMobileMap(false)} aria-label="Close course map">
+                <p className="font-semibold">Lessons</p>
+                <Button variant="ghost" size="icon-sm" onClick={() => setMobileMap(false)} aria-label="Close lessons">
                   <X />
                 </Button>
               </div>
@@ -256,13 +237,50 @@ export function CoursePlayer({ data, assignment: initialAssignment, test }: Prop
           </>
         )}
 
-        {/* ── Content (right) ───────────────────────────────────────── */}
+        {/* ── Lesson (right) ────────────────────────────────────────── */}
         <main id="main" className="min-w-0 flex-1">
-          <div className="mx-auto w-full max-w-[1040px] animate-fade-up px-4 py-5 sm:px-6 lg:py-6">
-            <div className="mb-4 flex flex-wrap items-center gap-2 text-xs text-muted">
-              <span>{data.modules.find((m) => m.id === current.moduleId)?.title}</span>
-              <ChevronRight className="size-3" aria-hidden />
-              <span className="font-medium text-text">{current.title}</span>
+          <div className="mx-auto w-full max-w-[1040px] px-4 py-5 sm:px-6 lg:py-7">
+            <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+              <div className="min-w-0">
+                <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-medium text-muted">
+                  <span className="inline-flex items-center gap-1.5 text-primary">
+                    <meta.icon className="size-3.5" aria-hidden /> {STUDENT_LESSON_LABEL[current.type]}
+                  </span>
+                  {chapter.label && (
+                    <>
+                      <span aria-hidden>·</span>
+                      <span>{chapter.label}</span>
+                    </>
+                  )}
+                  <span aria-hidden>·</span>
+                  <span>
+                    Lesson {index + 1} of {allLessons.length}
+                  </span>
+                </p>
+                <h1 className="mt-1 text-xl font-semibold leading-tight tracking-[-0.01em] sm:text-2xl">{lessonTitle(current.title)}</h1>
+              </div>
+              <div className="flex items-center gap-2">
+                {isDone && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-success-soft px-3 py-1 text-xs font-semibold text-success">
+                    <CheckCircle2 className="size-3.5" aria-hidden /> Completed
+                  </span>
+                )}
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  onClick={() => void toggleReview()}
+                  aria-pressed={isFlagged}
+                  aria-label={isFlagged ? "Remove from revision list" : "Save for revision"}
+                  title={isFlagged ? "Saved for revision" : "Save for revision"}
+                >
+                  {isFlagged ? <BookmarkCheck className="text-primary" /> : <Bookmark />}
+                </Button>
+                {current.type === "video" && !isDone && (
+                  <Button variant="secondary" size="sm" onClick={() => void setComplete(true)} loading={toggling}>
+                    <Circle /> Mark as watched
+                  </Button>
+                )}
+              </div>
             </div>
 
             {current.type === "video" &&
@@ -270,14 +288,14 @@ export function CoursePlayer({ data, assignment: initialAssignment, test }: Prop
                 <YouTubePlayer
                   key={current.id}
                   videoId={current.youtubeId}
-                  title={current.title}
+                  title={lessonTitle(current.title)}
                   startAt={current.lastPositionSeconds > 5 ? current.lastPositionSeconds - 3 : 0}
                   onReport={reportWatch}
                   onNext={goNext}
                   controlRef={control}
                 />
               ) : (
-                <EmptyState title="Video coming soon" description="Your teacher hasn't added the video for this lesson yet." />
+                <EmptyState title="Video coming soon" description="The video for this lesson will be added shortly." />
               ))}
 
             {(current.type === "game" || current.type === "simulation") &&
@@ -300,7 +318,7 @@ export function CoursePlayer({ data, assignment: initialAssignment, test }: Prop
                   key={current.id}
                   lessonId={current.id}
                   src={current.gameUrl}
-                  title={current.title}
+                  title={lessonTitle(current.title)}
                   initialBest={data.game?.best ?? null}
                   initialAttempts={data.game?.attempts ?? 0}
                   onResult={(r) => {
@@ -311,11 +329,11 @@ export function CoursePlayer({ data, assignment: initialAssignment, test }: Prop
                   }}
                 />
               ) : (
-                <EmptyState icon={<Gamepad2 />} title={`${meta.label} coming soon`} description="Your teacher hasn't uploaded it yet." />
+                <EmptyState icon={<Gamepad2 />} title="Coming soon" description="This activity will be added shortly." />
               ))}
 
             {(current.type === "quiz" || current.type === "exam") &&
-              (test && test.questionCount > 0 ? <TestPanel test={test} /> : <EmptyState title="Test coming soon" description="Your teacher is still adding questions." />)}
+              (test && test.questionCount > 0 ? <TestPanel test={test} /> : <EmptyState title="Coming soon" description="The questions for this test will be added shortly." />)}
 
             {current.type === "assignment" &&
               (assignment ? (
@@ -334,64 +352,38 @@ export function CoursePlayer({ data, assignment: initialAssignment, test }: Prop
                 <EmptyState icon={<ClipboardList />} title="Assignment not available" />
               ))}
 
-            {/* Lesson header + actions */}
-            <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 shadow-card sm:flex-row sm:items-center sm:justify-between">
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge variant="primary">
-                    <meta.icon /> {meta.label}
-                  </Badge>
-                  {current.durationMinutes > 0 && <Badge variant="outline">{current.durationMinutes} min</Badge>}
-                  {isDone && (
-                    <Badge variant="success">
-                      <CheckCircle2 /> Completed
-                    </Badge>
-                  )}
-                </div>
-                <h1 className="mt-1.5 text-xl font-semibold leading-tight tracking-[-0.01em]">{current.title}</h1>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                <Button variant={isFlagged ? "soft" : "secondary"} onClick={() => void toggleReview()} aria-pressed={isFlagged}>
-                  {isFlagged ? <BookmarkCheck /> : <Bookmark />} {isFlagged ? "Marked for review" : "Mark for review"}
-                </Button>
-                {canManuallyComplete && (
-                  <Button variant={isDone ? "secondary" : "primary"} onClick={() => void setComplete(!isDone)} loading={toggling}>
-                    {isDone ? <CheckCircle2 /> : <Circle />} {isDone ? "Completed" : "Mark complete"}
-                  </Button>
-                )}
-              </div>
-            </div>
-
-            {(current.summary || current.topics.length > 0) && (
-              <section className="mt-4 rounded-2xl border border-border bg-surface p-5 shadow-card" aria-labelledby="about-lesson">
-                <h2 id="about-lesson" className="text-base font-semibold">About this lesson</h2>
-                {current.summary && <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-muted">{current.summary}</p>}
-                {current.topics.length > 0 && (
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {current.topics.map((t) => (
-                      <Badge key={t} variant="accent">
-                        {t}
-                      </Badge>
-                    ))}
-                  </div>
-                )}
-              </section>
-            )}
-
-            <nav className="mt-6 flex items-center justify-between gap-3" aria-label="Lesson navigation">
+            {/* ── Up next ─────────────────────────────────────────────── */}
+            <nav className="mt-8 flex flex-col-reverse gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between" aria-label="Lesson navigation">
               {data.prevId ? (
-                <Button asChild variant="secondary">
+                <Button asChild variant="ghost" size="sm" className="self-start">
                   <Link href={lessonHref(data.prevId)}>
-                    <ChevronLeft /> Previous lesson
+                    <ChevronLeft /> Previous
                   </Link>
                 </Button>
               ) : (
                 <span />
               )}
-              {data.nextId && (
+              {next ? (
+                <Link
+                  href={lessonHref(next.id)}
+                  className="group flex items-center gap-3 rounded-2xl border border-border bg-surface p-3 pr-4 shadow-card transition-[border-color,box-shadow] hover:border-primary/30 hover:shadow-lift sm:min-w-[340px]"
+                >
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
+                    {(() => {
+                      const Icon = LESSON_META[next.type].icon;
+                      return <Icon className="size-5" aria-hidden />;
+                    })()}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-xs font-medium text-muted">Up next · {STUDENT_LESSON_LABEL[next.type]}</span>
+                    <span className="block truncate text-sm font-semibold group-hover:text-primary">{lessonTitle(next.title)}</span>
+                  </span>
+                  <ArrowRight className="size-4 shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-primary" aria-hidden />
+                </Link>
+              ) : (
                 <Button asChild>
-                  <Link href={lessonHref(data.nextId)}>
-                    Next lesson <ChevronRight />
+                  <Link href="/lms/student/courses">
+                    Back to my courses <ChevronRight />
                   </Link>
                 </Button>
               )}
@@ -399,13 +391,13 @@ export function CoursePlayer({ data, assignment: initialAssignment, test }: Prop
           </div>
         </main>
 
-        {/* ── Sticky notes (right) ─────────────────────────────────── */}
+        {/* ── Notes (right) ───────────────────────────────────────────── */}
         {notesOpen && (
           <>
             <div className="fixed inset-0 z-40 bg-black/30 xl:hidden" onClick={() => setNotesOpen(false)} aria-hidden />
             <aside
-              className="fixed inset-y-0 right-0 z-50 w-[360px] max-w-[92vw] border-l border-border bg-surface shadow-lift xl:sticky xl:top-16 xl:z-0 xl:h-[calc(100dvh-4rem)] xl:shadow-none"
-              aria-label="Sticky notes"
+              className="fixed inset-y-0 right-0 z-50 w-[360px] max-w-[92vw] border-l border-border bg-surface shadow-lift xl:sticky xl:top-14 xl:z-0 xl:h-[calc(100dvh-3.5rem)] xl:shadow-none"
+              aria-label="Notes"
             >
               <NotesPanel
                 key={current.id}
@@ -426,13 +418,12 @@ export function CoursePlayer({ data, assignment: initialAssignment, test }: Prop
   );
 }
 
-// ── Course map ──────────────────────────────────────────────────────────
+// ── Lesson list ─────────────────────────────────────────────────────────
 function CourseMap({
   modules,
   currentId,
   completed,
   review,
-  doneCount,
   total,
   progress,
   lessonHref,
@@ -441,13 +432,10 @@ function CourseMap({
   currentId: string;
   completed: Set<string>;
   review: Set<string>;
-  doneCount: number;
   total: number;
   progress: number;
   lessonHref: (id: string) => string;
 }) {
-  const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState<Filter>("all");
   const currentModule = modules.find((m) => m.lessons.some((l) => l.id === currentId))?.id;
   const [open, setOpen] = useState<Set<string>>(() => new Set(currentModule ? [currentModule] : modules.slice(0, 1).map((m) => m.id)));
 
@@ -455,96 +443,59 @@ function CourseMap({
     if (currentModule) setOpen((o) => new Set(o).add(currentModule));
   }, [currentModule]);
 
-  const q = query.trim().toLowerCase();
-  const visible = (l: PlayerLesson) =>
-    (!q || l.title.toLowerCase().includes(q) || l.topics.some((t) => t.toLowerCase().includes(q))) &&
-    (filter === "all" || (filter === "todo" && !completed.has(l.id)) || (filter === "review" && review.has(l.id)));
-  const searching = Boolean(q) || filter !== "all";
-
   return (
     <div className="flex flex-col">
-      <div className="sticky top-0 z-10 border-b border-border bg-surface p-4">
-        <div className="flex items-baseline justify-between">
-          <p className="text-sm font-semibold">Course content</p>
-          <p className="text-xs text-muted">
-            {doneCount} / {total} done
-          </p>
-        </div>
-        <Progress value={progress} size="sm" className="mt-2" />
-        <div className="relative mt-3">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" aria-hidden />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search lessons or topics"
-            aria-label="Search lessons"
-            className="h-9 w-full rounded-full border border-border bg-surface-2 pl-9 pr-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
-          />
-        </div>
-        <div className="mt-3 flex gap-1" role="tablist" aria-label="Filter lessons">
-          {(
-            [
-              ["all", "All"],
-              ["todo", "To do"],
-              ["review", `Review (${review.size})`],
-            ] as const
-          ).map(([value, label]) => (
-            <button
-              key={value}
-              role="tab"
-              aria-selected={filter === value}
-              onClick={() => setFilter(value)}
-              className={cn(
-                "flex-1 rounded-full px-2 py-1.5 text-xs font-semibold transition-colors",
-                filter === value ? "bg-primary text-primary-fg" : "bg-surface-2 text-muted hover:text-text",
-              )}
-            >
-              {label}
-            </button>
-          ))}
+      <div className="border-b border-border px-4 py-4">
+        <p className="text-sm font-semibold">Course content</p>
+        <div className="mt-2 flex items-center gap-3">
+          <Progress value={progress} size="sm" className="flex-1" />
+          <span className="text-xs tabular-nums text-muted">
+            {completed.size}/{total}
+          </span>
         </div>
       </div>
 
       <ol className="flex flex-col">
         {modules.map((m, mi) => {
-          const lessons = m.lessons.filter(visible);
-          if (searching && lessons.length === 0) return null;
           const done = m.lessons.filter((l) => completed.has(l.id)).length;
-          const isOpen = searching || open.has(m.id);
+          const allDone = m.lessons.length > 0 && done === m.lessons.length;
+          const isOpen = open.has(m.id);
+          const parts = moduleParts(m.title);
           return (
-            <li key={m.id} className="border-b border-border">
+            <li key={m.id} className="border-b border-border last:border-b-0">
               <button
                 type="button"
                 onClick={() =>
                   setOpen((o) => {
-                    const next = new Set(o);
-                    if (next.has(m.id)) next.delete(m.id);
-                    else next.add(m.id);
-                    return next;
+                    const nextSet = new Set(o);
+                    if (nextSet.has(m.id)) nextSet.delete(m.id);
+                    else nextSet.add(m.id);
+                    return nextSet;
                   })
                 }
                 aria-expanded={isOpen}
-                className="flex w-full items-start gap-3 px-4 py-3.5 text-left hover:bg-surface-2"
+                className="flex w-full items-start gap-3 px-4 py-3 text-left hover:bg-surface-2"
               >
                 <span
                   className={cn(
-                    "mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold",
-                    done === m.lessons.length && m.lessons.length ? "bg-success text-white" : "bg-primary-soft text-primary",
+                    "mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md text-[11px] font-bold",
+                    allDone ? "bg-success text-white" : "bg-surface-2 text-muted",
                   )}
                 >
-                  {done === m.lessons.length && m.lessons.length ? <CheckCircle2 className="size-4" /> : mi + 1}
+                  {allDone ? <CheckCircle2 className="size-3.5" /> : mi + 1}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-semibold leading-snug">{m.title}</span>
-                  <span className="mt-0.5 block text-xs text-muted">
-                    {done}/{m.lessons.length} lessons
+                  <span className="block text-[13px] font-semibold leading-snug">{parts.name}</span>
+                  <span className="mt-0.5 block text-[11px] text-muted">
+                    {parts.label ? `${parts.label} · ` : ""}
+                    {done}/{m.lessons.length} done
                   </span>
                 </span>
                 <ChevronDown className={cn("mt-1 size-4 shrink-0 text-muted transition-transform", isOpen && "rotate-180")} aria-hidden />
               </button>
               {isOpen && (
-                <ol className="pb-2">
-                  {lessons.map((l) => {
+                <ol className="pb-1.5">
+                  {m.lessons.map((l) => {
                     const active = l.id === currentId;
                     const isDone = completed.has(l.id);
                     const Icon = LESSON_META[l.type].icon;
@@ -554,26 +505,20 @@ function CourseMap({
                           href={lessonHref(l.id)}
                           aria-current={active ? "page" : undefined}
                           className={cn(
-                            "relative flex items-start gap-3 py-2.5 pl-5 pr-4 text-sm transition-colors",
+                            "relative flex items-center gap-3 py-2 pl-5 pr-4 text-[13px] transition-colors",
                             active ? "bg-primary-soft font-semibold text-primary" : "hover:bg-surface-2",
                           )}
                         >
                           {active && <span className="absolute inset-y-1 left-0 w-1 rounded-r-full bg-primary" aria-hidden />}
                           {isDone ? (
-                            <CheckCircle2 className="mt-0.5 size-[18px] shrink-0 text-success" aria-label="Completed" />
+                            <CheckCircle2 className="size-4 shrink-0 text-success" aria-label="Completed" />
                           ) : active ? (
-                            <PlayCircle className="mt-0.5 size-[18px] shrink-0 text-primary" aria-label="Current" />
+                            <PlayCircle className="size-4 shrink-0 text-primary" aria-label="Current" />
                           ) : (
-                            <Circle className="mt-0.5 size-[18px] shrink-0 text-border" aria-label="Not started" />
+                            <Icon className="size-4 shrink-0 text-muted" aria-label={STUDENT_LESSON_LABEL[l.type]} />
                           )}
-                          <span className="min-w-0 flex-1">
-                            <span className={cn("block leading-snug", !active && "text-text")}>{l.title}</span>
-                            <span className="mt-0.5 flex items-center gap-1.5 text-xs font-normal text-muted">
-                              <Icon className="size-3" aria-hidden /> {LESSON_META[l.type].label}
-                              {l.durationMinutes > 0 && <> · {l.durationMinutes} min</>}
-                            </span>
-                          </span>
-                          {review.has(l.id) && <Flag className="mt-0.5 size-3.5 shrink-0 fill-warning text-warning" aria-label="Marked for review" />}
+                          <span className={cn("min-w-0 flex-1 truncate", !active && "text-text")}>{lessonTitle(l.title)}</span>
+                          {review.has(l.id) && <Flag className="size-3 shrink-0 fill-warning text-warning" aria-label="Saved for revision" />}
                         </Link>
                       </li>
                     );

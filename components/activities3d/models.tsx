@@ -9,7 +9,7 @@ type V3 = [number, number, number];
 const BRIGHT_SAFE = [C.orange, C.green, C.sky];
 
 // ── Primitive helpers ─────────────────────────────────────────────────
-function Box({ s, p = [0, 0, 0], c, r }: { s: V3; p?: V3; c: string; r?: V3 }) {
+export function Box({ s, p = [0, 0, 0], c, r }: { s: V3; p?: V3; c: string; r?: V3 }) {
   return (
     <mesh position={p} rotation={r} castShadow receiveShadow>
       <boxGeometry args={s} />
@@ -17,7 +17,7 @@ function Box({ s, p = [0, 0, 0], c, r }: { s: V3; p?: V3; c: string; r?: V3 }) {
     </mesh>
   );
 }
-function Cyl({ rt, rb, h, p = [0, 0, 0], c, seg = 20, r }: { rt: number; rb?: number; h: number; p?: V3; c: string; seg?: number; r?: V3 }) {
+export function Cyl({ rt, rb, h, p = [0, 0, 0], c, seg = 20, r }: { rt: number; rb?: number; h: number; p?: V3; c: string; seg?: number; r?: V3 }) {
   return (
     <mesh position={p} rotation={r} castShadow receiveShadow>
       <cylinderGeometry args={[rt, rb ?? rt, h, seg]} />
@@ -25,7 +25,7 @@ function Cyl({ rt, rb, h, p = [0, 0, 0], c, seg = 20, r }: { rt: number; rb?: nu
     </mesh>
   );
 }
-function Sph({ rad, p = [0, 0, 0], c, s }: { rad: number; p?: V3; c: string; s?: V3 }) {
+export function Sph({ rad, p = [0, 0, 0], c, s }: { rad: number; p?: V3; c: string; s?: V3 }) {
   return (
     <mesh position={p} scale={s} castShadow>
       <sphereGeometry args={[rad, 20, 16]} />
@@ -33,7 +33,7 @@ function Sph({ rad, p = [0, 0, 0], c, s }: { rad: number; p?: V3; c: string; s?:
     </mesh>
   );
 }
-function Cone({ rad, h, p = [0, 0, 0], c, seg = 20, r }: { rad: number; h: number; p?: V3; c: string; seg?: number; r?: V3 }) {
+export function Cone({ rad, h, p = [0, 0, 0], c, seg = 20, r }: { rad: number; h: number; p?: V3; c: string; seg?: number; r?: V3 }) {
   return (
     <mesh position={p} rotation={r} castShadow>
       <coneGeometry args={[rad, h, seg]} />
@@ -43,7 +43,7 @@ function Cone({ rad, h, p = [0, 0, 0], c, seg = 20, r }: { rad: number; h: numbe
 }
 
 /** Friendly person: body colour, skin, optional hat. */
-function Person({ shirt, hat, p = [0, 0, 0] }: { shirt: string; hat?: string; p?: V3 }) {
+export function Person({ shirt, hat, p = [0, 0, 0] }: { shirt: string; hat?: string; p?: V3 }) {
   return (
     <group position={p}>
       <Cyl rt={0.08} h={0.5} p={[-0.1, 0.25, 0]} c="#44403C" />

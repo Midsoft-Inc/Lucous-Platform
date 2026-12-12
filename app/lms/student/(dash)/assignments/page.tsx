@@ -11,7 +11,7 @@ export default async function AssignmentsPage() {
   const assignments = await getStudentAssignments(user.id);
   return (
     <>
-      <PageHeader title="My assignments" description="Download worksheets, upload your work and see feedback from your teachers." />
+      <PageHeader title="Assignments" description="Solve each worksheet in your notebook, then upload a photo or PDF of your work." />
       <AssignmentsBoard initial={assignments} />
     </>
   );

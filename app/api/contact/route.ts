@@ -23,30 +23,19 @@ const base = {
 
 const Schema = z.preprocess(
   // Older clients posted contact messages without a kind.
-  (v) =>
-    v && typeof v === "object" && !("kind" in v)
-      ? { ...v, kind: "contact" }
-      : v,
+  (v) => (v && typeof v === "object" && !("kind" in v) ? { ...v, kind: "contact" } : v),
   z.discriminatedUnion("kind", [
     z.object({
       ...base,
       kind: z.literal("contact"),
       phone: text(20),
-      message: z
-        .string()
-        .trim()
-        .min(10, "Please write a little more")
-        .max(4000),
+      message: z.string().trim().min(10, "Please write a little more").max(4000),
     }),
     z.object({
       ...base,
       kind: z.literal("demo"),
       phone,
-      organisation: z
-        .string()
-        .trim()
-        .min(2, "Please enter your school's name")
-        .max(200),
+      organisation: z.string().trim().min(2, "Please enter your school's name").max(200),
       role: text(80),
       city: text(80),
       size: text(80),
@@ -56,11 +45,7 @@ const Schema = z.preprocess(
       ...base,
       kind: z.literal("partner"),
       phone,
-      organisation: z
-        .string()
-        .trim()
-        .min(2, "Please enter your organisation's name")
-        .max(200),
+      organisation: z.string().trim().min(2, "Please enter your organisation's name").max(200),
       partnerType: text(80),
       city: text(80),
       message: text(2000),
@@ -76,8 +61,7 @@ const TITLES = {
 const REPLIES = {
   contact: "Thanks! We'll get back to you within one working day.",
   demo: "Thanks! Our schools team will call you within one working day.",
-  partner:
-    "Thanks! Our partnerships team will be in touch within two working days.",
+  partner: "Thanks! Our partnerships team will be in touch within two working days.",
 } as const;
 
 /** Public form responses (contact, school demo, partnership). Stored for the admin console, then emailed to the team. */
@@ -93,9 +77,7 @@ export const POST = route(async (req) => {
     TITLES[body.kind],
     "organisation" in body ? `Organisation: ${body.organisation}` : "",
     "role" in body && body.role ? `Role: ${body.role}` : "",
-    "partnerType" in body && body.partnerType
-      ? `Partnership: ${body.partnerType}`
-      : "",
+    "partnerType" in body && body.partnerType ? `Partnership: ${body.partnerType}` : "",
     "city" in body && body.city ? `City: ${body.city}` : "",
     "size" in body && body.size ? `School size: ${body.size}` : "",
     "",

@@ -2,7 +2,7 @@
  * Content for the "Class 1 – Maths" course: 8 chapters (Video → Simulation →
  * Game → Quiz → Assignment) and a final "Class 1 Maths Test".
  */
-import type { ActivityKey } from "@/lib/activities";
+import { act } from "./courses/helpers";
 
 /** [question, options, index of the correct option, explanation] */
 export type Mcq = [string, string[], number, string];
@@ -13,10 +13,11 @@ export type Chapter = {
   covers: string[];
   topics: string[];
   video: { title: string; summary: string; minutes: number };
-  simulation: { key: ActivityKey; title: string; summary: string };
-  game: { key: ActivityKey; title: string; summary: string };
+  simulation: { key: string; title: string; summary: string };
+  game: { key: string; title: string; summary: string };
   quiz: Mcq[];
-  worksheet: { title: string; instructions: string; questions: string[] };
+  /** `notes` are short key points shown with the questions so learners can revise before solving. */
+  worksheet: { title: string; instructions: string; questions: string[]; notes?: string[] };
 };
 
 export const CLASS1_COURSE = {
@@ -81,8 +82,8 @@ export const CLASS1_CHAPTERS: Chapter[] = [
       summary: "A walk through a village to learn position words: near and far, above and below, inside and outside, and what happens before and after.",
       minutes: 10,
     },
-    simulation: { key: "position-playground", title: "Simulation: Position Playground", summary: "Drag the puppy around the park and watch the position words change." },
-    game: { key: "village-detective", title: "Game: Village Detective", summary: "Find the right picture: which is near, far, above, below, before or after?" },
+    simulation: act("m1-puppy-park"),
+    game: act("m1-where-is-puppy"),
     quiz: [
       ["A bird is sitting on top of a tree. The bird is ___ the tree.", ["below", "above", "inside", "behind"], 1, "Something on top of the tree is above it."],
       ["Riya's house is 2 steps from school. Aman's house is 200 steps away. Whose house is NEAR the school?", ["Aman's", "Riya's", "Both", "Neither"], 1, "2 steps is a short distance, so Riya's house is near."],
@@ -113,8 +114,8 @@ export const CLASS1_CHAPTERS: Chapter[] = [
       summary: "Find circles, squares, triangles and rectangles at home and in the market, then test which objects roll and which slide.",
       minutes: 10,
     },
-    simulation: { key: "roll-or-slide", title: "Simulation: Roll or Slide Ramp", summary: "Guess, then let go! See which objects roll and which slide down the ramp." },
-    game: { key: "shape-sorter", title: "Game: Shape Sorter", summary: "Sort everyday objects into the right shape basket." },
+    simulation: act("m1-roll-or-slide"),
+    game: act("m1-shape-sorter"),
     quiz: [
       ["What shape is a one-rupee coin?", ["Triangle", "Square", "Circle", "Rectangle"], 2, "A coin is round, so it is a circle."],
       ["A slice of pizza looks like a ___.", ["circle", "triangle", "square", "rectangle"], 1, "A pizza slice has 3 sides and 3 corners: a triangle."],
@@ -145,8 +146,8 @@ export const CLASS1_CHAPTERS: Chapter[] = [
       summary: "Count fruits, fingers and friends from 1 to 10, learn that zero means nothing at all, and write each number and its name.",
       minutes: 12,
     },
-    simulation: { key: "ten-frame", title: "Simulation: Ten Frame Builder", summary: "Add and remove counters to build every number from 0 to 10." },
-    game: { key: "count-and-catch", title: "Game: Count & Catch", summary: "Count the animals and catch the bubble with the right number." },
+    simulation: act("m1-ten-frame"),
+    game: act("m1-feed-animals"),
     quiz: [
       ["How many fingers are there on one hand?", ["4", "5", "6", "10"], 1, "One hand has 5 fingers."],
       ["An empty plate has ___ laddoos on it.", ["1", "10", "0", "2"], 2, "Nothing at all is zero (0)."],
@@ -177,8 +178,8 @@ export const CLASS1_CHAPTERS: Chapter[] = [
       summary: "Learn to add by putting groups together and to subtract by taking away, using stories, pictures and a number line.",
       minutes: 12,
     },
-    simulation: { key: "number-line-hop", title: "Simulation: Frog Number Line", summary: "Hop forward to add and backward to take away." },
-    game: { key: "balloon-pop", title: "Game: Balloon Pop Sums", summary: "Solve the sum and pop the balloon with the answer." },
+    simulation: act("m1-add-frame"),
+    game: act("m1-school-bus"),
     quiz: [
       ["3 + 2 = ?", ["4", "5", "6", "1"], 1, "Start at 3 and count on 2 more: 4, 5."],
       ["You have 6 sweets and eat 2. How many are left?", ["8", "3", "4", "2"], 2, "6 take away 2 leaves 4."],
@@ -209,8 +210,8 @@ export const CLASS1_CHAPTERS: Chapter[] = [
       summary: "Bundle sticks into a ten to make 11 to 20, find the number before, after and between, and compare bigger and smaller numbers.",
       minutes: 12,
     },
-    simulation: { key: "tens-and-ones", title: "Simulation: Tens & Ones Workshop", summary: "Bundle sticks into tens and build numbers from 11 to 20." },
-    game: { key: "number-train", title: "Game: Number Train", summary: "Fill the missing carriage and pick the bigger or smaller number." },
+    simulation: act("m1-tens-ones"),
+    game: act("m1-number-train"),
     quiz: [
       ["1 ten and 4 ones make ___.", ["5", "14", "41", "104"], 1, "1 ten is 10, and 10 + 4 = 14."],
       ["Which number comes just BEFORE 16?", ["17", "15", "14", "6"], 1, "Counting 14, 15, 16: the number before 16 is 15."],
@@ -241,8 +242,8 @@ export const CLASS1_CHAPTERS: Chapter[] = [
       summary: "Arrange numbers from smallest to biggest and back, read a picture graph, and add or subtract by counting forward and backward.",
       minutes: 12,
     },
-    simulation: { key: "pictograph-maker", title: "Simulation: Fruit Pictograph", summary: "Collect fruits and read the picture graph you build." },
-    game: { key: "order-rocket", title: "Game: Order Rocket", summary: "Put numbers in order and count forward or backward to launch the rocket." },
+    simulation: act("m1-fruit-graph"),
+    game: act("m1-basket-balance"),
     quiz: [
       ["Which numbers are in ASCENDING order (small to big)?", ["9, 5, 2", "2, 5, 9", "5, 2, 9", "9, 2, 5"], 1, "Ascending means going up: 2, then 5, then 9."],
       ["Which numbers are in DESCENDING order (big to small)?", ["15, 11, 8", "8, 11, 15", "11, 8, 15", "8, 15, 11"], 0, "Descending means going down: 15, 11, 8."],
@@ -273,8 +274,8 @@ export const CLASS1_CHAPTERS: Chapter[] = [
       summary: "Count all the way to 99 with tens and ones, sing a number song, skip count in 2s, 5s and 10s, and find what comes next in a pattern.",
       minutes: 14,
     },
-    simulation: { key: "hundred-chart", title: "Simulation: Number Chart Explorer", summary: "Tap numbers to see tens and ones and light up counting patterns." },
-    game: { key: "pattern-party", title: "Game: Pattern Party", summary: "Finish shape and number patterns and build numbers from tens and ones." },
+    simulation: act("m1-skip-frog"),
+    game: act("m1-bead-patterns"),
     quiz: [
       ["3 tens and 5 ones make ___.", ["53", "35", "8", "305"], 1, "3 tens = 30, and 30 + 5 = 35."],
       ["What comes next: 10, 20, 30, ___?", ["31", "40", "50", "35"], 1, "We are counting in tens, so 40 comes next."],
@@ -313,8 +314,8 @@ export const CLASS1_CHAPTERS: Chapter[] = [
       summary: "Measure with hand spans and cubes, read the clock, add up to 18, shop with Indian coins and notes, make equal groups and solve fun maths puzzles.",
       minutes: 15,
     },
-    simulation: { key: "clock-and-coins", title: "Simulation: Clock & Coins Lab", summary: "Set the clock hands and fill a piggy bank with coins and notes." },
-    game: { key: "mini-market", title: "Game: Mini Market", summary: "Pay with coins, read the clock, measure and share equally." },
+    simulation: act("m1-clock-lab"),
+    game: act("m1-toy-shop"),
     quiz: [
       ["The short hand is on 3 and the long hand is on 12. What time is it?", ["12 o'clock", "3 o'clock", "Half past 3", "6 o'clock"], 1, "The short hand shows the hour (3); the long hand on 12 means o'clock."],
       ["A pencil costs ₹7. You give a ₹5 coin and a ₹2 coin. Is that the right amount?", ["Yes, exactly ₹7", "No, it's too little", "No, it's too much", "Can't tell"], 0, "₹5 + ₹2 = ₹7."],

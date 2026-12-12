@@ -27,6 +27,25 @@ export type CourseDef = {
 
 const DAY = 24 * 60 * 60 * 1000;
 
+/** Assignment text shown to learners. With notes, the key points and questions are written out in full. */
+function assignmentText(w: Chapter["worksheet"]) {
+  if (!w.notes?.length) {
+    return `${w.instructions}\n\nDownload the PDF worksheet, print it (or copy the questions into your notebook), complete it, then upload a clear photo or PDF of your work.`;
+  }
+  return [
+    w.instructions,
+    "",
+    "KEY POINTS TO REVISE",
+    ...w.notes.map((n) => `• ${n}`),
+    "",
+    "QUESTIONS",
+    ...w.questions.map((q, i) => `${i + 1}. ${q}`),
+    "",
+    "HOW TO SUBMIT",
+    "Write the answers in your notebook with the question numbers, showing your working. Then upload a clear photo (or a PDF) of your pages. The same questions are in the PDF if you prefer to print them.",
+  ].join("\n");
+}
+
 function toQuestions(items: { mcq: Mcq; topics: string[] }[]) {
   return items.map(({ mcq: [text, opts, correct, explanation], topics }) => {
     const options = opts.map((t) => ({ _id: new mongoose.Types.ObjectId(), text: t }));
@@ -183,7 +202,9 @@ export async function seedCourse(def: CourseDef, teacherId: Types.ObjectId, { re
     // 5. Assignment with a printable PDF worksheet
     const assignmentLesson = await ensureLesson(mod._id, 4, {
       title: `Assignment: ${ch.worksheet.title}`,
-      summary: "Download the worksheet, complete it on paper and upload a photo or PDF of your work.",
+      summary: ch.worksheet.notes?.length
+        ? "Read the key points, solve the questions in your notebook and upload a photo or PDF of your work."
+        : "Download the worksheet, complete it on paper and upload a photo or PDF of your work.",
       type: "assignment",
       durationMinutes: 20,
       topics: ch.topics,
@@ -196,7 +217,7 @@ export async function seedCourse(def: CourseDef, teacherId: Types.ObjectId, { re
         module: mod._id,
         lesson: assignmentLesson._id,
         title: ch.worksheet.title,
-        instructions: `${ch.worksheet.instructions}\n\nDownload the PDF worksheet, print it (or copy the questions into your notebook), complete it, then upload a clear photo or PDF of your work.`,
+        instructions: assignmentText(ch.worksheet),
         dueDate: new Date(Date.now() + (i + 1) * 7 * DAY),
         maxMarks: 10,
         topics: ch.topics,

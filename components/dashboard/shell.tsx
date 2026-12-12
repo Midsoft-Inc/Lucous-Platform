@@ -33,14 +33,7 @@ import { Logo } from "@/components/brand/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { PageTransition } from "@/components/ui/motion";
 
 type NavItem = { href: string; label: string; icon: React.ComponentType<{ className?: string }> };
@@ -68,13 +61,11 @@ export const NAV: Record<SessionUser["role"], NavItem[]> = {
     { href: "/lms/teacher/analytics", label: "Analytics", icon: BarChart3 },
   ],
   STUDENT: [
-    { href: "/lms/student", label: "Dashboard", icon: LayoutDashboard },
-    { href: "/lms/student/courses", label: "My Courses", icon: BookOpen },
-    { href: "/lms/student/tests", label: "Tests", icon: FileQuestion },
+    { href: "/lms/student", label: "Home", icon: LayoutDashboard },
+    { href: "/lms/student/courses", label: "My courses", icon: BookOpen },
     { href: "/lms/student/assignments", label: "Assignments", icon: ClipboardList },
-    { href: "/lms/student/notes", label: "Notes", icon: StickyNote },
-    { href: "/lms/student/calendar", label: "Calendar", icon: CalendarDays },
-    { href: "/lms/student/performance", label: "Performance", icon: BarChart3 },
+    { href: "/lms/student/tests", label: "Tests", icon: FileQuestion },
+    { href: "/lms/student/performance", label: "Progress", icon: BarChart3 },
   ],
   PARENT: [{ href: "/lms/parent", label: "My Children", icon: Users }],
 };
@@ -101,9 +92,11 @@ export function DashboardShell({ user, children }: { user: SessionUser; children
       <header className="sticky top-0 z-40 border-b border-border bg-surface/90 backdrop-blur-xl supports-[backdrop-filter]:bg-surface/80">
         <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center gap-3 px-4 sm:px-6">
           <Logo href={home} className="shrink-0" />
-          <span className="hidden shrink-0 rounded-md border border-primary/20 bg-primary-soft px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-primary sm:inline">
-            {ROLE_LABEL[user.role]}
-          </span>
+          {user.role !== "STUDENT" && (
+            <span className="hidden shrink-0 rounded-md border border-primary/20 bg-primary-soft px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-primary sm:inline">
+              {ROLE_LABEL[user.role]}
+            </span>
+          )}
 
           <nav aria-label="Main" className="ml-6 hidden h-full min-w-0 flex-1 items-center gap-0.5 overflow-x-auto scrollbar-thin lg:flex">
             {items.map(({ href, label, icon: Icon }) => {
@@ -219,15 +212,31 @@ function UserMenu({ user }: { user: SessionUser }) {
         <DropdownMenuLabel>
           <span className="block text-sm font-semibold text-text">{user.name}</span>
           <span className="block truncate">{user.email ?? user.username}</span>
-          {user.learnerId && <span className="mt-1 block font-mono text-[11px]">{user.learnerId}</span>}
+          {user.learnerId && (
+            <span className="mt-1 block text-[11px]">
+              Learner ID: <span className="font-mono">{user.learnerId}</span>
+            </span>
+          )}
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         {user.role === "STUDENT" && (
-          <DropdownMenuItem asChild>
-            <Link href="/lms/student/account">
-              <UserRound /> My account
-            </Link>
-          </DropdownMenuItem>
+          <>
+            <DropdownMenuItem asChild>
+              <Link href="/lms/student/account">
+                <UserRound /> My account
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href="/lms/student/notes">
+                <StickyNote /> My notes
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href="/lms/student/calendar">
+                <CalendarDays /> Calendar
+              </Link>
+            </DropdownMenuItem>
+          </>
         )}
         <DropdownMenuItem asChild>
           <Link href="/lms/change-password">

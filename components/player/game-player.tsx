@@ -7,6 +7,7 @@ import { api, ClientApiError } from "@/lib/client/api";
 import { celebrateBadges } from "@/lib/client/celebrate";
 import type { LucousScoreMessage } from "@/lib/game";
 import { cn } from "@/lib/utils";
+import { GAME_PASS_PERCENT } from "@/lib/game";
 import { Button } from "@/components/ui/button";
 
 export type ScoreResult = {
@@ -80,6 +81,7 @@ export function ScoreBar({ best, attempts, children }: { best: number | null; at
         <span className="text-muted">
           {attempts} attempt{attempts === 1 ? "" : "s"}
         </span>
+        {(best == null || best < GAME_PASS_PERCENT) && <span className="hidden text-muted sm:inline">Score {GAME_PASS_PERCENT}% or more to complete</span>}
       </div>
       <div className="flex gap-2">{children}</div>
     </div>

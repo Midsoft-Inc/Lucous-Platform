@@ -29,6 +29,29 @@ export type Hotspot = { model: ModelName; label: string; info: string; pos?: [nu
 export type SolidName = "cube" | "cuboid" | "sphere" | "cylinder" | "cone" | "pyramid" | "prism";
 export type HopTask = { label: string; start: number; step: number; target: number };
 
+/** Living things the biology engines can draw. */
+export type OrgName =
+  | "ant" | "butterfly" | "bee" | "spider" | "earthworm" | "snail" | "crab"
+  | "fish" | "frog" | "snake" | "lizard" | "turtle" | "sparrow" | "parrot" | "eagle" | "penguin"
+  | "hen" | "cow" | "dog" | "cat" | "camel" | "elephant" | "monkey" | "deer" | "bat" | "rabbit"
+  | "tree" | "pine" | "flower" | "grass" | "fern" | "moss" | "mushroom" | "cactus" | "lotus" | "algae"
+  | "bacteria" | "virus" | "amoeba" | "paramecium" | "yeast" | "mould";
+
+/** Photo-safari round: snap every `good` organism, never a `bad` one. */
+export type SafariRound = { prompt: string; good: OrgName[]; bad: OrgName[]; why?: string };
+
+export type FoodKey =
+  | "roti" | "rice" | "dal" | "egg" | "milk" | "paneer" | "fish" | "curd" | "sprouts" | "nuts" | "ghee"
+  | "jaggery" | "apple" | "banana" | "orange" | "carrot" | "spinach" | "salad" | "chips" | "sweets" | "poha" | "peanuts";
+/** Nutrition checks shared by the plate simulation and game. */
+export type PlateCheck = "balanced" | "protein" | "energy" | "vitA" | "vitC" | "iron" | "calcium" | "fibre" | "fireless" | "nojunk";
+export type RescueKey = "earthquake" | "fire" | "flood" | "lightning" | "cyclone";
+export type SpecimenKey = "seedling" | "puppy" | "fish" | "mushroom" | "stone" | "toycar" | "candle" | "robot";
+export type MixturePart = "pebbles" | "husk" | "iron" | "sand" | "salt";
+export type AlgebraIdentity = "square_sum" | "square_diff" | "diff_squares";
+export type ConstructKey = "perp_bisector" | "angle_bisector" | "angle60" | "perp_at_point" | "triangle_sss";
+export type MaterialObject = "pan" | "wire" | "window" | "raincoat" | "bucket" | "tyre" | "shirt" | "screwdriver" | "bottle";
+
 export type GameConfig =
   | { engine: "runner"; theme: "road" | "river"; rounds: RoundSource }
   | { engine: "shooter"; theme: "balloons" | "fish" | "space"; rounds: RoundSource }
@@ -44,7 +67,42 @@ export type GameConfig =
   | { engine: "ladder" }
   | { engine: "interest" }
   | { engine: "triangle"; mode: "game" }
-  | { engine: "shop"; mode: "game" };
+  | { engine: "shop"; mode: "game" }
+  // Science engines
+  | { engine: "safari"; theme: "forest" | "pond" | "desert" | "microscope"; rounds: SafariRound[] }
+  | { engine: "materials"; objects: MaterialObject[] }
+  | { engine: "laser"; level: 1 | 2 | 3 }
+  | { engine: "curling" }
+  | { engine: "plate"; mode: "game"; rounds: { prompt: string; check: PlateCheck[] }[] }
+  | { engine: "rescue"; scenarios: RescueKey[] }
+  // Higher maths engines
+  | { engine: "algebra"; mode: "game"; kinds: ("expand" | "factor")[] }
+  | { engine: "powers"; mode: "game"; level: 1 | 2 }
+  | { engine: "stats"; mode: "game" }
+  | { engine: "molecule"; level: 1 | 2 }
+  | { engine: "quad" }
+  | { engine: "money"; kinds: ("ci" | "discount" | "commission" | "gst" | "shares")[] }
+  | { engine: "circuit"; mode: "game"; level: 1 | 2 }
+  | { engine: "reaction"; set?: "metals" }
+  | { engine: "periodic" }
+  | { engine: "position"; mode: "game" }
+  | { engine: "shapematch" }
+  | { engine: "feed"; max: number }
+  | { engine: "bus" }
+  | { engine: "compare" }
+  | { engine: "pattern" }
+  | { engine: "coins" }
+  | { engine: "power"; mode: "game" }
+  | { engine: "ecosystem"; mode: "game" }
+  | { engine: "venn" }
+  | { engine: "grapher"; mode: "game"; kinds: ("line" | "solve" | "plot")[] }
+  | { engine: "trig"; mode: "game" }
+  | { engine: "genetics"; mode: "game" }
+  | { engine: "optics"; mode: "game" }
+  | { engine: "ap"; mode: "game" }
+  | { engine: "probability"; mode: "game" }
+  | { engine: "circlegame" }
+  | { engine: "recast" };
 
 export type SimConfig =
   | { engine: "letters"; mode: "alphabet" }
@@ -64,7 +122,48 @@ export type SimConfig =
   | { engine: "area"; targets: { area: number; perimeter?: number }[] }
   | { engine: "ratio"; tasks: { a: number; b: number; label: string }[] }
   | { engine: "triangle"; mode: "sim" }
-  | { engine: "shop"; mode: "sim" };
+  | { engine: "shop"; mode: "sim" }
+  // Science engines
+  | { engine: "lifecheck"; specimens: SpecimenKey[] }
+  | { engine: "separation"; mixture: MixturePart[] }
+  | { engine: "space"; tabs: ("solar" | "moon" | "stars")[] }
+  | { engine: "forces"; tabs: ("push" | "pressure" | "newton")[] }
+  | { engine: "plate"; mode: "sim"; foods?: FoodKey[]; goals: { check: PlateCheck; label: string }[] }
+  | { engine: "garden" }
+  | { engine: "animator" }
+  // Higher maths engines
+  | { engine: "numberline"; tabs: ("integers" | "rational" | "irrational")[]; rationals?: [number, number][]; roots?: number[] }
+  | { engine: "algebra"; mode: "sim"; identities: AlgebraIdentity[] }
+  | { engine: "variation"; tabs: ("direct" | "inverse")[] }
+  | { engine: "stats"; mode: "sim"; tabs: ("jointbar" | "average")[] }
+  | { engine: "circle"; mode: "sim"; tabs: ("parts" | "pi" | "area" | "chords")[] }
+  | { engine: "construct"; items: ConstructKey[] }
+  | { engine: "plantlab" }
+  | { engine: "body"; tabs: ("digestive" | "muscles")[] }
+  | { engine: "cycle" }
+  | { engine: "heat"; tabs: ("conduction" | "convection" | "expansion" | "specific" | "latent")[] }
+  | { engine: "gravity"; tabs: ("fall" | "orbit" | "kepler")[] }
+  | { engine: "power"; mode: "sim" }
+  | { engine: "position"; mode: "sim" }
+  | { engine: "rollslide" }
+  | { engine: "tenframe"; mode: "build" | "addsub" }
+  | { engine: "cell"; cells: ("plant" | "animal")[] }
+  | { engine: "magnet" }
+  | { engine: "geomlab"; tabs: ("transversal" | "medians" | "similar")[] }
+  | { engine: "solids"; tabs: ("cuboid" | "cylinder" | "cone" | "sphere")[] }
+  | { engine: "disease" }
+  | { engine: "circuit"; mode: "sim"; tabs: ("materials" | "series" | "ohm")[] }
+  | { engine: "atom" }
+  | { engine: "ph" }
+  | { engine: "ecosystem"; mode: "sim" }
+  | { engine: "sound"; tabs: ("wave" | "echo" | "media")[] }
+  | { engine: "grapher"; mode: "sim"; tabs: ("linear" | "quadratic" | "coords")[] }
+  | { engine: "trig"; mode: "sim"; tabs: ("ratios" | "heights")[] }
+  | { engine: "energy" }
+  | { engine: "genetics"; mode: "sim" }
+  | { engine: "optics"; mode: "sim"; tabs: ("refraction" | "lens")[] }
+  | { engine: "ap"; mode: "sim" }
+  | { engine: "probability"; mode: "sim" };
 
 export type Activity3D = ActivityMeta & { engine: GameConfig["engine"] | SimConfig["engine"]; config: GameConfig | SimConfig };
 
@@ -139,6 +238,171 @@ const GAME_STEPS: Record<GameConfig["engine"], string[]> = {
     "Read the shop order: a profit, a loss or a discount.",
     "Set the price with the slider and watch the profit or loss change.",
     "Press Check when the price is exactly right. 10 orders.",
+  ],
+  safari: [
+    "Read the mission at the top: which living things you must photograph.",
+    "Look closely at each one, then tap it to take its photo. Snap every one that fits.",
+    "Snapping a wrong one ends the round. 10 missions, a star for each perfect one.",
+  ],
+  materials: [
+    "Each object is made of parts. Tap a part, then pick a material for it.",
+    "Think about what the part must do: carry heat, stop electricity, keep water out, let light through…",
+    "Press Test to try your object in the lab. It must pass every test to earn the star.",
+  ],
+  laser: [
+    "Guide the laser beam to the target. Tap a mirror to turn it.",
+    "A mirror reflects light at the same angle it arrives (angle of incidence = angle of reflection).",
+    "You have a limited number of turns. Light the target to earn the star.",
+  ],
+  curling: [
+    "Slide the puck so it stops inside the target ring.",
+    "Set the push strength. Rough surfaces have more friction; heavy pucks need a bigger push.",
+    "You get 3 tries per round. Watch where each try stops and adjust.",
+  ],
+  plate: [
+    "Read who you are cooking for and what their body needs.",
+    "Tap foods to put them on the plate (tap again to remove). Watch the nutrient bars.",
+    "Press Serve when the plate is right. 10 orders.",
+  ],
+  algebra: [
+    "Read the expression at the top.",
+    "Set the numbers with the sliders. The algebra tiles show the area: big squares are x², strips are x, small squares are 1.",
+    "Press Check when your answer matches the tiles. 10 rounds.",
+  ],
+  powers: [
+    "Read the challenge: a number or an index law.",
+    "Set the base and the index with the sliders and watch the cubes build the power.",
+    "Press Check when it matches. 10 rounds.",
+  ],
+  stats: [
+    "Each stack of cubes is one value in the data.",
+    "Tap a stack and use + and − to change it. The mean, median and mode are hidden: work them out!",
+    "Press Check when the data meets the target. 10 rounds.",
+  ],
+  molecule: [
+    "Read which substance to build and its formula.",
+    "Tap atoms to add them to the molecule (tap Undo to remove the last one). Count the small numbers in the formula!",
+    "Press Check when your molecule matches. 10 molecules.",
+  ],
+  quad: [
+    "Read which quadrilateral to make.",
+    "Pick a corner (A, B, C or D), then tap a dot on the grid (or use the arrows) to move it. Side lengths and angles update as you go.",
+    "Press Check when your shape has exactly the right properties. 10 shapes.",
+  ],
+  money: [
+    "Read the money problem: interest, discount, commission or GST.",
+    "Set your answer with the slider and watch the coins and price tags change.",
+    "Press Check when it is exactly right. 10 problems.",
+  ],
+  circuit: [
+    "Read the target: a current, a resistance or which bulbs must light.",
+    "Change the voltage, the resistors and how they are connected (series or parallel). The meters update live.",
+    "Press Check when the circuit meets the target. 10 circuits.",
+  ],
+  reaction: [
+    "A chemical equation is unbalanced: atoms must not appear or vanish.",
+    "Use + and − to change the number in front of each substance. The balance shows the atoms on each side.",
+    "Press Check when every atom balances, using the smallest whole numbers. 10 equations.",
+  ],
+  ecosystem: [
+    "Read which food chain to build.",
+    "Tap the living things in order, starting with the producer, then the animals that eat each one.",
+    "A wrong link breaks the chain. 10 food chains.",
+  ],
+  venn: [
+    "Read the two sets A and B on the board.",
+    "A number appears: tap where it belongs: A only, B only, both (A ∩ B) or neither.",
+    "Place every number correctly to finish the round. A wrong place ends it. 10 rounds.",
+  ],
+  grapher: [
+    "Read the challenge: draw a line, solve two equations, or plot a point.",
+    "Use the sliders to change the slope and intercept, or move the point. The graph updates live.",
+    "Press Check when it is exactly right. 10 challenges.",
+  ],
+  trig: [
+    "Read the heights-and-distances problem.",
+    "Set the distance, height or angle with the slider and watch the line of sight.",
+    "Press Check when the line of sight hits the top exactly. 10 problems.",
+  ],
+  position: [
+    "Listen to where the puppy should go.",
+    "Tap the spot in the park: on, under, in front of, behind, inside, between, left or right.",
+    "The puppy hops there. 10 places, a star for each right one.",
+  ],
+  shapematch: [
+    "Look at the object on the stand. What shape is it?",
+    "Tap the bin with the same 3D shape: sphere, cube, cuboid, cylinder or cone.",
+    "Sort 10 objects. Each right bin earns a star.",
+  ],
+  feed: [
+    "Read or listen to how much food the animal wants.",
+    "Tap food to put it in the basket, counting as you go. Tap it again to take it back.",
+    "Press Feed when you have exactly the right number. 10 hungry animals.",
+  ],
+  bus: [
+    "Listen to the story: children get on or off the bus.",
+    "Tap children at the bus stop to get on, or on the bus to get off.",
+    "Press Drive when the bus has the right number of children. 10 trips.",
+  ],
+  compare: [
+    "Read the challenge: more, fewer, the same, or a symbol like > or <.",
+    "Add or take away apples in the red and blue baskets.",
+    "Press Check when the baskets match the challenge. 10 challenges.",
+  ],
+  pattern: [
+    "Look at the beads on the string. Which part repeats?",
+    "Tap beads in the right order to continue the pattern. Use Undo to fix a mistake.",
+    "Press Check when the string is finished. 10 patterns.",
+  ],
+  coins: [
+    "Read what the toy costs.",
+    "Tap coins and notes to put them on the counter. Tap one on the counter to take it back.",
+    "Press Pay when the money adds up to exactly the price. 10 toys.",
+  ],
+  periodic: [
+    "Read the challenge: fill the electron shells of an element, or build the atom that belongs in a glowing place in the table.",
+    "Set how many electrons go in the K, L, M and N shells. K holds 2 and L holds 8; fill each shell before starting the next.",
+    "Press Place it. The number of shells gives the period and the outer electrons give the group. 10 elements.",
+  ],
+  power: [
+    "Read today's weather and the target for your power grid.",
+    "Choose how many solar farms, wind turbines, hydro dams and coal units to run.",
+    "Press Run the day and watch the town through 24 hours. Keep the lights on and meet the target. 10 days.",
+  ],
+  genetics: [
+    "Read which offspring the breeder wants.",
+    "Choose the genes of each parent plant. The Punnett square shows every possible child.",
+    "Press Breed when the parents will give exactly the result asked for. 10 crosses.",
+  ],
+  optics: [
+    "A candle stands in front of a convex lens. Read the focal length and the distance.",
+    "Slide the screen until the image of the candle is sharp. Use 1/v − 1/u = 1/f.",
+    "Press Check when the image is in focus. 10 set-ups.",
+  ],
+  ap: [
+    "Read the arithmetic progression challenge.",
+    "Set the first term, the common difference or your answer with the sliders. The staircase shows the terms.",
+    "Press Check when it is right. 10 challenges.",
+  ],
+  probability: [
+    "Read the probability challenge.",
+    "Add or remove balls, or set the number of favourable outcomes.",
+    "Press Check when the probability is exactly right. 10 challenges.",
+  ],
+  circlegame: [
+    "Read the circle theorem problem and look at the diagram.",
+    "Set the unknown angle (or length) with the slider.",
+    "Press Check when it is exactly right. 10 problems.",
+  ],
+  recast: [
+    "One solid is melted and recast into others. Read the sizes.",
+    "Volume stays the same! Set your answer with the slider.",
+    "Press Check when it is exactly right. 10 problems.",
+  ],
+  rescue: [
+    "A disaster is happening! Read the alert at the top.",
+    "Tap a floor tile to walk there. Hazards spread, so think fast.",
+    "Reach the safest spot to earn the star. Unsafe spots end the round.",
   ],
 };
 

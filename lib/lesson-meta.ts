@@ -15,3 +15,22 @@ export const LESSON_META: Record<LessonKind, { label: string; icon: LucideIcon; 
 
 export const isHtmlLesson = (t: string) => t === "game" || t === "simulation";
 export const isQuizLesson = (t: string) => t === "quiz" || t === "exam";
+
+/** Lesson title without the seeded type prefix ("Game: Shape Sorter" → "Shape Sorter"); the type is shown separately. */
+export const lessonTitle = (title: string) => title.replace(/^(Video|Simulation|Game|Quiz|Test):\s*/i, "");
+
+/** "Chapter 3 · Learning Numbers 0–10" → { label: "Chapter 3", name: "Learning Numbers 0–10" }. */
+export function moduleParts(title: string) {
+  const i = title.indexOf(" · ");
+  return i > 0 ? { label: title.slice(0, i), name: title.slice(i + 3) } : { label: "", name: title };
+}
+
+/** Short, student-facing names for each lesson type. */
+export const STUDENT_LESSON_LABEL: Record<LessonKind, string> = {
+  video: "Video",
+  game: "Game",
+  simulation: "3D Lab",
+  quiz: "Quiz",
+  exam: "Final test",
+  assignment: "Assignment",
+};

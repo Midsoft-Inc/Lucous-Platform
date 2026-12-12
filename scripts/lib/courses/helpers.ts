@@ -17,7 +17,7 @@ Every chapter follows the same simple learning path:
 2. **Explore** – a hands-on 3D simulation lets your child move, build and test the idea.
 3. **Play** – a 3D educational game with 10 rounds, stars and read-aloud questions.
 4. **Check** – a short multiple-choice quiz with answers and explanations.
-5. **Practise on paper** – a printable PDF worksheet, uploaded for the teacher to grade.
+5. **Practise and submit** – an assignment with key points and questions to solve in a notebook, uploaded as a photo for the teacher to grade.
 
 The course ends with the **${finalTitle}**, a final assessment covering every chapter, with a detailed result and weak-topic report.
 
