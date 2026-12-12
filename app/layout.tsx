@@ -1,30 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Baloo_2, Noto_Sans_Devanagari, Poppins } from "next/font/google";
+// Fonts are bundled from npm (Fontsource) rather than fetched from Google at build
+// time, so builds never depend on Google Fonts. Families are wired to the
+// --font-sans / --font-devanagari / --font-hindi variables in globals.css.
+import "@fontsource/poppins/300.css";
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/500.css";
+import "@fontsource/poppins/600.css";
+import "@fontsource/poppins/700.css";
+import "@fontsource/poppins/800.css";
+import "@fontsource/noto-sans-devanagari/400.css";
+import "@fontsource/noto-sans-devanagari/500.css";
+import "@fontsource/noto-sans-devanagari/600.css";
+import "@fontsource/baloo-2/600.css";
+import "@fontsource/baloo-2/700.css";
+import "@fontsource/baloo-2/800.css";
 import { Providers } from "@/components/providers";
 import "./globals.css";
-
-/** Poppins across the whole product — regular for body, semibold/bold for headings. */
-const sans = Poppins({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const devanagari = Noto_Sans_Devanagari({
-  subsets: ["devanagari"],
-  weight: ["400", "500", "600"],
-  variable: "--font-devanagari",
-  display: "swap",
-});
-
-/** Bold, friendly Devanagari display face for Hindi headlines. */
-const hindi = Baloo_2({
-  subsets: ["devanagari", "latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-hindi",
-  display: "swap",
-});
 
 const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
@@ -52,7 +43,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" suppressHydrationWarning className={`${sans.variable} ${devanagari.variable} ${hindi.variable}`}>
+    <html lang="en-IN" suppressHydrationWarning>
       <body className="min-h-dvh">
         <a
           href="#main"
