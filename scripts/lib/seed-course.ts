@@ -2,7 +2,6 @@ import mongoose, { type Types } from "mongoose";
 import { storage } from "@/lib/storage";
 import { Assignment, Course, CourseModule, Enrollment, Lesson, LessonProgress, Note, Quiz, QuizAttempt, Submission } from "@/models";
 import { refreshCourseStats } from "@/services/courses";
-import { makeWorksheetPdf } from "./simple-pdf";
 import type { Chapter, Mcq } from "./class1-maths-content";
 
 /** Everything needed to build one course: Video → Simulation → Game → Quiz → Assignment per chapter, then a final test. */
@@ -27,22 +26,17 @@ export type CourseDef = {
 
 const DAY = 24 * 60 * 60 * 1000;
 
-/** Assignment text shown to learners. With notes, the key points and questions are written out in full. */
-function assignmentText(w: Chapter["worksheet"]) {
-  if (!w.notes?.length) {
-    return `${w.instructions}\n\nDownload the PDF worksheet, print it (or copy the questions into your notebook), complete it, then upload a clear photo or PDF of your work.`;
-  }
+/** Assignment worksheet shown to learners, as Markdown: key points (when given), the questions and how to submit. */
+export function assignmentText(w: Chapter["worksheet"]) {
   return [
     w.instructions,
+    ...(w.notes?.length ? ["", "## Key points to revise", ...w.notes.map((n) => `- ${n}`)] : []),
     "",
-    "KEY POINTS TO REVISE",
-    ...w.notes.map((n) => `• ${n}`),
-    "",
-    "QUESTIONS",
+    "## Questions",
     ...w.questions.map((q, i) => `${i + 1}. ${q}`),
     "",
-    "HOW TO SUBMIT",
-    "Write the answers in your notebook with the question numbers, showing your working. Then upload a clear photo (or a PDF) of your pages. The same questions are in the PDF if you prefer to print them.",
+    "## How to submit",
+    "Write your answers in your notebook with the question numbers, showing your working. Then upload a clear photo or a PDF of your pages below.",
   ].join("\n");
 }
 
@@ -118,7 +112,6 @@ export async function seedCourse(def: CourseDef, teacherId: Types.ObjectId, { re
     }));
 
   let added = 0;
-  let pdfFailures = 0;
   const ensureModule = async (order: number, modTitle: string, modDescription: string) =>
     (await CourseModule.findOne({ course: course._id, title: modTitle })) ??
     (await CourseModule.create({ course: course._id, title: modTitle, description: modDescription, order }));
@@ -188,8 +181,7 @@ export async function seedCourse(def: CourseDef, teacherId: Types.ObjectId, { re
       kind: "quiz",
       title: quizTitle,
       instructions:
-        def.quizInstructions ??
-        "Read each question (ask an adult to read it with you if needed), pick one answer, then press Submit. You can try again as many times as you like.",
+        def.quizInstructions ?? "Read each question (ask an adult to read it with you if needed), pick one answer, then press Submit. You can try again as many times as you like.",
       timeLimitMinutes: 0,
       attemptsAllowed: 0,
       passPercent: 60,
@@ -202,9 +194,7 @@ export async function seedCourse(def: CourseDef, teacherId: Types.ObjectId, { re
     // 5. Assignment with a printable PDF worksheet
     const assignmentLesson = await ensureLesson(mod._id, 4, {
       title: `Assignment: ${ch.worksheet.title}`,
-      summary: ch.worksheet.notes?.length
-        ? "Read the key points, solve the questions in your notebook and upload a photo or PDF of your work."
-        : "Download the worksheet, complete it on paper and upload a photo or PDF of your work.",
+      summary: "Read the worksheet, solve the questions in your notebook and upload a photo or PDF of your work.",
       type: "assignment",
       durationMinutes: 20,
       topics: ch.topics,
@@ -227,22 +217,6 @@ export async function seedCourse(def: CourseDef, teacherId: Types.ObjectId, { re
       assignmentLesson.assignment = assignment._id;
       await assignmentLesson.save();
     }
-    // Upload (or retry a failed upload of) the worksheet PDF. A storage failure
-    // shouldn't stop the rest of the course being built; the next run retries it.
-    if (!assignment.pdfStorageKey) {
-      const key = `assignments/${String(assignment._id)}/worksheet.pdf`;
-      const pdf = makeWorksheetPdf(ch.worksheet.title, `${title.replace("–", "-")}  |  ${ch.title.replace(" · ", ": ")}  |  Max marks 10`, ch.worksheet.instructions, ch.worksheet.questions);
-      try {
-        await storage.put(key, pdf, "private");
-        assignment.pdfStorageKey = key;
-        assignment.pdfUrl = `/api/files/assignments/${String(assignment._id)}`;
-        await assignment.save();
-      } catch (err) {
-        pdfFailures += 1;
-        if (pdfFailures === 1) console.warn(`  ! Worksheet PDF upload failed (${err instanceof Error ? err.message : (err as { message?: string })?.message ?? String(err)}). Fix storage settings and run again to add the PDFs.`);
-      }
-    }
-
     console.log(`  ✓ ${ch.title}`);
   }
 
@@ -280,6 +254,6 @@ export async function seedCourse(def: CourseDef, teacherId: Types.ObjectId, { re
   // Lesson count, duration and every enrolled learner's progress.
   await refreshCourseStats(course._id);
   const lessonCount = await Lesson.countDocuments({ course: course._id });
-  console.log(`✓ Course "${title}": ${CHAPTERS.length} chapters + final test, ${lessonCount} lessons (${added} added now)${pdfFailures ? `, ${pdfFailures} worksheet PDF(s) still missing` : ""}`);
+  console.log(`✓ Course "${title}": ${CHAPTERS.length} chapters + final test, ${lessonCount} lessons (${added} added now)`);
   return course._id;
 }

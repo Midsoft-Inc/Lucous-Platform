@@ -20,6 +20,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   PlayCircle,
+  MessageCircleQuestion,
   StickyNote,
   X,
 } from "lucide-react";
@@ -40,6 +41,7 @@ import { Progress } from "@/components/ui/progress";
 import { ActivityPlayer } from "./activity-player";
 import { GamePlayer } from "./game-player";
 import { NotesPanel } from "./notes-panel";
+import { QuestionsPanel } from "./questions-panel";
 import { YouTubePlayer, type PlayerControl, type WatchReport } from "./youtube-player";
 
 type Badge_ = { key: string; name: string; description: string };
@@ -57,6 +59,7 @@ export function CoursePlayer({ data, assignment: initialAssignment, test }: Prop
   const [mapOpen, setMapOpen] = useState(true);
   const [mobileMap, setMobileMap] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
+  const [askOpen, setAskOpen] = useState(false);
   const [noteCount, setNoteCount] = useState<number | null>(null);
   const [toggling, setToggling] = useState(false);
   const control = useRef<PlayerControl | null>(null);
@@ -198,7 +201,28 @@ export function CoursePlayer({ data, assignment: initialAssignment, test }: Prop
           </div>
         </div>
         <div className="flex items-center gap-1">
-          <Button variant={notesOpen ? "soft" : "ghost"} size="sm" onClick={() => setNotesOpen((o) => !o)} aria-pressed={notesOpen} aria-label="Notes">
+          <Button
+            variant={askOpen ? "soft" : "ghost"}
+            size="sm"
+            onClick={() => {
+              setAskOpen((o) => !o);
+              setNotesOpen(false);
+            }}
+            aria-pressed={askOpen}
+            aria-label="Ask teacher"
+          >
+            <MessageCircleQuestion /> <span className="hidden sm:inline">Ask teacher</span>
+          </Button>
+          <Button
+            variant={notesOpen ? "soft" : "ghost"}
+            size="sm"
+            onClick={() => {
+              setNotesOpen((o) => !o);
+              setAskOpen(false);
+            }}
+            aria-pressed={notesOpen}
+            aria-label="Notes"
+          >
             <StickyNote /> <span className="hidden sm:inline">Notes</span>
             {noteCount ? <span className="rounded-full bg-primary px-1.5 text-[10px] font-bold text-primary-fg">{noteCount}</span> : null}
           </Button>
@@ -392,7 +416,26 @@ export function CoursePlayer({ data, assignment: initialAssignment, test }: Prop
         </main>
 
         {/* ── Notes (right) ───────────────────────────────────────────── */}
-        {notesOpen && (
+        {askOpen && (
+          <>
+            <div className="fixed inset-0 z-40 bg-black/30 xl:hidden" onClick={() => setAskOpen(false)} aria-hidden />
+            <aside
+              className="fixed inset-y-0 right-0 z-50 w-[380px] max-w-[92vw] border-l border-border bg-surface shadow-lift xl:sticky xl:top-14 xl:z-0 xl:h-[calc(100dvh-3.5rem)] xl:shadow-none"
+              aria-label="Ask teacher"
+            >
+              <QuestionsPanel
+                key={current.id}
+                courseId={course.id}
+                lessonId={current.id}
+                lessonTitle={lessonTitle(current.title)}
+                topics={current.topics}
+                onClose={() => setAskOpen(false)}
+                onOpenLesson={(id) => router.push(lessonHref(id))}
+              />
+            </aside>
+          </>
+        )}
+        {notesOpen && !askOpen && (
           <>
             <div className="fixed inset-0 z-40 bg-black/30 xl:hidden" onClick={() => setNotesOpen(false)} aria-hidden />
             <aside
@@ -494,22 +537,23 @@ function CourseMap({
                 <ChevronDown className={cn("mt-1 size-4 shrink-0 text-muted transition-transform", isOpen && "rotate-180")} aria-hidden />
               </button>
               {isOpen && (
-                <ol className="pb-1.5">
+                <ol className="relative mb-2 ml-7 mr-2 border-l-2 border-border/80">
                   {m.lessons.map((l) => {
                     const active = l.id === currentId;
                     const isDone = completed.has(l.id);
                     const Icon = LESSON_META[l.type].icon;
                     return (
-                      <li key={l.id}>
+                      <li key={l.id} className="relative">
+                        {/* Branch tick from the chapter's guide line to the lesson. */}
+                        <span className={cn("absolute left-0 top-1/2 h-0.5 w-3", isDone ? "bg-success/50" : active ? "bg-primary" : "bg-border/80")} aria-hidden />
                         <Link
                           href={lessonHref(l.id)}
                           aria-current={active ? "page" : undefined}
                           className={cn(
-                            "relative flex items-center gap-3 py-2 pl-5 pr-4 text-[13px] transition-colors",
+                            "ml-3 flex items-center gap-2.5 rounded-lg py-1.5 pl-2.5 pr-2 text-[13px] transition-colors",
                             active ? "bg-primary-soft font-semibold text-primary" : "hover:bg-surface-2",
                           )}
                         >
-                          {active && <span className="absolute inset-y-1 left-0 w-1 rounded-r-full bg-primary" aria-hidden />}
                           {isDone ? (
                             <CheckCircle2 className="size-4 shrink-0 text-success" aria-label="Completed" />
                           ) : active ? (
@@ -517,7 +561,13 @@ function CourseMap({
                           ) : (
                             <Icon className="size-4 shrink-0 text-muted" aria-label={STUDENT_LESSON_LABEL[l.type]} />
                           )}
-                          <span className={cn("min-w-0 flex-1 truncate", !active && "text-text")}>{lessonTitle(l.title)}</span>
+                          <span className="min-w-0 flex-1">
+                            <span className={cn("block truncate leading-snug", !active && "text-text")}>{lessonTitle(l.title)}</span>
+                            <span className="block text-[11px] font-normal text-muted">
+                              {STUDENT_LESSON_LABEL[l.type]}
+                              {l.durationMinutes > 0 && ` · ${l.durationMinutes} min`}
+                            </span>
+                          </span>
                           {review.has(l.id) && <Flag className="size-3 shrink-0 fill-warning text-warning" aria-label="Saved for revision" />}
                         </Link>
                       </li>
