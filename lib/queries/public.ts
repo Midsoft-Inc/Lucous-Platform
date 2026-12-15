@@ -58,14 +58,33 @@ export const getPublicCourseCard = unstable_cache((id: string) => getPublishedCo
 });
 
 /** Search and category filter over the cached catalogue (case-insensitive, like the old DB query). */
-export async function searchPublicCourses(filters: { q?: string; category?: string } = {}): Promise<CourseCardData[]> {
+/** The class/grade a course is for, read from its title ("Class 5 – Maths" → 5). */
+export function courseGrade(title: string): number | null {
+  const m = /\bClass\s+(\d{1,2})\b/i.exec(title);
+  return m ? Number(m[1]) : null;
+}
+
+export async function searchPublicCourses(filters: { q?: string; category?: string; grade?: number } = {}): Promise<CourseCardData[]> {
   const all = await getPublicCourses();
   const q = filters.q?.trim().slice(0, 80).toLowerCase();
   return all.filter(
     (c) =>
       (!filters.category || c.category === filters.category) &&
+      (!filters.grade || courseGrade(c.title) === filters.grade) &&
       (!q || [c.title, c.shortDescription, c.category].some((f) => f.toLowerCase().includes(q))),
   );
+}
+
+/** Courses grouped by grade (1 to 10) for the navigation menu. */
+export async function getCoursesByGrade(): Promise<{ grade: number; courses: { title: string; slug: string }[] }[]> {
+  const all = await getPublicCourses();
+  return Array.from({ length: 10 }, (_, i) => i + 1).map((grade) => ({
+    grade,
+    courses: all
+      .filter((c) => courseGrade(c.title) === grade)
+      .map((c) => ({ title: c.title, slug: c.slug }))
+      .sort((a, b) => a.title.localeCompare(b.title)),
+  }));
 }
 
 export async function getPublicCategories(): Promise<string[]> {

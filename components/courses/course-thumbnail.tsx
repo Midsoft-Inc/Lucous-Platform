@@ -14,9 +14,9 @@ const ICONS: [RegExp, LucideIcon][] = [
 ];
 
 const TONES = [
-  { bg: "from-[#F97316] to-[#C2410C]", glow: "bg-[#FDBA74]" },
-  { bg: "from-[#22C55E] to-[#15803D]", glow: "bg-[#86EFAC]" },
-  { bg: "from-[#F59E0B] to-[#EA580C]", glow: "bg-[#FDE68A]" },
+  { bg: "from-[rgb(var(--tone1-a))] to-[rgb(var(--tone1-b))]", glow: "bg-[rgb(var(--tone1-g))]" },
+  { bg: "from-[rgb(var(--tone2-a))] to-[rgb(var(--tone2-b))]", glow: "bg-[rgb(var(--tone2-g))]" },
+  { bg: "from-[rgb(var(--tone3-a))] to-[rgb(var(--tone3-b))]", glow: "bg-[rgb(var(--tone3-g))]" },
 ];
 
 function hash(text: string) {

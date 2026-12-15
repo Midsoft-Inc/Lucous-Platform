@@ -12,7 +12,7 @@ import { GlowBlobs } from "@/components/ui/glow-blobs";
 type Props = { courseTitle: string; maskedEmail: string; newAccount: boolean; fulfilled: boolean };
 
 const REDIRECT_SECONDS = 5;
-const BRAND_COLORS = ["#C2410C", "#EA580C", "#F97316", "#FDBA74", "#0891B2"];
+const BRAND_COLORS = ["#0F7F4A", "#1DB46A", "#FACC15", "#EAB308", "#14B8A6"];
 
 export function PurchaseSuccess({ courseTitle, maskedEmail, newAccount, fulfilled }: Props) {
   const router = useRouter();

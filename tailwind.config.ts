@@ -49,9 +49,9 @@ const config: Config = {
         pop: "0 24px 60px -20px rgb(28 25 23 / 0.28), 0 0 0 1px rgb(28 25 23 / 0.04)",
       },
       backgroundImage: {
-        brand: "linear-gradient(135deg,#F97316 0%,#EA580C 60%,#DD4B0A 100%)",
-        "brand-soft": "linear-gradient(135deg,#FFF7ED 0%,#FFEDD5 55%,#ECFDF5 100%)",
-        "brand-duo": "linear-gradient(135deg,#EA580C 0%,#F59E0B 50%,#16A34A 100%)",
+        brand: "var(--grad-brand)",
+        "brand-soft": "var(--grad-brand-soft)",
+        "brand-duo": "var(--grad-brand-duo)",
       },
       keyframes: {
         drift: {

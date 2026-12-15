@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { SearchX } from "lucide-react";
 import { CourseCard } from "@/components/courses/course-card";
 import { CourseFilters } from "@/components/courses/course-filters";
-import { PageHero } from "@/components/site/page-hero";
+
 import { Container, EmptyState } from "@/components/ui/misc";
 import { getPublicCategories, searchPublicCourses } from "@/lib/queries/public";
 
@@ -12,33 +12,22 @@ export const metadata: Metadata = {
   description: "Browse Lucous courses: bite-sized videos, interactive games and assignments with visible progress.",
 };
 
-type SearchParams = Promise<{ q?: string; category?: string }>;
+type SearchParams = Promise<{ q?: string; category?: string; grade?: string }>;
 
 export default async function CoursesPage({ searchParams }: { searchParams: SearchParams }) {
-  const { q = "", category = "" } = await searchParams;
-  const [courses, categories] = await Promise.all([
-    searchPublicCourses({ q, category: category || undefined }),
-    getPublicCategories(),
-  ]);
+  const { q = "", category = "", grade: gradeParam = "" } = await searchParams;
+  const grade = Number(gradeParam) >= 1 && Number(gradeParam) <= 10 ? Number(gradeParam) : undefined;
+  const [courses, categories] = await Promise.all([searchPublicCourses({ q, category: category || undefined, grade }), getPublicCategories()]);
 
   return (
     <>
-      <PageHero
-        eyebrow="Courses"
-        title="Find something you'll love learning"
-        description="Every course combines short videos, simulations, games, quizzes and worksheets, so concepts really stick."
-      >
-        <Suspense>
-          <CourseFilters categories={categories} />
-        </Suspense>
-      </PageHero>
-
       <section className="section pt-10 sm:pt-12">
         <Container>
           <p className="mb-5 text-sm font-medium text-muted" aria-live="polite">
             {courses.length} course{courses.length === 1 ? "" : "s"}
             {q && <> matching “{q}”</>}
             {category && <> in {category}</>}
+            {grade && <> for Grade {grade}</>}
           </p>
           {courses.length ? (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

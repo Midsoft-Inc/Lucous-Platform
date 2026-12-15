@@ -41,6 +41,8 @@ import { Reveal, RevealGroup, RevealItem } from "@/components/ui/motion";
 import { getPublicCourses } from "@/lib/queries/public";
 import { HomeHero } from "@/components/site/home-hero";
 import { ParentMockup, Showcase, StudentMockup, TeacherMockup } from "@/components/site/showcase";
+import { AudienceCards, ClassroomMosaic } from "@/components/site/people-sections";
+import Image from "next/image";
 
 const PILLARS: { icon: LucideIcon; label: string }[] = [
   { icon: PlayCircle, label: "Bite-sized videos" },
@@ -54,12 +56,12 @@ const PILLARS: { icon: LucideIcon; label: string }[] = [
 ];
 
 const ACTIVITY_ICON: Record<string, LucideIcon> = {
-  "balloon-pop": Sparkles,
-  "number-train": TrainFront,
-  "roll-or-slide": Shapes,
-  "mini-market": PiggyBank,
-  "number-line-hop": Rocket,
-  "pattern-party": Puzzle,
+  "m1-school-bus": Sparkles,
+  "m1-number-train": TrainFront,
+  "m1-roll-or-slide": Shapes,
+  "m1-toy-shop": PiggyBank,
+  "m1-add-frame": Rocket,
+  "m1-bead-patterns": Puzzle,
 };
 const SHOWCASE = Object.keys(ACTIVITY_ICON)
   .map((k) => ACTIVITIES.find((a) => a.key === k))
@@ -83,7 +85,10 @@ const FAQS = [
     a: "Parents get their own login and link their child's account. They see progress, scores, weak topics, assignments, teacher feedback and the class calendar.",
   },
   { q: "How does payment work?", a: "Checkout is handled by Razorpay with UPI, cards, net banking and wallets. Access starts immediately and an invoice is emailed to you." },
-  { q: "Can I get a refund?", a: "No. All course purchases are final: once your payment succeeds and the course is unlocked, it can't be cancelled or refunded. Please try the free preview lessons first. If money was deducted but the course didn't unlock, or you were charged twice, contact us and the extra amount is returned." },
+  {
+    q: "Can I get a refund?",
+    a: "No. All course purchases are final: once your payment succeeds and the course is unlocked, it can't be cancelled or refunded. Please try the free preview lessons first. If money was deducted but the course didn't unlock, or you were charged twice, contact us and the extra amount is returned.",
+  },
 ];
 
 export default async function HomePage() {
@@ -97,7 +102,11 @@ export default async function HomePage() {
       <section className="section">
         <Container>
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end sm:gap-6">
-            <SectionHeading eyebrow="Our courses" title="Start learning today" description="Complete, chapter-by-chapter courses. Every chapter has a video, a simulation, a game, a quiz and a worksheet." />
+            <SectionHeading
+              eyebrow="Our courses"
+              title="Start learning today"
+              description="Complete, chapter-by-chapter courses. Every chapter has a video, a simulation, a game, a quiz and a worksheet."
+            />
             <Button asChild variant="secondary" className="w-fit">
               <Link href="/courses">
                 View all courses <ArrowRight />
@@ -117,6 +126,8 @@ export default async function HomePage() {
           )}
         </Container>
       </section>
+
+      <AudienceCards />
 
       {/* ── What's included strip ────────────────────────────────────── */}
       <section aria-label="What every course includes" className="border-y border-border bg-surface py-5">
@@ -240,6 +251,8 @@ export default async function HomePage() {
         </Container>
       </section>
 
+      <ClassroomMosaic />
+
       {/* ── How it works ─────────────────────────────────────────────── */}
       <section className="section">
         <Container>
@@ -299,19 +312,26 @@ export default async function HomePage() {
       {/* ── FAQ ──────────────────────────────────────────────────────── */}
       <section className="section">
         <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <SectionHeading
-            eyebrow="FAQ"
-            title="Questions parents ask"
-            description={
-              <>
-                Something else on your mind?{" "}
-                <Link href="/contact" className="font-medium text-primary hover:underline">
-                  Talk to us
-                </Link>
-                .
-              </>
-            }
-          />
+          <div className="flex flex-col gap-8">
+            <SectionHeading
+              eyebrow="FAQ"
+              title="Questions parents ask"
+              description={
+                <>
+                  Something else on your mind?{" "}
+                  <Link href="/contact" className="font-medium text-primary hover:underline">
+                    Talk to us
+                  </Link>
+                  .
+                </>
+              }
+            />
+            <div className="relative hidden aspect-[4/3] overflow-hidden rounded-3xl shadow-card lg:block">
+              <Image src="/images/people/family-learning.webp" alt="A family learning together at home on a laptop" fill sizes="440px" className="object-cover" />
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+              <p className="absolute bottom-4 left-4 right-4 text-sm font-medium text-white">Learning continues at home, with parents seeing every step.</p>
+            </div>
+          </div>
           <div className="flex flex-col gap-3">
             {FAQS.map((f) => (
               <details key={f.q} className="group rounded-xl border border-border bg-surface px-5 py-4 shadow-soft transition-shadow open:shadow-card">
@@ -329,19 +349,20 @@ export default async function HomePage() {
       {/* ── CTA ──────────────────────────────────────────────────────── */}
       <section>
         <Container>
-          <Reveal className="relative isolate overflow-hidden rounded-3xl bg-[#1C1917] px-6 py-16 text-center text-white sm:px-12 sm:py-20">
-            <div aria-hidden className="absolute -left-24 -top-24 -z-10 size-80 rounded-full bg-[#EA580C] opacity-50 blur-3xl" />
+          <Reveal className="relative isolate overflow-hidden rounded-3xl bg-[linear-gradient(120deg,#082A3D_0%,#0A3843_50%,#0E4A3E_100%)] px-6 py-16 text-center text-white sm:px-12 sm:py-20">
+            <div aria-hidden className="absolute -left-24 -top-24 -z-10 size-80 rounded-full bg-[#F97316] opacity-30 blur-3xl" />
             <div aria-hidden className="absolute -bottom-28 -right-16 -z-10 size-80 rounded-full bg-[#16A34A] opacity-40 blur-3xl" />
-            <div aria-hidden className="absolute inset-0 -z-10 opacity-[0.07] [background-image:radial-gradient(rgb(255_255_255)_1px,transparent_1px)] [background-size:22px_22px]" />
+            <div
+              aria-hidden
+              className="absolute inset-0 -z-10 opacity-[0.07] [background-image:radial-gradient(rgb(255_255_255)_1px,transparent_1px)] [background-size:22px_22px]"
+            />
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-white/80">
               <Layers3 className="size-3.5" aria-hidden /> Videos + Simulations + Games + Quizzes
             </span>
             <h2 lang="hi" className="mx-auto mt-6 max-w-3xl font-hindi text-[2.5rem] font-extrabold leading-[1.3] text-white sm:text-5xl lg:text-6xl">
               खेलेगा इंडिया, <span className="text-[#FB923C]">तो सीखेगा</span> <span className="text-[#4ADE80]">इंडिया</span>
             </h2>
-            <p className="mx-auto mt-4 max-w-md text-[15px] leading-relaxed text-white/70">
-              When India plays, India learns.
-            </p>
+            <p className="mx-auto mt-4 max-w-md text-[15px] leading-relaxed text-white/70">When India plays, India learns.</p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Button asChild size="lg">
                 <Link href="/courses">

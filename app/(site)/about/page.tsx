@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Compass, Gamepad2, HeartHandshake, Layers3, Sparkles, Target } from "lucide-react";
 import { PageHero } from "@/components/site/page-hero";
@@ -34,6 +35,7 @@ export default function AboutPage() {
           </>
         }
         description="Lucous is an Indian learning platform that brings videos, hands-on simulations, educational games, quizzes and graded assignments together, so learners build real confidence."
+        image={{ src: "/images/people/teacher-with-students.webp", alt: "A teacher explaining a lesson to a group of students in uniform" }}
       />
 
       <section className="section">
@@ -55,11 +57,22 @@ export default function AboutPage() {
 
       <section className="section border-y border-border bg-surface-2/60">
         <Container className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
-          <SectionHeading
-            eyebrow="Why Lucous"
-            title="The only platform that combines it all"
-            description="Most platforms give you videos. Some give you quizzes. Lucous brings videos, simulations, games, assessments and parent reporting together in one place."
-          />
+          <div className="flex flex-col gap-8">
+            <SectionHeading
+              eyebrow="Why Lucous"
+              title="The only platform that combines it all"
+              description="Most platforms give you videos. Some give you quizzes. Lucous brings videos, simulations, games, assessments and parent reporting together in one place."
+            />
+            <div className="relative aspect-[3/2] overflow-hidden rounded-3xl shadow-card">
+              <Image
+                src="/images/people/girls-uniform.webp"
+                alt="A group of smiling schoolgirls in their uniforms"
+                fill
+                sizes="(min-width: 1024px) 560px, 92vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
           <div className="grid gap-5">
             {DIFFERENCE.map((d) => (
               <div key={d.title} className="surface-pop flex gap-4 p-6">

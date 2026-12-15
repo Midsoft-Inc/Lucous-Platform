@@ -65,7 +65,7 @@ export function SchoolsMenu({ onNavigate }: { onNavigate: () => void }) {
           className="-z-20 object-cover object-center"
         />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-black/80 via-black/35 to-black/75" />
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FDBA74]">Lucous for Schools</p>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#FACC15]">Lucous for Schools</p>
         <p className="mt-2 max-w-[18rem] text-xl font-bold leading-snug">Let&rsquo;s build future-ready learners together.</p>
         <div className="mt-auto flex flex-wrap gap-2 pt-5">
           {(
@@ -77,7 +77,7 @@ export function SchoolsMenu({ onNavigate }: { onNavigate: () => void }) {
             ] as const
           ).map(([Icon, t]) => (
             <span key={t} className="inline-flex items-center gap-1.5 rounded-full bg-black/35 px-3 py-1.5 text-xs font-medium ring-1 ring-white/20 backdrop-blur">
-              <Icon className="size-3.5 text-[#FDBA74]" aria-hidden /> {t}
+              <Icon className="size-3.5 text-[#FACC15]" aria-hidden /> {t}
             </span>
           ))}
         </div>

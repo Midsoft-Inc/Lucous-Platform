@@ -22,6 +22,7 @@ export default async function ContactPage() {
         eyebrow="Contact"
         title="We're here to help"
         description="Questions about a course, payments or your account? Send us a message and we'll reply within one working day."
+        image={{ src: "/images/people/family-learning.webp", alt: "A family learning together at home" }}
       />
       <section className="section">
         <Container className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">

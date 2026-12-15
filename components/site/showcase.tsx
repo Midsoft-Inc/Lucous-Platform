@@ -49,7 +49,7 @@ export function Showcase({ eyebrow, tone = "orange", title, description, feature
             <span
               className={cn(
                 "inline-flex w-fit items-center rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em]",
-                green ? "border-success/25 bg-success-soft text-success" : "border-primary/25 bg-primary-soft text-primary",
+                green ? "border-success/25 bg-success-soft text-success" : "border-accent/25 bg-accent-soft text-accent",
               )}
             >
               {eyebrow}
@@ -60,7 +60,7 @@ export function Showcase({ eyebrow, tone = "orange", title, description, feature
           <RevealGroup className="mt-7 grid gap-x-8 gap-y-5 sm:mt-9 sm:grid-cols-2 sm:gap-y-7">
             {features.map((f) => (
               <RevealItem key={f.title} className="flex gap-4">
-                <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-xl", green ? "bg-success-soft text-success" : "bg-primary-soft text-primary")}>
+                <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-xl", green ? "bg-success-soft text-success" : "bg-accent-soft text-accent")}>
                   <f.icon className="size-5" aria-hidden />
                 </span>
                 <div>
@@ -185,9 +185,18 @@ export function StudentMockup() {
                 ))}
               </div>
               <div className="mt-2.5 flex gap-3 text-[10px] text-muted">
-                <span className="inline-flex items-center gap-1"><span className="size-2 rounded-sm bg-success" />Strong</span>
-                <span className="inline-flex items-center gap-1"><span className="size-2 rounded-sm bg-[#F59E0B]" />Shaky</span>
-                <span className="inline-flex items-center gap-1"><span className="size-2 rounded-sm bg-[#F87171]" />Weak</span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="size-2 rounded-sm bg-success" />
+                  Strong
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="size-2 rounded-sm bg-[#F59E0B]" />
+                  Shaky
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="size-2 rounded-sm bg-[#F87171]" />
+                  Weak
+                </span>
               </div>
             </div>
             <div className="flex flex-col rounded-xl border border-primary/25 bg-primary-soft/50 p-3">
@@ -228,7 +237,7 @@ export function TeacherMockup() {
           </span>
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-4 rounded-xl border border-border p-3.5">
-          <Ring value={74} color="#EA580C" />
+          <Ring value={74} color="#0F7F4A" />
           <div className="min-w-0 flex-1">
             <p className="text-[13px] font-semibold">Class average score</p>
             <p className="text-[11.5px] text-muted">up 8 points since the last chapter test</p>
@@ -247,7 +256,7 @@ export function TeacherMockup() {
             <p className="text-[12px] font-semibold">Mastery by topic</p>
             <Bar label="Numbers 11 to 20" value={82} color="#16A34A" />
             <Bar label="Subtraction" value={46} color="#DC2626" />
-            <Bar label="Shapes" value={71} color="#EA580C" />
+            <Bar label="Shapes" value={71} color="#0F7F4A" />
             <Bar label="Patterns" value={64} color="#F59E0B" />
           </div>
           <div className="flex flex-col rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-3.5 dark:border-[#7F1D1D] dark:bg-[#2A1414]">

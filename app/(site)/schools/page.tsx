@@ -386,10 +386,10 @@ export default function SchoolsPage() {
       <section id="demo" className="scroll-mt-16">
         <Container>
           <div className="relative isolate grid gap-10 overflow-hidden rounded-3xl bg-[#1C1917] p-6 text-white sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:p-12">
-            <div aria-hidden className="absolute -left-24 -top-24 -z-10 size-80 rounded-full bg-[#EA580C] opacity-40 blur-3xl" />
+            <div aria-hidden className="absolute -left-24 -top-24 -z-10 size-80 rounded-full bg-[#22C55E] opacity-35 blur-3xl" />
             <div aria-hidden className="absolute -bottom-28 right-1/3 -z-10 size-72 rounded-full bg-[#16A34A] opacity-30 blur-3xl" />
             <div className="flex flex-col justify-center">
-              <span className="t-eyebrow text-[#FDBA74]">Book a free demo</span>
+              <span className="t-eyebrow text-[#FACC15]">Book a free demo</span>
               <h2 className="mt-3 text-[2rem] font-bold leading-[1.15] tracking-[-0.02em] text-white sm:text-[2.5rem]">Let&rsquo;s build curious, confident learners together.</h2>
               <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/70">
                 A 30-minute walkthrough of Lucous with your own classes in mind. We&rsquo;ll show the student, teacher and parent experience, and answer
@@ -399,7 +399,7 @@ export default function SchoolsPage() {
                 {DEMO_POINTS.map(({ icon: Icon, text }) => (
                   <li key={text} className="flex items-center gap-3">
                     <span className="flex size-8 items-center justify-center rounded-lg bg-white/10 ring-1 ring-white/15">
-                      <Icon className="size-4 text-[#FDBA74]" aria-hidden />
+                      <Icon className="size-4 text-[#FACC15]" aria-hidden />
                     </span>
                     {text}
                   </li>
