@@ -10,6 +10,9 @@ const PaymentSchema = new Schema(
     signature: { type: String },
     // Amount in paise (integer).
     amount: { type: Number, required: true, min: 0, validate: Number.isInteger },
+    // Breakdown of `amount` (paise): course price before tax and 18% GST. Absent on older payments.
+    baseAmount: { type: Number, min: 0 },
+    gstAmount: { type: Number, min: 0 },
     currency: { type: String, default: "INR" },
     status: { type: String, enum: PAYMENT_STATUSES, default: "created", index: true },
     method: { type: String },

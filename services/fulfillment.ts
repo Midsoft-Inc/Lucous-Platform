@@ -187,6 +187,7 @@ export async function fulfillEnrollment(orderId: string, paymentId: string, opts
       name: payment.name,
       courseTitle,
       amountPaise: payment.amount,
+      gstPaise: payment.gstAmount ?? null,
       invoiceNumber: payment.invoiceNumber!,
       orderId,
       paymentId,

@@ -3,6 +3,7 @@ import { ApiError, Errors, getClientIp, ok, parseBody, route } from "@/lib/api";
 import { audit } from "@/lib/audit";
 import { env } from "@/lib/env";
 import { assertVerificationToken } from "@/lib/otp";
+import { gstBreakdownPaise } from "@/lib/pricing";
 import { makeReceipt, razorpay, razorpayErrorMessage, toPaise } from "@/lib/razorpay";
 import { rateLimit } from "@/lib/rate-limit";
 import { emailSchema, indianPhoneSchema, objectIdSchema, personNameSchema } from "@/lib/validators";
@@ -34,7 +35,9 @@ export const POST = route(async (req) => {
     .select("title price discountPrice")
     .lean();
   if (!course) throw Errors.notFound("This course is not available");
-  const amount = toPaise(effectivePrice(course));
+  // Learners pay the course price plus 18% GST.
+  const tax = gstBreakdownPaise(toPaise(effectivePrice(course)));
+  const amount = tax.total;
   if (amount < 100) throw Errors.badRequest("This course can't be purchased online. Please contact us.");
 
   // 3. Reject duplicate purchases and staff emails.
@@ -63,6 +66,8 @@ export const POST = route(async (req) => {
     reusable.name = body.name;
     reusable.phone = body.phone;
     reusable.status = "created";
+    reusable.baseAmount = tax.base;
+    reusable.gstAmount = tax.gst;
     reusable.failureReason = undefined;
     await reusable.save();
     orderId = reusable.razorpayOrderId;
@@ -84,6 +89,8 @@ export const POST = route(async (req) => {
     const payment = await Payment.create({
       razorpayOrderId: order.id,
       amount,
+      baseAmount: tax.base,
+      gstAmount: tax.gst,
       currency: "INR",
       status: "created",
       receipt,

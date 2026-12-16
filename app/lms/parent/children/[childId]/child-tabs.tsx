@@ -98,13 +98,12 @@ export function ChildTabs({ childId, courses, performance, assignments, activity
                 <div className="min-w-0 flex-1">
                   <p className="text-xs uppercase tracking-widest text-muted">{a.courseTitle}</p>
                   <h3 className="mt-1 text-xl">{a.title}</h3>
-                  <p className="mt-1 text-sm text-muted">Due {formatDate(a.dueDate, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}</p>
+                  <p className="mt-1 text-sm text-muted">Added {formatDate(a.assignedAt, { day: "numeric", month: "short", year: "numeric" })} · no deadline</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
-                  {a.status === "pending" && (a.overdue ? <Badge variant="danger">Overdue</Badge> : <Badge variant="warning">Pending</Badge>)}
+                  {a.status === "pending" && <Badge variant="warning">To do</Badge>}
                   {a.status === "submitted" && <Badge variant="accent">Submitted</Badge>}
                   {a.status === "graded" && <Badge variant="success">{a.latest?.marks ?? "—"} / {a.maxMarks}</Badge>}
-                  {a.latest?.isLate && <Badge variant="danger">Late</Badge>}
                   {a.latest && (
                     <a href={`/api/files/submissions/${a.latest.id}?inline=1`} target="_blank" rel="noopener" className="text-sm text-primary hover:underline">
                       View work

@@ -100,14 +100,17 @@ const cloudinaryDriver: Driver = {
   },
   async get(key, visibility) {
     const t = cldTarget(key, visibility);
-    const url = cld().url(t.publicId, {
-      resource_type: t.resourceType,
-      type: t.type,
-      sign_url: t.type === "authenticated",
-      secure: true,
-    });
+    // Private files go through the signed download API: signed *delivery* URLs are
+    // refused (401 "deny or ACL failure") for PDFs when the account restricts PDF delivery.
+    const url =
+      t.type === "authenticated"
+        ? cld().utils.private_download_url(t.publicId, "", { resource_type: t.resourceType, type: t.type, expires_at: Math.floor(Date.now() / 1000) + 300 })
+        : cld().url(t.publicId, { resource_type: t.resourceType, type: t.type, secure: true });
     const res = await fetch(url, { cache: "no-store" });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      console.error(`[lucous:storage] cloudinary get ${res.status} for ${key}: ${res.headers.get("x-cld-error") ?? ""}`);
+      return null;
+    }
     return Buffer.from(await res.arrayBuffer());
   },
   async remove(key, visibility) {

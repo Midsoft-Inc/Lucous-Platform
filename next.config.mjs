@@ -10,12 +10,15 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   serverExternalPackages: ["mongoose", "bcryptjs", "nodemailer", "razorpay"],
+  // Fonts and the logo used to draw PDFs (worksheets, certificates) on the server.
+  outputFileTracingIncludes: { "/api/**": ["./assets/pdf/**"] },
   // Low-memory machines: `NEXT_BUILD_CPUS=1 npm run build` limits build workers.
   experimental: {
     ...(process.env.NEXT_BUILD_CPUS ? { cpus: Number(process.env.NEXT_BUILD_CPUS) } : {}),
-    // Reuse prefetched static pages for 5 minutes. Dynamic (LMS) pages stay fresh
-    // on every visit so progress and grades are never stale.
-    staleTimes: { static: 300 },
+    // Client router cache: static pages for 5 minutes; dynamic (LMS) pages for
+    // 30 seconds, so going back and forth between dashboard screens is instant.
+    // Every save calls router.refresh(), so a learner's own changes show at once.
+    staleTimes: { static: 300, dynamic: 30 },
     // Smaller client bundles: import only the icons/components actually used.
     optimizePackageImports: ["lucide-react", "framer-motion", "recharts", "@react-three/drei"],
   },

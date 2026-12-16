@@ -9,7 +9,8 @@ const COLUMNS = [
   {
     title: "Learn",
     links: [
-      { href: "/courses", label: "All courses" },
+      { href: "/courses", label: "Gamified courses" },
+      { href: "/#play-zone", label: "Play Zone" },
       { href: "/lms/login", label: "Student login" },
       { href: "/lms/login", label: "Parent login" },
       { href: "/lms/login", label: "Teacher login" },

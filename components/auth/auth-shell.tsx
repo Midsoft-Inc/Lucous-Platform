@@ -24,7 +24,7 @@ export function AuthShell({ title, description, children }: AuthShellProps) {
         <div aria-hidden className="absolute -left-32 -top-32 -z-10 size-[28rem] rounded-full bg-[#EA580C] opacity-40 blur-3xl" />
         <div aria-hidden className="absolute -bottom-40 -right-24 -z-10 size-[26rem] rounded-full bg-[#16A34A] opacity-30 blur-3xl" />
         <div aria-hidden className="absolute inset-0 -z-10 opacity-[0.06] [background-image:radial-gradient(rgb(255_255_255)_1px,transparent_1px)] [background-size:22px_22px]" />
-        <Logo className="text-white" />
+        <Logo variant="white" />
         <div className="max-w-md animate-fade-up">
           <p lang="hi" className="font-hindi text-4xl font-extrabold leading-[1.3] xl:text-5xl">
             खेलेगा इंडिया, <span className="text-[#FB923C]">तो सीखेगा</span> <span className="text-[#4ADE80]">इंडिया</span>

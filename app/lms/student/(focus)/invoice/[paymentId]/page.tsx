@@ -35,7 +35,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ paymen
         <div className="absolute inset-x-0 top-0 h-1.5 bg-brand" aria-hidden />
         <header className="flex flex-col justify-between gap-6 sm:flex-row">
           <div>
-            <LogoMark className="text-2xl" />
+            <LogoMark className="h-9 sm:h-10" />
             <p className="mt-3 text-sm text-[#57534E]">{settings?.address}</p>
             <p className="text-sm text-[#57534E]">{settings?.contactEmail}</p>
           </div>
@@ -78,10 +78,26 @@ export default async function InvoicePage({ params }: { params: Promise<{ paymen
                 <p className="text-xs text-[#57534E]">Online course access</p>
               </td>
               <td className="py-4 text-right">1</td>
-              <td className="py-4 text-right tabular-nums">{formatPaise(payment.amount)}</td>
+              <td className="py-4 text-right tabular-nums">{formatPaise(payment.baseAmount ?? payment.amount)}</td>
             </tr>
           </tbody>
           <tfoot>
+            {payment.gstAmount != null && (
+              <>
+                <tr>
+                  <td colSpan={2} className="pt-4 text-right text-[#57534E]">
+                    Subtotal
+                  </td>
+                  <td className="pt-4 text-right tabular-nums">{formatPaise(payment.baseAmount ?? payment.amount - payment.gstAmount)}</td>
+                </tr>
+                <tr>
+                  <td colSpan={2} className="pt-1 text-right text-[#57534E]">
+                    GST (18%)
+                  </td>
+                  <td className="pt-1 text-right tabular-nums">{formatPaise(payment.gstAmount)}</td>
+                </tr>
+              </>
+            )}
             <tr>
               <td colSpan={2} className="pt-4 text-right font-medium">
                 Total paid ({payment.currency})

@@ -15,7 +15,7 @@ import { SchoolsMenu } from "./schools-menu";
 
 const LINKS = [
   { href: "/", label: "Home" },
-  { href: "/courses", label: "Courses", menu: "courses" as const },
+  { href: "/courses", label: "Gamified Courses", menu: "courses" as const },
   { href: "/schools", label: "Lucous for Schools", menu: "schools" as const },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -74,9 +74,10 @@ export function Navbar({ grades }: { grades: GradeGroup[] }) {
       onMouseLeave={closeMenuSoon}
     >
       <Container className="flex h-16 items-center justify-between gap-4">
-        <div className="flex min-w-0 items-center gap-5">
+        <div className="flex min-w-0 flex-1 items-center gap-5">
           <Logo />
-          <form role="search" onSubmit={onSearch} className="relative hidden xl:block">
+          {/* The search box shrinks to fit whatever space the menu leaves. */}
+          <form role="search" onSubmit={onSearch} className="relative hidden min-w-0 max-w-64 flex-1 xl:block">
             <label htmlFor="site-search" className="sr-only">
               Search courses
             </label>
@@ -85,8 +86,8 @@ export function Navbar({ grades }: { grades: GradeGroup[] }) {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="What do you want to learn?"
-              className="h-10 w-64 rounded-full border border-border bg-surface pl-3.5 pr-11 text-[13px] outline-none transition-colors placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/20"
+              placeholder="Search"
+              className="h-10 w-full rounded-full border border-border bg-surface pl-3.5 pr-11 text-[13px] outline-none transition-colors placeholder:text-muted focus:border-primary focus:ring-2 focus:ring-primary/20"
             />
             <button
               type="submit"
@@ -97,7 +98,7 @@ export function Navbar({ grades }: { grades: GradeGroup[] }) {
             </button>
           </form>
         </div>
-        <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:flex">
+        <nav aria-label="Primary" className="hidden shrink-0 items-center gap-0.5 lg:flex">
           {LINKS.map((l) => {
             const active = isActive(l.href);
             const m = l.menu;
@@ -147,7 +148,7 @@ export function Navbar({ grades }: { grades: GradeGroup[] }) {
             );
           })}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <ThemeToggle />
           <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
             <Link href="/lms/login">Sign in</Link>

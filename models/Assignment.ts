@@ -9,7 +9,8 @@ const AssignmentSchema = new Schema(
     instructions: { type: String, default: "", maxlength: 10_000 },
     pdfUrl: { type: String, default: "" },
     pdfStorageKey: { type: String },
-    dueDate: { type: Date, required: true },
+    // Assignments have no deadline: students can submit any time. Kept only for old records.
+    dueDate: { type: Date, default: null },
     maxMarks: { type: Number, required: true, min: 1 },
     topics: { type: [String], default: [] },
     createdBy: { type: Schema.Types.ObjectId, ref: "User", required: true },
@@ -17,7 +18,7 @@ const AssignmentSchema = new Schema(
   { timestamps: true },
 );
 
-AssignmentSchema.index({ course: 1, dueDate: 1 });
+AssignmentSchema.index({ course: 1, createdAt: -1 });
 AssignmentSchema.index({ lesson: 1 });
 
 export type AssignmentDoc = InferSchemaType<typeof AssignmentSchema> & { _id: Types.ObjectId };

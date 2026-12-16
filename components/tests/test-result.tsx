@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, Clock, Lightbulb, MinusCircle, XCircle } from "lucide-react";
+import { ArrowLeft, Award, CheckCircle2, Clock, Download, Lightbulb, MinusCircle, XCircle } from "lucide-react";
 import type { AttemptView } from "@/lib/queries/quiz";
 import { cn, formatDate } from "@/lib/utils";
 import { LogoMark } from "@/components/brand/logo";
@@ -26,7 +26,8 @@ function ScoreRing({ percent, passed }: { percent: number; passed: boolean }) {
 }
 
 /** Result + answer review for a submitted attempt. Solutions appear only when the teacher allows it. */
-export function TestResult({ attempt }: { attempt: AttemptView }) {
+/** `certificateNumber` is set when passing this test earned the course certificate. */
+export function TestResult({ attempt, certificateNumber }: { attempt: AttemptView; certificateNumber?: string | null }) {
   const r = attempt.result!;
   const per = new Map(r.perQuestion.map((p) => [p.questionId, p]));
   const sol = new Map(r.solutions.map((s) => [s.questionId, s]));
@@ -51,6 +52,31 @@ export function TestResult({ attempt }: { attempt: AttemptView }) {
       </header>
 
       <main id="main" className="mx-auto flex max-w-[1080px] flex-col gap-6 px-4 py-8 sm:px-6">
+        {certificateNumber && (
+          <section className="relative overflow-hidden rounded-2xl border-2 border-[#B8892B] bg-[#FFFDF6] p-5 text-[#1C1917] shadow-lift sm:p-6">
+            <span aria-hidden className="absolute -right-10 -top-10 size-32 rotate-45 bg-[#027F6D]/90" />
+            <div className="relative flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
+              <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-[#027F6D] text-white shadow-lg ring-4 ring-[#E9D9A6]">
+                <Award className="size-8" />
+              </span>
+              <div className="flex-1">
+                <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#B8892B]">Course complete</p>
+                <h2 className="mt-1 text-xl font-bold text-[#027F6D]">You earned your certificate of completion!</h2>
+                <p className="mt-1 text-sm text-[#57534E]">Certificate No. {certificateNumber}</p>
+              </div>
+              <div className="flex flex-wrap justify-center gap-2">
+                <Button asChild>
+                  <a href={`/api/certificates/${certificateNumber}/pdf`} download>
+                    <Download /> Download
+                  </a>
+                </Button>
+                <Button asChild variant="secondary">
+                  <Link href="/lms/student/certificates">My certificates</Link>
+                </Button>
+              </div>
+            </div>
+          </section>
+        )}
         <section className="flex flex-col items-center gap-6 rounded-2xl bg-gradient-to-br from-[#F97316] to-[#C2410C] p-6 text-white shadow-lift sm:flex-row">
           <ScoreRing percent={r.percent} passed={r.passed} />
           <div className="flex-1 text-center sm:text-left">

@@ -1,3 +1,4 @@
+import { issueCertificateForAttempt } from "@/services/certificates";
 import { Types } from "mongoose";
 import { ApiError, Errors } from "@/lib/api";
 import { audit } from "@/lib/audit";
@@ -153,7 +154,7 @@ export async function finalizeAttempt(attemptId: string, opts: { auto?: boolean;
   if (!claimed) {
     const existing = await QuizAttempt.findById(attemptId);
     if (!existing) throw Errors.notFound("Attempt not found");
-    return { attempt: existing, xpGained: 0, badges: [] as { key: string; name: string; description: string }[] };
+    return { attempt: existing, xpGained: 0, badges: [] as { key: string; name: string; description: string }[], certificateNumber: null as string | null };
   }
 
   const quiz = opts.quiz ?? (await Quiz.findById(claimed.quiz));
@@ -181,6 +182,8 @@ export async function finalizeAttempt(attemptId: string, opts: { auto?: boolean;
 
   if (xpGained > 0) await awardXp(claimed.user, xpGained);
   if (lesson && (quiz.kind === "exam" || graded.passed)) await completeLesson(claimed.user, lesson);
+  // Passing the course's final test earns the certificate of completion.
+  const certificate = graded.passed ? await issueCertificateForAttempt(claimed).catch(() => null) : null;
   const badges = await evaluateBadges(claimed.user);
   await audit({
     action: opts.auto ? "test.auto_submitted" : "test.submitted",
@@ -190,7 +193,7 @@ export async function finalizeAttempt(attemptId: string, opts: { auto?: boolean;
     entityId: claimed._id,
     meta: { quiz: String(quiz._id), percent: graded.percent, passed: graded.passed },
   });
-  return { attempt: claimed, xpGained, badges };
+  return { attempt: claimed, xpGained, badges, certificateNumber: certificate?.number ?? null };
 }
 
 /** Converts stored answers into the client shape. */

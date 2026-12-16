@@ -29,6 +29,7 @@ export function DetailsForm({ data, isAdmin, afterDeleteHref }: Props) {
     discountPrice: c.discountPrice != null ? String(c.discountPrice) : "",
     category: c.category,
     level: c.level,
+    grade: c.grade != null ? String(c.grade) : "",
     language: c.language,
     whatYoullLearn: c.whatYoullLearn,
     requirements: c.requirements,
@@ -54,6 +55,7 @@ export function DetailsForm({ data, isAdmin, afterDeleteHref }: Props) {
         discountPrice: form.discountPrice === "" ? null : Number(form.discountPrice),
         category: form.category,
         level: form.level,
+        grade: form.grade === "" ? null : Number(form.grade),
         language: form.language,
         whatYoullLearn: form.whatYoullLearn,
         requirements: form.requirements,
@@ -113,7 +115,17 @@ export function DetailsForm({ data, isAdmin, afterDeleteHref }: Props) {
         <Field label="Full description" htmlFor="c-desc" hint="Separate paragraphs with a blank line.">
           <Textarea id="c-desc" value={form.description} onChange={(e) => set("description", e.target.value)} className="min-h-[180px]" />
         </Field>
-        <div className="grid gap-5 sm:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-4">
+          <Field label="Class" htmlFor="c-grade" hint="Unlocks that class's Play Zone">
+            <Select id="c-grade" value={form.grade} onChange={(e) => set("grade", e.target.value)}>
+              <option value="">Not class-based</option>
+              {Array.from({ length: 12 }, (_, i) => (
+                <option key={i + 1} value={String(i + 1)}>
+                  Class {i + 1}
+                </option>
+              ))}
+            </Select>
+          </Field>
           <Field label="Category" htmlFor="c-cat">
             <Input id="c-cat" value={form.category} onChange={(e) => set("category", e.target.value)} />
           </Field>

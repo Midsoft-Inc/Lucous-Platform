@@ -38,5 +38,10 @@ export async function api<T>(url: string, init: RequestInit & { json?: unknown }
     }
     throw new ClientApiError(err.message, err.code, res.status, err.details);
   }
+  const method = (rest.method ?? "GET").toUpperCase();
+  if (method !== "GET" && typeof window !== "undefined" && !QUIET_SAVES.test(url)) window.dispatchEvent(new Event("lucous:mutated"));
   return payload.data;
 }
+
+/** Frequent background saves that shouldn't refresh the screen (game state, video progress, XP rewards). */
+const QUIET_SAVES = /^\/api\/student\/(play\/|progress|games\/score)/;

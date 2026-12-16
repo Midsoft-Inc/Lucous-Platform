@@ -16,7 +16,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import { Field, Label } from "@/components/ui/label";
-import { TagInput, toLocalInput } from "@/components/ui/tag-input";
+import { TagInput } from "@/components/ui/tag-input";
 import { ActivityPlayer } from "@/components/player/activity-player";
 
 type LessonType = BuilderLesson["type"];
@@ -46,7 +46,6 @@ export function LessonDialog({ open, onOpenChange, moduleId, modules, lesson, te
   const [youtubeUrl, setYoutubeUrl] = useState(lesson?.youtubeId ? `https://youtu.be/${lesson.youtubeId}` : "");
   const [targetModule, setTargetModule] = useState(lesson?.moduleId ?? moduleId);
   const [instructions, setInstructions] = useState(lesson?.assignment?.instructions ?? "");
-  const [dueDate, setDueDate] = useState(toLocalInput(lesson?.assignment?.dueDate ?? new Date(Date.now() + 7 * 86_400_000).toISOString()));
   const [maxMarks, setMaxMarks] = useState(String(lesson?.assignment?.maxMarks ?? 20));
   const [activityKey, setActivityKey] = useState(lesson?.activityKey ?? "");
   const [gameFile, setGameFile] = useState<File | null>(null);
@@ -111,7 +110,7 @@ export function LessonDialog({ open, onOpenChange, moduleId, modules, lesson, te
       xpReward: Number(xp || 0),
     };
     const assignmentFields =
-      type === "assignment" ? { instructions, dueDate: new Date(dueDate).toISOString(), maxMarks: Number(maxMarks || 1) } : {};
+      type === "assignment" ? { instructions, maxMarks: Number(maxMarks || 1) } : {};
     try {
       if (editing && lesson) {
         await api(`/api/teacher/lessons/${lesson.id}`, {
@@ -304,9 +303,6 @@ export function LessonDialog({ open, onOpenChange, moduleId, modules, lesson, te
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Instructions" htmlFor="l-ins" className="sm:col-span-2">
                 <Textarea id="l-ins" value={instructions} onChange={(e) => setInstructions(e.target.value)} className="min-h-[100px]" />
-              </Field>
-              <Field label="Due date" htmlFor="l-due" required>
-                <Input id="l-due" type="datetime-local" value={dueDate} onChange={(e) => setDueDate(e.target.value)} required />
               </Field>
               <Field label="Max marks" htmlFor="l-marks" required>
                 <Input id="l-marks" type="number" min={1} max={1000} value={maxMarks} onChange={(e) => setMaxMarks(e.target.value)} required />

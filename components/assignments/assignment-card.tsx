@@ -10,36 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Markdown } from "@/components/ui/markdown";
 import { SubmissionUploader } from "./submission-uploader";
 
-/** Saves the worksheet as a Markdown file, built in the browser so it always works. */
-function downloadMarkdown(a: AssignmentView) {
-  const text = `# ${a.title}
-
-${a.courseTitle} · Due ${formatDate(a.dueDate, { day: "numeric", month: "short", year: "numeric" })} · Max marks ${a.maxMarks}
-
-${a.instructions}
-`;
-  const url = URL.createObjectURL(new Blob([text], { type: "text/markdown;charset=utf-8" }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = `${
-    a.title
-      .replace(/[^\w\s-]+/g, "")
-      .trim()
-      .replace(/\s+/g, "-") || "worksheet"
-  }.md`;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
 const dateTime = (iso: string) => formatDate(iso, { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
-
-function dueLabel(iso: string) {
-  const diff = new Date(iso).getTime() - Date.now();
-  const days = Math.round(diff / 86_400_000);
-  if (diff < 0) return days === 0 ? "Due earlier today" : `Due ${Math.abs(days)} day${Math.abs(days) === 1 ? "" : "s"} ago`;
-  if (diff < 86_400_000) return `Due in ${Math.max(1, Math.round(diff / 3_600_000))}h`;
-  return `Due in ${days} day${days === 1 ? "" : "s"}`;
-}
 
 type Props = {
   assignment: AssignmentView;
@@ -61,20 +32,21 @@ export function AssignmentCard({ assignment: a, onChange, compact }: Props) {
           <h3 className="mt-1 text-base font-semibold leading-snug">{a.title}</h3>
         </div>
         <div className="flex flex-wrap gap-2">
-          {a.status === "pending" && (a.overdue ? <Badge variant="danger">Overdue</Badge> : <Badge variant="warning">Pending</Badge>)}
+          {a.status === "pending" && <Badge variant="warning">To do</Badge>}
           {a.status === "submitted" && <Badge variant="accent">Submitted</Badge>}
           {graded && <Badge variant="success">Graded</Badge>}
-          {a.latest?.isLate && <Badge variant="danger">Late</Badge>}
         </div>
       </div>
 
       <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1.5 text-sm sm:mt-4">
         <div className="flex items-center gap-1.5">
           <CalendarClock className="size-4 text-muted" aria-hidden />
-          <dt className="sr-only">Due</dt>
-          <dd>
-            {dateTime(a.dueDate)} <span className="text-muted">· {dueLabel(a.dueDate)}</span>
-          </dd>
+          <dt className="text-muted">Added</dt>
+          <dd>{formatDate(a.assignedAt, { day: "numeric", month: "short", year: "numeric" })}</dd>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <dt className="text-muted">Submit</dt>
+          <dd className="font-medium">any time</dd>
         </div>
         <div className="flex items-center gap-1.5">
           <dt className="text-muted">Max marks</dt>
@@ -97,16 +69,21 @@ export function AssignmentCard({ assignment: a, onChange, compact }: Props) {
       )}
 
       <div className="mt-4 flex flex-wrap gap-2 sm:mt-5">
-        {a.instructions && (
-          <Button variant="secondary" size="sm" onClick={() => downloadMarkdown(a)}>
-            <Download /> Download worksheet
-          </Button>
-        )}
+        <Button asChild size="sm">
+          <a href={`/api/files/assignments/${a.id}/worksheet`} download>
+            <Download /> Download worksheet (PDF)
+          </a>
+        </Button>
+        <Button asChild variant="ghost" size="sm">
+          <a href={`/api/files/assignments/${a.id}/worksheet?inline=1`} target="_blank" rel="noopener">
+            <ExternalLink /> View
+          </a>
+        </Button>
         {a.hasPdf && (
           <>
             <Button asChild variant="secondary" size="sm">
               <a href={`/api/files/assignments/${a.id}`} download>
-                <FileText /> PDF
+                <FileText /> Teacher&apos;s PDF
               </a>
             </Button>
             <Button asChild variant="ghost" size="sm">
@@ -164,7 +141,6 @@ export function AssignmentCard({ assignment: a, onChange, compact }: Props) {
                 <li key={h.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-surface-2/70 px-3 py-2 text-sm">
                   <span className="font-medium">Attempt {h.attempt}</span>
                   <span className="text-muted">{dateTime(h.submittedAt)}</span>
-                  {h.isLate && <Badge variant="danger">Late</Badge>}
                   {h.status === "GRADED" && (
                     <Badge variant="success">
                       {h.marks ?? "—"} / {a.maxMarks}

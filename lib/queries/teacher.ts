@@ -69,7 +69,7 @@ export type BuilderLesson = {
   hasGame: boolean;
   activityKey: string | null;
   gamePreviewUrl: string | null;
-  assignment: { id: string; instructions: string; dueDate: string; maxMarks: number; hasPdf: boolean; submissions: number } | null;
+  assignment: { id: string; instructions: string; maxMarks: number; hasPdf: boolean; submissions: number } | null;
   quiz: { id: string; questions: number; attempts: number; timeLimitMinutes: number } | null;
 };
 
@@ -85,6 +85,7 @@ export type BuilderData = {
     discountPrice: number | null;
     category: string;
     level: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
+    grade: number | null;
     language: string;
     whatYoullLearn: string[];
     requirements: string[];
@@ -155,7 +156,6 @@ export async function getBuilderData(courseId: string, viewer: SessionUser): Pro
         ? {
             id: s(a._id),
             instructions: a.instructions ?? "",
-            dueDate: a.dueDate.toISOString(),
             maxMarks: a.maxMarks,
             hasPdf: Boolean(a.pdfStorageKey),
             submissions: subsBy.get(s(a._id)) ?? 0,
@@ -176,6 +176,7 @@ export async function getBuilderData(courseId: string, viewer: SessionUser): Pro
       discountPrice: course.discountPrice ?? null,
       category: course.category,
       level: (course.level ?? "BEGINNER") as BuilderData["course"]["level"],
+      grade: course.grade ?? null,
       language: course.language ?? "English",
       whatYoullLearn: course.whatYoullLearn ?? [],
       requirements: course.requirements ?? [],
@@ -254,7 +255,7 @@ export async function getManagedStudents(user: SessionUser, filter: { q?: string
 export type GradingRow = {
   id: string;
   student: { id: string; name: string; learnerId: string };
-  assignment: { id: string; title: string; maxMarks: number; dueDate: string };
+  assignment: { id: string; title: string; maxMarks: number };
   courseTitle: string;
   attempt: number;
   fileName: string;
@@ -276,11 +277,11 @@ export async function getGradingQueue(user: SessionUser, filter: { status?: "SUB
     .limit(300)
     .populate<{
       user: { _id: Types.ObjectId; name: string; learnerId?: string } | null;
-      assignment: { _id: Types.ObjectId; title: string; maxMarks: number; dueDate: Date } | null;
+      assignment: { _id: Types.ObjectId; title: string; maxMarks: number } | null;
       course: { title: string } | null;
     }>([
       { path: "user", select: "name learnerId" },
-      { path: "assignment", select: "title maxMarks dueDate" },
+      { path: "assignment", select: "title maxMarks" },
       { path: "course", select: "title" },
     ])
     .lean();
@@ -289,7 +290,7 @@ export async function getGradingQueue(user: SessionUser, filter: { status?: "SUB
     .map((x) => ({
       id: s(x._id),
       student: { id: s(x.user!._id), name: x.user!.name, learnerId: x.user!.learnerId ?? "" },
-      assignment: { id: s(x.assignment!._id), title: x.assignment!.title, maxMarks: x.assignment!.maxMarks, dueDate: x.assignment!.dueDate.toISOString() },
+      assignment: { id: s(x.assignment!._id), title: x.assignment!.title, maxMarks: x.assignment!.maxMarks },
       courseTitle: x.course?.title ?? "",
       attempt: x.attempt ?? 1,
       fileName: x.fileName ?? "",

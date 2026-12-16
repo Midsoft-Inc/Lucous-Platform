@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  Award,
   BarChart3,
   BookOpen,
   CalendarDays,
@@ -12,6 +13,7 @@ import {
   ClipboardList,
   CreditCard,
   FileQuestion,
+  Gamepad2,
   GraduationCap,
   Inbox,
   KeyRound,
@@ -65,9 +67,11 @@ export const NAV: Record<SessionUser["role"], NavItem[]> = {
   STUDENT: [
     { href: "/lms/student", label: "Home", icon: LayoutDashboard },
     { href: "/lms/student/courses", label: "My courses", icon: BookOpen },
+    { href: "/lms/student/play", label: "Play Zone", icon: Gamepad2 },
     { href: "/lms/student/assignments", label: "Assignments", icon: ClipboardList },
     { href: "/lms/student/tests", label: "Tests", icon: FileQuestion },
     { href: "/lms/student/performance", label: "Progress", icon: BarChart3 },
+    { href: "/lms/student/certificates", label: "Certificates", icon: Award },
   ],
   PARENT: [{ href: "/lms/parent", label: "My Children", icon: Users }],
 };

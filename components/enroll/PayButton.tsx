@@ -81,7 +81,7 @@ export function PayButton({ courseId, amountPaise, buyer, verificationToken, acc
       order_id: order.orderId,
       name: "Lucous",
       description: order.courseTitle,
-      image: `${window.location.origin}/logo.png`,
+      image: `${window.location.origin}/brand/lucous-square.png`,
       prefill: order.prefill,
       notes: { courseId },
       theme: { color: "#0F7F4A" },

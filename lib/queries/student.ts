@@ -165,11 +165,11 @@ export type AssignmentView = {
   courseId: string;
   courseTitle: string;
   lessonId: string | null;
-  dueDate: string;
+  /** When the teacher added it (assignments have no deadline). */
+  assignedAt: string;
   maxMarks: number;
   hasPdf: boolean;
   status: "pending" | "submitted" | "graded";
-  overdue: boolean;
   latest: SubmissionView | null;
   history: SubmissionView[];
 };
@@ -192,7 +192,7 @@ function toSubmissionView(x: {
     fileName: x.fileName ?? "",
     mimeType: x.mimeType,
     submittedAt: (x.submittedAt ?? new Date()).toISOString(),
-    isLate: Boolean(x.isLate),
+    isLate: false,
     status: (x.status as SubmissionView["status"]) ?? "SUBMITTED",
     marks: x.marks ?? null,
     feedback: x.feedback ?? "",
@@ -209,14 +209,13 @@ export async function getStudentAssignments(userId: Id, filter: { assignmentId?:
   if (filter.assignmentId) query._id = filter.assignmentId;
 
   const assignments = await Assignment.find(query)
-    .sort({ dueDate: 1 })
+    .sort({ createdAt: -1 })
     .populate<{ course: { _id: Types.ObjectId; title: string } }>("course", "title")
     .lean();
   const submissions = await Submission.find({ user: userId, assignment: { $in: assignments.map((a) => a._id) } })
     .sort({ attempt: -1 })
     .lean();
 
-  const now = Date.now();
   return assignments.map((a) => {
     const history = submissions.filter((x) => s(x.assignment) === s(a._id)).map(toSubmissionView);
     const latest = history[0] ?? null;
@@ -227,11 +226,10 @@ export async function getStudentAssignments(userId: Id, filter: { assignmentId?:
       courseId: s(a.course._id),
       courseTitle: a.course.title,
       lessonId: a.lesson ? s(a.lesson) : null,
-      dueDate: a.dueDate.toISOString(),
+      assignedAt: (a.createdAt ?? new Date()).toISOString(),
       maxMarks: a.maxMarks,
       hasPdf: Boolean(a.pdfStorageKey),
       status: !latest ? "pending" : latest.status === "GRADED" ? "graded" : "submitted",
-      overdue: !latest && a.dueDate.getTime() < now,
       latest,
       history,
     };

@@ -36,8 +36,8 @@ export function emailLayout({ preheader, heading, body, cta, footerNote }: Layou
   <tr><td align="center">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;">
       <tr><td style="padding:0 8px 24px 8px;">
-        <a href="${appUrl}" style="text-decoration:none;color:#1C1917;font-family:Poppins,'Segoe UI',Arial,sans-serif;font-weight:700;font-size:24px;letter-spacing:-0.5px;">
-          <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#C2410C,#F97316,#FDBA74);background-color:#EA580C;margin-right:8px;vertical-align:middle;"></span>Lucous
+        <a href="${appUrl}" style="text-decoration:none;">
+          <img src="${appUrl}/brand/lucous-logo.png" width="150" height="44" alt="Lucous" style="display:block;border:0;outline:none;width:150px;height:auto;" />
         </a>
       </td></tr>
       <tr><td style="background:#FFFFFF;border:1px solid #E7E5E4;border-radius:20px;overflow:hidden;">
@@ -153,12 +153,16 @@ type ReceiptInput = {
   name: string;
   courseTitle: string;
   amountPaise: number;
+  /** GST included in amountPaise (absent on older payments). */
+  gstPaise?: number | null;
   invoiceNumber: string;
   orderId: string;
   paymentId: string;
   method: string;
   paidAt: Date;
 };
+
+const fmtPaise = (p: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(p / 100);
 
 export function receiptEmail(r: ReceiptInput) {
   const amount = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(r.amountPaise / 100);
@@ -170,6 +174,12 @@ export function receiptEmail(r: ReceiptInput) {
       ${detailRows([
         ["Invoice", r.invoiceNumber],
         ["Course", r.courseTitle],
+        ...(r.gstPaise
+          ? ([
+              ["Course price", fmtPaise(r.amountPaise - r.gstPaise)],
+              ["GST (18%)", fmtPaise(r.gstPaise)],
+            ] as [string, string][])
+          : []),
         ["Amount paid", amount],
         ["Payment method", r.method || "—"],
         ["Date", date],

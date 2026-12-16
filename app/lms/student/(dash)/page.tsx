@@ -10,7 +10,6 @@ import { Progress } from "@/components/ui/progress";
 import { requirePageUser } from "@/lib/auth/session";
 import { levelFromXp } from "@/lib/levels";
 import { getStudentAssignments, getStudentCourses } from "@/lib/queries/student";
-import { cn, formatDate } from "@/lib/utils";
 import { User } from "@/models";
 
 export const metadata: Metadata = { title: "Home" };
@@ -28,7 +27,7 @@ export default async function StudentHome() {
   const streak = profile?.streak?.current ?? 0;
   const resume = courses.find((c) => !c.completed && c.lastAccessedAt) ?? courses.find((c) => !c.completed) ?? courses[0];
   const pending = assignments.filter((a) => a.status === "pending");
-  const dueSoon = [...pending].sort((a, b) => (a.dueDate ?? "9").localeCompare(b.dueDate ?? "9")).slice(0, 5);
+  const dueSoon = pending.slice(0, 5);
   const others = courses.filter((c) => c.courseId !== resume?.courseId).slice(0, 5);
 
   return (
@@ -141,15 +140,14 @@ export default async function StudentHome() {
                     <li key={a.id}>
                       <Link href={`/lms/student/assignments?open=${a.id}`} className="group flex items-center gap-3 py-2.5">
                         <span
-                          className={cn("flex size-9 shrink-0 items-center justify-center rounded-lg", a.overdue ? "bg-danger-soft text-danger" : "bg-primary-soft text-primary")}
+                          className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary"
                         >
                           <CalendarClock className="size-4" aria-hidden />
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-semibold group-hover:text-primary">{a.title}</span>
-                          <span className={cn("block truncate text-xs", a.overdue ? "font-medium text-danger" : "text-muted")}>
-                            {a.dueDate ? `${a.overdue ? "Overdue" : "Due"} ${formatDate(a.dueDate, { day: "numeric", month: "short" })} · ` : ""}
-                            {a.courseTitle}
+                          <span className="block truncate text-xs text-muted">
+                            {a.courseTitle} · submit any time
                           </span>
                         </span>
                       </Link>

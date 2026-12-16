@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { NavigationProgress } from "@/components/ui/navigation-progress";
 import type { Metadata, Viewport } from "next";
 // Fonts are bundled from npm (Fontsource) rather than fetched from Google at build
 // time, so builds never depend on Google Fonts. Families are wired to the
@@ -31,7 +33,9 @@ export const metadata: Metadata = {
     title: "Lucous — Learning that feels like play",
     description: "Expert-led courses, interactive games and visible progress.",
     locale: "en_IN",
+    images: [{ url: "/brand/og.png", width: 1200, height: 630, alt: "Lucous" }],
   },
+  twitter: { card: "summary_large_image", images: ["/brand/og.png"] },
 };
 
 export const viewport: Viewport = {
@@ -51,6 +55,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
+        <Suspense fallback={null}>
+          <NavigationProgress />
+        </Suspense>
         <Providers>{children}</Providers>
       </body>
     </html>

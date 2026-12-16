@@ -20,3 +20,6 @@ export * from "./QuizAttempt";
 export * from "./Note";
 export * from "./Inquiry";
 export * from "./StudentQuestion";
+export * from "./PlayState";
+export * from "./Creation";
+export * from "./Certificate";

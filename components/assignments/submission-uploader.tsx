@@ -49,7 +49,7 @@ export function SubmissionUploader({ assignmentId, resubmit, onUploaded }: Props
         body,
       });
       toast.success("Submission uploaded", {
-        description: data.assignment.latest?.isLate ? "Submitted after the due date — marked late." : "Your teacher will review it soon.",
+        description: "Your teacher will review it soon.",
       });
       celebrateBadges(data.badges);
       setFile(null);

@@ -32,5 +32,6 @@ export const POST = route<{ attemptId: string }>(async (req, { params }) => {
     passed: result.attempt.passed,
     xpGained: result.xpGained,
     badges: result.badges,
+    certificateNumber: result.certificateNumber,
   });
 });

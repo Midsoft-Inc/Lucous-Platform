@@ -51,7 +51,7 @@ export const POST = route<{ assignmentId: string }>(async (req, { params }) => {
     mimeType: file.mime,
     note,
     submittedAt,
-    isLate: submittedAt > assignment.dueDate,
+    isLate: false, // no deadlines
   });
   submission.fileUrl = `/api/files/submissions/${String(submission._id)}`;
   await submission.save();

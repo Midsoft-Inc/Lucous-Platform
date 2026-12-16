@@ -54,7 +54,6 @@ export function GradingBoard({ rows, canDelete = false }: { rows: GradingRow[]; 
               )}
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              {r.isLate && <Badge variant="danger">Late</Badge>}
               {r.status === "GRADED" ? (
                 <Badge variant="success">
                   {r.marks} / {r.assignment.maxMarks}
@@ -119,8 +118,7 @@ function GradeDialog({ row, onClose }: { row: GradingRow; onClose: () => void })
           <DialogHeader>
             <DialogTitle>Grade submission</DialogTitle>
             <DialogDescription>
-              {row.student.name} · {row.assignment.title} · due {when(row.assignment.dueDate)}
-              {row.isLate ? " · submitted late" : ""}
+              {row.student.name} · {row.assignment.title}
             </DialogDescription>
           </DialogHeader>
           <Button asChild variant="secondary" size="sm" className="self-start">

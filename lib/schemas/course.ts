@@ -25,6 +25,7 @@ export const CourseUpdateSchema = z
     discountPrice: z.number().int("Use whole rupees").min(0).max(1_000_000).nullable(),
     category: z.string().trim().min(2).max(60),
     level: z.enum(["BEGINNER", "INTERMEDIATE", "ADVANCED"]),
+    grade: z.number().int().min(1).max(12).nullable(),
     language: text(40),
     whatYoullLearn: list(20, 200),
     requirements: list(20, 200),
@@ -60,7 +61,7 @@ export const youtubeUrlSchema = z
 
 const assignmentFields = {
   instructions: text(10_000).default(""),
-  dueDate: z.coerce.date(),
+  dueDate: z.coerce.date().nullable().optional(),
   maxMarks: z.number().int().min(1).max(1000),
 };
 

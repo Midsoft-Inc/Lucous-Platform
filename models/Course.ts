@@ -15,6 +15,8 @@ const CourseSchema = new Schema(
     discountPrice: { type: Number, min: 0, default: null },
     category: { type: String, required: true, trim: true, index: true },
     level: { type: String, enum: COURSE_LEVELS, default: "BEGINNER" },
+    // School class (1–12) the course is for. Unlocks that class's Play Zone for enrolled students.
+    grade: { type: Number, min: 1, max: 12, default: null },
     language: { type: String, default: "English" },
     teacher: { type: Schema.Types.ObjectId, ref: "User", required: true, index: true },
     whatYoullLearn: { type: [String], default: [] },

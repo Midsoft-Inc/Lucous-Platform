@@ -1,5 +1,6 @@
 "use client";
 
+import { gstBreakdownPaise, GST_PERCENT } from "@/lib/pricing";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -7,7 +8,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check, MailCheck, Pencil } from "lucide-react";
 import { toast } from "@/lib/client/toast";
 import { api, ClientApiError } from "@/lib/client/api";
-import { cn } from "@/lib/utils";
+import { cn, formatPaise } from "@/lib/utils";
 import { emailSchema, indianPhoneSchema, otpCodeSchema, personNameSchema } from "@/lib/validators";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -29,6 +30,8 @@ type Props = {
 };
 
 export function EnrollStepper({ courseId, courseTitle, amountPaise, initial }: Props) {
+  // amountPaise is the course price before tax; the order is created for price + GST.
+  const tax = gstBreakdownPaise(amountPaise);
   const router = useRouter();
   const reduce = useReducedMotion();
   const [step, setStep] = useState<Step>(0);
@@ -341,9 +344,24 @@ export function EnrollStepper({ courseId, courseTitle, amountPaise, initial }: P
                   </div>
                 ))}
               </dl>
+              {/* GST appears only here, at the payment step. */}
+              <dl className="rounded-2xl border border-border bg-surface-2/60 p-4 text-sm">
+                <div className="flex justify-between py-1">
+                  <dt className="text-muted">Course price</dt>
+                  <dd className="tabular-nums">{formatPaise(tax.base)}</dd>
+                </div>
+                <div className="flex justify-between py-1">
+                  <dt className="text-muted">GST ({GST_PERCENT}%)</dt>
+                  <dd className="tabular-nums">{formatPaise(tax.gst)}</dd>
+                </div>
+                <div className="mt-1 flex justify-between border-t border-border pt-2 text-base font-bold">
+                  <dt>Total to pay</dt>
+                  <dd className="tabular-nums">{formatPaise(tax.total)}</dd>
+                </div>
+              </dl>
               <PayButton
                 courseId={courseId}
-                amountPaise={amountPaise}
+                amountPaise={tax.total}
                 buyer={details}
                 verificationToken={token.value}
                 acceptedTerms={accepted}

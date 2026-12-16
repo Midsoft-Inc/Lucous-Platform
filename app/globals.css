@@ -438,3 +438,47 @@
     @apply rounded-2xl border border-border bg-surface shadow-card transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-primary/25 hover:shadow-lift;
   }
 }
+
+/* ── Play Zone lab sliders ─────────────────────────────────────────── */
+.lab-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 3px solid rgb(var(--primary));
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.2);
+  cursor: grab;
+}
+.lab-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 3px solid rgb(var(--primary));
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.2);
+  cursor: grab;
+}
+
+/* Play Zone surfaces set their own text colour (often light on dark art); headings follow it. */
+.play-root :is(h1, h2, h3, h4) {
+  color: inherit;
+}
+
+/* ── Brand loader ──────────────────────────────────────────────────── */
+@keyframes brand-breathe {
+  0%, 100% { transform: scale(0.92); opacity: 0.85; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+@keyframes brand-slide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(220%); }
+}
+/* Top navigation progress bar */
+@keyframes nav-progress {
+  0% { transform: scaleX(0); }
+  20% { transform: scaleX(0.35); }
+  60% { transform: scaleX(0.7); }
+  100% { transform: scaleX(0.92); }
+}

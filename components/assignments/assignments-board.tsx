@@ -5,7 +5,6 @@ import { useSearchParams } from "next/navigation";
 import { CalendarClock, CheckCircle2, ChevronDown, ClipboardList, Hourglass } from "lucide-react";
 import type { AssignmentView } from "@/lib/queries/student";
 import { cn, formatDate } from "@/lib/utils";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/misc";
 import { AssignmentCard } from "./assignment-card";
@@ -45,7 +44,7 @@ export function AssignmentsBoard({ initial }: { initial: AssignmentView[] }) {
   const list = useMemo(() => {
     const rows = inCourse.filter((a) => a.status === tab);
     if (tab === "graded") rows.sort((x, y) => (y.latest?.gradedAt ?? "").localeCompare(x.latest?.gradedAt ?? ""));
-    else rows.sort((x, y) => x.dueDate.localeCompare(y.dueDate));
+    else rows.sort((x, y) => y.assignedAt.localeCompare(x.assignedAt));
     return rows;
   }, [inCourse, tab]);
 
@@ -116,7 +115,7 @@ export function AssignmentsBoard({ initial }: { initial: AssignmentView[] }) {
                   <span
                     className={cn(
                       "flex size-9 shrink-0 items-center justify-center rounded-lg",
-                      a.overdue && a.status === "pending" ? "bg-danger-soft text-danger" : "bg-primary-soft text-primary",
+                      "bg-primary-soft text-primary",
                     )}
                   >
                     <CalendarClock className="size-4" aria-hidden />
@@ -127,11 +126,9 @@ export function AssignmentsBoard({ initial }: { initial: AssignmentView[] }) {
                       {course === "all" && `${a.courseTitle} · `}
                       {a.status === "graded" && a.latest?.marks != null
                         ? `${a.latest.marks}/${a.maxMarks} marks`
-                        : `Due ${formatDate(a.dueDate, { day: "numeric", month: "short" })}`}
+                        : `Added ${formatDate(a.assignedAt, { day: "numeric", month: "short" })} · submit any time`}
                     </span>
                   </span>
-                  {a.status === "pending" && a.overdue && <Badge variant="danger">Overdue</Badge>}
-                  {a.latest?.isLate && a.status !== "pending" && <Badge variant="danger">Late</Badge>}
                   <ChevronDown className={cn("size-4 shrink-0 text-muted transition-transform", isOpen && "rotate-180")} aria-hidden />
                 </button>
                 {isOpen && (

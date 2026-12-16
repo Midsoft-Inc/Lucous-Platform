@@ -8,7 +8,7 @@ import { Container, EmptyState } from "@/components/ui/misc";
 import { getPublicCategories, searchPublicCourses } from "@/lib/queries/public";
 
 export const metadata: Metadata = {
-  title: "Courses",
+  title: "Gamified Courses",
   description: "Browse Lucous courses: bite-sized videos, interactive games and assignments with visible progress.",
 };
 

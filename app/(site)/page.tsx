@@ -42,6 +42,7 @@ import { getPublicCourses } from "@/lib/queries/public";
 import { HomeHero } from "@/components/site/home-hero";
 import { ParentMockup, Showcase, StudentMockup, TeacherMockup } from "@/components/site/showcase";
 import { AudienceCards, ClassroomMosaic } from "@/components/site/people-sections";
+import { PlayZoneSection } from "@/components/site/play-zone-section";
 import Image from "next/image";
 
 const PILLARS: { icon: LucideIcon; label: string }[] = [
@@ -103,13 +104,13 @@ export default async function HomePage() {
         <Container>
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end sm:gap-6">
             <SectionHeading
-              eyebrow="Our courses"
+              eyebrow="Gamified courses"
               title="Start learning today"
               description="Complete, chapter-by-chapter courses. Every chapter has a video, a simulation, a game, a quiz and a worksheet."
             />
             <Button asChild variant="secondary" className="w-fit">
               <Link href="/courses">
-                View all courses <ArrowRight />
+                View all gamified courses <ArrowRight />
               </Link>
             </Button>
           </div>
@@ -126,6 +127,9 @@ export default async function HomePage() {
           )}
         </Container>
       </section>
+
+      {/* ── Play Zone ────────────────────────────────────────────────── */}
+      <PlayZoneSection />
 
       <AudienceCards />
 

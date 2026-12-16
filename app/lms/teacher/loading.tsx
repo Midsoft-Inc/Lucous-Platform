@@ -1,5 +1,5 @@
-import { ContentSkeleton } from "@/components/dashboard/content-skeleton";
+import { BrandLoader } from "@/components/ui/brand-loader";
 
 export default function Loading() {
-  return <ContentSkeleton />;
+  return <BrandLoader label="Loading" />;
 }
