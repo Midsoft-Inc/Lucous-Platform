@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucous Brochure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#082A3D; --teal:#0A3843; --pine:#0E4A3E; --forest:#17592F;
+    --green:#1DB46A; --lime:#22C55E; --gold:#FACC15; --orange:#FB923C;
+    --brand:#047F6E; --ink:#0F2A33; --muted:#557079; --cream:#F7FBF8; --line:#E2EEE8;
+  }
+  @page{ size:A4; margin:0 }
+  *{ box-sizing:border-box; margin:0; padding:0 }
+  html,body{ background:#d9e2df }
+  body{ font-family:Poppins, "Segoe UI", system-ui, sans-serif; color:var(--ink); -webkit-print-color-adjust:exact; print-color-adjust:exact }
+  .page{ width:210mm; height:297mm; position:relative; overflow:hidden; margin:10mm auto; background:#fff; box-shadow:0 10px 40px rgba(8,42,61,.18) }
+  @media print{ html,body{background:#fff} .page{ margin:0; box-shadow:none; page-break-after:always } .page:last-child{page-break-after:auto} }
+
+  /* ---------- COVER ---------- */
+  .cover{ background:linear-gradient(100deg,var(--navy) 0%,var(--teal) 38%,var(--pine) 68%,var(--forest) 100%); color:#fff }
+  .cover .photo{ position:absolute; inset:0 0 auto 0; height:205mm;
+    background:url("../public/images/hero/girl-ponytail.webp") 62% 20%/cover no-repeat;
+    -webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%); mask-image:linear-gradient(to bottom,#000 62%,transparent 100%) }
+  .cover .shade{ position:absolute; inset:0; background:
+    linear-gradient(180deg,rgba(8,42,61,.55) 0%,rgba(8,42,61,0) 22%),
+    radial-gradient(120% 60% at 0% 100%,rgba(8,42,61,.9) 0%,rgba(8,42,61,0) 60%) }
+  .cover .top{ position:absolute; top:14mm; left:16mm; right:16mm; display:flex; justify-content:space-between; align-items:center }
+  .cover .top img{ height:11mm }
+  .pill{ font-size:8.5pt; font-weight:600; letter-spacing:.14em; text-transform:uppercase; padding:2mm 4mm; border:1px solid rgba(255,255,255,.45); border-radius:99px; backdrop-filter:blur(4px); background:rgba(8,42,61,.25) }
+  .bf{ position:absolute; filter:drop-shadow(0 0 6px rgba(250,204,21,.65)) }
+  .cover .copy{ position:absolute; left:16mm; right:16mm; bottom:16mm }
+  .eyebrow{ display:flex; align-items:center; gap:4mm; color:var(--lime); font-weight:600; font-size:9.5pt; letter-spacing:.14em; text-transform:uppercase }
+  .eyebrow::after{ content:""; height:1px; width:40mm; background:linear-gradient(90deg,var(--lime),transparent) }
+  .cover h1{ font-size:44pt; line-height:1.04; font-weight:700; letter-spacing:-.02em; margin-top:4mm }
+  .play{ color:var(--gold); position:relative; display:inline-block }
+  .play svg{ position:absolute; left:2%; bottom:-3.2mm; width:96%; height:5mm }
+  .cover .lead{ margin-top:8mm; max-width:150mm; font-size:12pt; line-height:1.6; color:rgba(255,255,255,.9) }
+  .feats{ display:flex; margin-top:9mm; padding-top:7mm; border-top:1px solid rgba(255,255,255,.2) }
+  .feats div{ display:flex; align-items:center; gap:2.6mm; font-size:9.5pt; line-height:1.25; padding:0 5mm; border-left:1px solid rgba(255,255,255,.28) }
+  .feats div:first-child{ padding-left:0; border-left:0 }
+  .feats svg{ width:9mm; height:9mm; flex:none }
+
+  /* ---------- SHARED ---------- */
+  .pad{ padding:16mm }
+  .kicker{ color:var(--green); font-weight:600; font-size:8.5pt; letter-spacing:.16em; text-transform:uppercase }
+  h2{ font-size:24pt; line-height:1.12; letter-spacing:-.02em; font-weight:700; color:var(--navy); margin-top:2mm }
+  h2 em{ font-style:normal; color:var(--green) }
+  .sub{ color:var(--muted); font-size:10pt; line-height:1.6; margin-top:3mm; max-width:150mm }
+  .foot{ position:absolute; left:16mm; right:16mm; bottom:9mm; display:flex; justify-content:space-between; font-size:7.5pt; color:var(--muted); letter-spacing:.04em }
+  .foot b{ color:var(--brand) }
+
+  /* ---------- PAGE 2 ---------- */
+  .p2 .blob{ position:absolute; right:-40mm; top:-40mm; width:120mm; height:120mm; border-radius:50%; background:radial-gradient(circle,rgba(34,197,94,.14),transparent 70%) }
+  .path{ display:grid; grid-template-columns:repeat(5,1fr); gap:3mm; margin-top:8mm; position:relative }
+  .path::before{ content:""; position:absolute; left:10%; right:10%; top:9mm; height:2px; background:repeating-linear-gradient(90deg,var(--green) 0 4px,transparent 4px 8px) }
+  .step{ text-align:center; position:relative }
+  .step .ic{ width:18mm; height:18mm; border-radius:50%; margin:0 auto; display:grid; place-items:center; color:#fff; box-shadow:0 6px 16px -6px rgba(8,42,61,.5); border:2.5px solid #fff }
+  .step .ic svg{ width:8mm; height:8mm }
+  .step b{ display:block; margin-top:3mm; font-size:9.5pt; color:var(--navy) }
+  .step span{ display:block; font-size:7.8pt; color:var(--muted); line-height:1.45; margin-top:1mm }
+
+  .showcase{ display:grid; grid-template-columns:1.25fr 1fr; gap:5mm; margin-top:8mm }
+  .shot{ border-radius:5mm; overflow:hidden; position:relative; background:#1a0d3d }
+  .shot img{ width:100%; height:100%; object-fit:cover; display:block }
+  .shot .tag{ position:absolute; left:4mm; bottom:4mm; background:rgba(255,255,255,.95); color:var(--navy); font-size:8pt; font-weight:600; padding:1.6mm 3.4mm; border-radius:99px; display:flex; gap:1.6mm; align-items:center }
+  .shot .tag i{ width:2mm; height:2mm; border-radius:50%; background:var(--orange) }
+  .gameside{ background:var(--cream); border:1px solid var(--line); border-radius:5mm; padding:6mm }
+  .gameside h3{ font-size:13pt; color:var(--navy); line-height:1.2 }
+  .gameside ul{ list-style:none; margin-top:4mm; display:grid; gap:2.8mm }
+  .gameside li{ display:flex; gap:2.5mm; align-items:flex-start; font-size:8.8pt; line-height:1.4; color:var(--ink) }
+  .gameside li svg{ width:4.6mm; height:4.6mm; flex:none; color:var(--green); margin-top:.2mm }
+
+  .dash{ display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; margin-top:8mm }
+  .card{ border-radius:5mm; padding:5.5mm; position:relative; overflow:hidden }
+  .card .role{ font-size:7.5pt; font-weight:700; letter-spacing:.14em; text-transform:uppercase }
+  .card h4{ font-size:12pt; line-height:1.2; margin-top:1.5mm }
+  .card ul{ list-style:none; margin-top:3.5mm; display:grid; gap:2mm; font-size:8.2pt; line-height:1.4 }
+  .card li{ padding-left:4mm; position:relative }
+  .card li::before{ content:""; position:absolute; left:0; top:1.6mm; width:1.6mm; height:1.6mm; border-radius:50% }
+  .c1{ background:var(--navy); color:#fff } .c1 .role{ color:var(--gold) } .c1 li::before{ background:var(--gold) } .c1 ul{ color:rgba(255,255,255,.85) }
+  .c2{ background:#E9F8EF; color:var(--navy) } .c2 .role{ color:var(--green) } .c2 li::before{ background:var(--green) } .c2 ul{ color:#2d4a52 }
+  .c3{ background:#FFF4E8; color:var(--navy) } .c3 .role{ color:#EA7A1F } .c3 li::before{ background:var(--orange) } .c3 ul{ color:#4d3a2a }
+
+  .parentband{ display:grid; grid-template-columns:1fr 1.1fr; gap:0; margin-top:7mm; border-radius:5mm; overflow:hidden; height:46mm }
+  .parentband .img{ background:url("../public/images/people/mother-daughter-laptop.webp") 45% 40%/cover }
+  .parentband .txt{ background:linear-gradient(120deg,var(--pine),var(--forest)); color:#fff; padding:7mm; display:flex; flex-direction:column; justify-content:center }
+  .parentband .txt q{ font-size:13pt; font-weight:600; line-height:1.35; quotes:none }
+  .parentband .txt p{ font-size:8.6pt; margin-top:3mm; color:rgba(255,255,255,.82); line-height:1.5 }
+
+  /* ---------- PAGE 3 ---------- */
+  .p3{ background:#fff }
+  .faq{ display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; margin-top:9mm }
+  .faq div{ background:var(--cream); border-radius:4mm; padding:5mm; border-left:3px solid var(--green) }
+  .faq b{ display:block; font-size:9.2pt; color:var(--navy); line-height:1.35 }
+  .faq span{ display:block; margin-top:1.8mm; font-size:8pt; color:var(--muted); line-height:1.5 }
+  .how{ display:grid; grid-template-columns:repeat(4,1fr); gap:4mm; margin-top:8mm }
+  .how div{ border:1px solid var(--line); border-radius:4mm; padding:5mm; background:#fff }
+  .how .n{ font-size:20pt; font-weight:800; color:transparent; -webkit-text-stroke:1.2px var(--green); line-height:1 }
+  .how b{ display:block; margin-top:3mm; font-size:10pt; color:var(--navy) }
+  .how span{ display:block; margin-top:1.5mm; font-size:8pt; line-height:1.5; color:var(--muted) }
+
+  .trust{ display:grid; grid-template-columns:repeat(4,1fr); gap:4mm; margin-top:7mm }
+  .trust div{ display:flex; gap:2.5mm; align-items:center; font-size:8.4pt; font-weight:500; color:var(--navy) }
+  .trust svg{ width:7mm; height:7mm; flex:none; padding:1.4mm; border-radius:50%; background:#E9F8EF; color:var(--green) }
+
+  .final{ position:absolute; left:16mm; right:16mm; bottom:20mm; height:118mm; border-radius:7mm; overflow:hidden;
+    background:linear-gradient(110deg,var(--navy) 0%,var(--teal) 40%,var(--pine) 72%,var(--forest) 100%); color:#fff; display:grid; grid-template-columns:1fr 70mm; align-items:center; padding:12mm }
+  .final .glow{ position:absolute; right:-20mm; bottom:-30mm; width:110mm; height:110mm; border-radius:50%; background:radial-gradient(circle,rgba(250,204,21,.22),transparent 65%) }
+  .final .hindi{ font-family:"Tiro Devanagari Hindi", serif; font-size:18pt; white-space:nowrap; line-height:1.35 }
+  .final .hindi .o{ color:var(--orange) } .final .hindi .g{ color:#4ADE80 }
+  .final h3{ font-size:22pt; line-height:1.15; letter-spacing:-.01em; margin-top:5mm }
+  .final .lede{ font-size:9.5pt; line-height:1.6; color:rgba(255,255,255,.85); margin-top:3mm; max-width:85mm }
+  .final .contact{ margin-top:7mm; display:grid; gap:2mm; font-size:9.5pt }
+  .final .contact div{ display:flex; gap:2.5mm; align-items:center }
+  .final .contact svg{ width:4.5mm; height:4.5mm; color:var(--gold) }
+  .final .logo{ height:9mm; margin-top:8mm; opacity:.95 }
+  .qrcard{ position:relative; z-index:1; background:#fff; border-radius:6mm; padding:6mm; text-align:center; color:var(--navy); box-shadow:0 20px 40px -14px rgba(0,0,0,.55) }
+  .qrcard .qrbox{ position:relative; width:52mm; height:52mm; margin:0 auto }
+  .qrcard .qrbox svg{ width:100%; height:100% }
+  .qrcard .mark{ position:absolute; left:50%; top:50%; width:13mm; height:13mm; transform:translate(-50%,-50%); background:#fff; border-radius:2.5mm; display:grid; place-items:center; padding:1.6mm }
+  .qrcard .mark img{ width:100%; height:100%; object-fit:contain }
+  .qrcard .scan{ margin-top:4mm; margin-bottom:0; font-size:7.5pt; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--green) }
+  .qrcard .url{ font-size:15pt; font-weight:700; letter-spacing:-.01em; margin-top:.5mm }
+</style>
+</head>
+<body>
+
+<!-- Reusable golden butterfly -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="gw" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF3B0"/><stop offset=".45" stop-color="#FACC15"/><stop offset="1" stop-color="#E59E0B"/>
+    </linearGradient>
+    <symbol id="butterfly" viewBox="0 0 100 80">
+      <path d="M48 38 C36 6 6 2 4 18 C2 32 22 40 46 42Z" fill="url(#gw)"/>
+      <path d="M52 38 C64 6 94 2 96 18 C98 32 78 40 54 42Z" fill="url(#gw)"/>
+      <path d="M46 44 C26 46 14 60 22 72 C30 80 44 64 48 48Z" fill="url(#gw)" opacity=".92"/>
+      <path d="M54 44 C74 46 86 60 78 72 C70 80 56 64 52 48Z" fill="url(#gw)" opacity=".92"/>
+      <path d="M12 16 C20 14 30 20 40 32 M88 16 C80 14 70 20 60 32" stroke="#B45309" stroke-width="1.2" fill="none" opacity=".5"/>
+      <ellipse cx="50" cy="44" rx="2.6" ry="16" fill="#7C4A03"/>
+      <path d="M49 29 C46 20 42 14 38 12 M51 29 C54 20 58 14 62 12" stroke="#7C4A03" stroke-width="1.3" fill="none"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ================= PAGE 1 · COVER ================= -->
+<section class="page cover">
+  <div class="photo"></div>
+  <div class="shade"></div>
+
+  <svg class="bf" style="left:30mm; top:44mm; width:24mm; transform:rotate(-14deg)"><use href="#butterfly"/></svg>
+  <svg class="bf" style="left:22mm; top:78mm; width:15mm; transform:rotate(10deg)"><use href="#butterfly"/></svg>
+  <svg class="bf" style="left:66mm; top:32mm; width:11mm; transform:rotate(-24deg)"><use href="#butterfly"/></svg>
+
+  <div class="top">
+    <img src="../public/brand/lucous-logo-white.png" alt="Lucous">
+    <span class="pill">Gamified courses · Class by class</span>
+  </div>
+
+  <div class="copy">
+    <p class="eyebrow">Learning by Playing</p>
+    <h1>Learning that<br>feels like <span class="play">play<svg viewBox="0 0 240 26" preserveAspectRatio="none"><path d="M4 20 C70 4 160 2 236 12" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/></svg></span></h1>
+    <p class="lead">Videos, simulations, games, quizzes and worksheets in one guided path. Children understand first, practise by playing, and parents see every step of progress.</p>
+    <div class="feats">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>Instant<br>access</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#FACC15" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M8 17v-3"/><path d="M13 17V9"/><path d="M18 17V5"/></svg>Performance<br>Dashboard</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg>Parent<br>Dashboard</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#FACC15" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg>Ask Teacher<br>feature</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 2 · INSIDE ================= -->
+<section class="page p2">
+  <div class="blob"></div>
+  <div class="pad">
+    <p class="kicker">How a Lucous chapter works</p>
+    <h2>Every chapter, <em>five ways</em> to learn it</h2>
+    <p class="sub">Complete, chapter-by-chapter courses built class by class. Children move through one guided path, so they always know what to do next.</p>
+
+    <div class="path">
+      <div class="step"><div class="ic" style="background:#0E4A3E"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg></div><b>Watch</b><span>Bite-sized video lessons</span></div>
+      <div class="step"><div class="ic" style="background:#1DB46A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V2"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg></div><b>Explore</b><span>Hands-on simulations</span></div>
+      <div class="step"><div class="ic" style="background:#FB923C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg></div><b>Play</b><span>Educational games</span></div>
+      <div class="step"><div class="ic" style="background:#E5A50A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg></div><b>Check</b><span>Quizzes graded instantly</span></div>
+      <div class="step"><div class="ic" style="background:#082A3D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></div><b>Practise</b><span>Worksheets with feedback</span></div>
+    </div>
+
+    <div class="showcase">
+      <div class="shot"><img src="../public/images/play/ui-racer.webp" alt="Maths racing game"><span class="tag"><i></i>Multiplication racer game</span></div>
+      <div class="gameside">
+        <p class="kicker">Games &amp; simulations</p>
+        <h3>Practice children actually ask for</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Quick rounds with instant feedback</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Read-aloud instructions for young learners</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Stars, XP, streaks and badges</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Every score feeds the progress report</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dash">
+      <div class="card c1"><p class="role">For students</p><h4>Your whole learning life, in one place</h4>
+        <ul><li>XP, levels and badges</li><li>Daily streaks and deadlines</li><li>Course map with notes</li><li>Weak-topic radar</li></ul></div>
+      <div class="card c2"><p class="role">For teachers</p><h4>Teach more. Grade less.</h4>
+        <ul><li>Instant quiz grading</li><li>Class weak-topic view</li><li>Ready-made activities</li><li>Worksheet grading queue</li></ul></div>
+      <div class="card c3"><p class="role">For parents</p><h4>Know exactly how they're doing</h4>
+        <ul><li>Progress at a glance</li><li>What to revise together</li><li>Marks and teacher feedback</li><li>Shared class calendar</li></ul></div>
+    </div>
+
+    <div class="parentband">
+      <div class="img"></div>
+      <div class="txt">
+        <q>Real progress, not just attendance. Know when to cheer and when to help.</q>
+        <p>Parents get their own login, linked securely with the child's Learner ID: scores, weak topics, assignments and teacher comments.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span><b>Lucous</b> · Learning by Playing</span><span>02</span></div>
+</section>
+
+<!-- ================= PAGE 3 · BACK + QR ================= -->
+<section class="page p3">
+  <div class="pad">
+    <p class="kicker">Getting started</p>
+    <h2>Start learning in <em>four easy steps</em></h2>
+    <div class="how">
+      <div><p class="n">01</p><b>Pick a course</b><span>Browse courses by class, subject and level.</span></div>
+      <div><p class="n">02</p><b>Verify &amp; pay</b><span>Confirm your email with a one-time code and pay securely with Razorpay.</span></div>
+      <div><p class="n">03</p><b>Instant access</b><span>Your learner account is created and login details are emailed.</span></div>
+      <div><p class="n">04</p><b>Watch progress grow</b><span>Learners play and learn while parents follow along.</span></div>
+    </div>
+    <div class="trust">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>Nothing to install, any browser</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Safe and ad-free</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>UPI, cards &amp; net banking</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>Your data is never sold</div>
+    </div>
+    <div class="faq">
+      <div><b>Which age groups are courses for?</b><span>Courses are built class by class. Class 1 Maths is designed for 5 to 7 year olds, with instructions read aloud.</span></div>
+      <div><b>How do parents follow progress?</b><span>Parents get their own login to see scores, weak topics, assignments, teacher feedback and the calendar.</span></div>
+      <div><b>Can we try before buying?</b><span>Yes. Every course has free preview lessons, and access starts the moment you enrol.</span></div>
+    </div>
+  </div>
+
+  <div class="final">
+    <div class="glow"></div>
+    <svg class="bf" style="right:12mm; top:5mm; width:13mm; transform:rotate(16deg)"><use href="#butterfly"/></svg>
+    <div style="position:relative; z-index:1">
+      <p class="hindi">खेलेगा इंडिया, <span class="o">तो सीखेगा</span> <span class="g">इंडिया</span></p>
+      <h3>Find the right course<br>for your child today.</h3>
+      <p class="lede">Try the free preview lessons, explore the games and see the parent dashboard for yourself.</p>
+      <div class="contact">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>www.lucous.in</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>hello@lucous.in</div>
+      </div>
+      <img class="logo" src="../public/brand/lucous-logo-white.png" alt="Lucous">
+    </div>
+    <div class="qrcard">
+      <div class="qrbox">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><path stroke="#082A3D" d="M0 0.5h7m1 0h2m3 0h5m1 0h2m1 0h7M0 1.5h1m5 0h1m2 0h3m1 0h3m1 0h2m1 0h1m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h1m1 0h2m10 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h5m2 0h1m1 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m3 0h4m1 0h3m2 0h1m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h7m1 0h3m1 0h1M5 8.5h2m3 0h1m1 0h4m6 0h1m1 0h1m1 0h1m1 0h1M1 9.5h2m1 0h1m2 0h1m1 0h2m3 0h3m1 0h1m3 0h2m2 0h2M1 10.5h1m1 0h1m1 0h8m1 0h2m3 0h1m1 0h2m2 0h2M2 11.5h3m2 0h2m1 0h1m1 0h1m1 0h1m2 0h4m1 0h2M1 12.5h2m3 0h1m3 0h2m4 0h1m4 0h2m2 0h1m1 0h1M5 13.5h1m1 0h2m2 0h2m4 0h4m1 0h1m1 0h2m1 0h2M0 14.5h2m1 0h2m1 0h5m1 0h1m1 0h3m4 0h1m1 0h1M0 15.5h1m3 0h1m3 0h1m1 0h2m2 0h1m1 0h1m1 0h1m2 0h2m1 0h5M1 16.5h1m2 0h4m1 0h1m2 0h3m1 0h2m1 0h3m2 0h3M0 17.5h1m7 0h2m1 0h1m3 0h3m3 0h1m2 0h3m1 0h1M0 18.5h2m1 0h2m1 0h1m2 0h1m1 0h2m2 0h1m2 0h2m3 0h1m1 0h1m2 0h1M0 19.5h1m1 0h1m1 0h1m2 0h7m1 0h2m4 0h3m1 0h1m1 0h1M0 20.5h1m2 0h1m2 0h2m1 0h1m2 0h1m2 0h1m1 0h1m2 0h5m1 0h2M8 21.5h1m3 0h1m1 0h1m3 0h1m1 0h1m3 0h4M0 22.5h7m3 0h1m2 0h1m3 0h4m1 0h1m1 0h1M0 23.5h1m5 0h1m1 0h2m1 0h1m4 0h2m1 0h2m3 0h2m1 0h2M0 24.5h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h3m2 0h6M0 25.5h1m1 0h3m1 0h1m2 0h1m1 0h4m1 0h1m2 0h2m2 0h1m2 0h2M0 26.5h1m1 0h3m1 0h1m2 0h1m1 0h2m6 0h7m1 0h1M0 27.5h1m5 0h1m2 0h1m2 0h1m2 0h1m4 0h2m2 0h3m1 0h1M0 28.5h7m2 0h3m3 0h2m1 0h5m1 0h1m1 0h1"/></svg>
+
+        <div class="mark"><img src="../public/brand/lucous-mark.png" alt=""></div>
+      </div>
+      <p class="scan">Scan to visit</p>
+      <p class="url">lucous.in</p>
+    </div>
+  </div>
+  <div class="foot"><span><b>Lucous</b> · Learning by Playing</span><span>www.lucous.in</span></div>
+</section>
+
+</body>
+</html>

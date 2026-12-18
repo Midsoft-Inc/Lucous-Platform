@@ -18,7 +18,7 @@ export const questionInputSchema = z
     tolerance: z.number().min(0).default(0),
     marks: z.number().min(0).max(100).default(1),
     explanation: z.string().trim().max(5000).default(""),
-    topics: z.array(z.string().trim().min(1).max(40)).max(10).default([]),
+    topics: z.array(z.string().trim().min(1).max(100, "Each topic tag can be up to 100 characters")).max(10).default([]),
   })
   .superRefine((q, ctx) => {
     const issue = (message: string) => ctx.addIssue({ code: z.ZodIssueCode.custom, message, path: ["text"] });

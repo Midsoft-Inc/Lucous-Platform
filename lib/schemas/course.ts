@@ -6,7 +6,7 @@ const text = (max: number) => z.string().trim().max(max);
 const list = (maxItems: number, maxLen: number) => z.array(z.string().trim().min(1).max(maxLen)).max(maxItems);
 
 export const topicsSchema = z
-  .array(z.string().trim().min(1).max(40))
+  .array(z.string().trim().min(1).max(100, "Each topic tag can be up to 100 characters"))
   .max(10, "Use at most 10 topics")
   .transform((ts) => [...new Set(ts.map((t) => t.replace(/\s+/g, " ")))]);
 
