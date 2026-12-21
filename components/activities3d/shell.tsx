@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Star, X, type LucideIcon } from "lucide-react";
 import { ACTIVITY_GAME_ROUNDS, type ActivityMeta } from "@/lib/activities";
-import { burst, GameIcon, Intro, PRAISE, pick, ResultScreen, SpeakButton, Stage, type ActivityProps } from "@/components/activities/kit";
+import { burst, GameIcon, HowToPlay, Intro, PRAISE, pick, ResultScreen, SpeakButton, Stage, type ActivityProps } from "@/components/activities/kit";
 import { cn } from "@/lib/utils";
 import { shuffled, type Round, type RoundSource } from "@/lib/activities3d/types";
 
@@ -103,9 +103,12 @@ export function Game3DShell({
                 />
               ))}
             </div>
-            <div className="flex shrink-0 items-center gap-1.5 rounded-full bg-white/85 px-3 py-1.5 text-sm font-bold shadow-sm" aria-label={`Score ${score}`}>
-              <Star className="size-4 fill-[#F59E0B] text-[#F59E0B]" aria-hidden /> {score}
-              <span className="font-medium text-[#78716C] sm:hidden">· {Math.min(round + 1, rounds)}/{rounds}</span>
+            <div className="flex shrink-0 items-center gap-2">
+              <HowToPlay meta={meta} />
+              <div className="flex shrink-0 items-center gap-1.5 rounded-full bg-white/85 px-3 py-1.5 text-sm font-bold shadow-sm" aria-label={`Score ${score}`}>
+                <Star className="size-4 fill-[#F59E0B] text-[#F59E0B]" aria-hidden /> {score}
+                <span className="font-medium text-[#78716C] sm:hidden">· {Math.min(round + 1, rounds)}/{rounds}</span>
+              </div>
             </div>
           </div>
           <div className="relative">

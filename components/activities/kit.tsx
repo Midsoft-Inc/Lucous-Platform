@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import confetti from "canvas-confetti";
-import { Check, CheckCircle2, Circle, Play, RotateCcw, Star, Volume2, X, type LucideIcon } from "lucide-react";
+import { Check, CheckCircle2, Circle, HelpCircle, Play, RotateCcw, Star, Volume2, X, type LucideIcon } from "lucide-react";
 import type { ActivityMeta } from "@/lib/activities";
 import { ACTIVITY_GAME_ROUNDS } from "@/lib/activities";
 import { cn } from "@/lib/utils";
@@ -243,8 +243,11 @@ export function GameShell({
             <div className="flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 text-sm font-bold shadow-sm">
               <GameIcon icon={icon} /> {meta.title}
             </div>
-            <div className="flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5 text-sm font-bold shadow-sm" aria-label={`Score ${score}`}>
-              <Star className="size-4 fill-[#F59E0B] text-[#F59E0B]" aria-hidden /> {score}
+            <div className="flex items-center gap-2">
+              <HowToPlay meta={meta} />
+              <div className="flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1.5 text-sm font-bold shadow-sm" aria-label={`Score ${score}`}>
+                <Star className="size-4 fill-[#F59E0B] text-[#F59E0B]" aria-hidden /> {score}
+              </div>
             </div>
           </div>
           <div className="flex justify-center gap-1.5 px-4 pt-3" aria-label={`Round ${round + 1} of ${rounds}`}>
@@ -469,4 +472,56 @@ export function ThingTile({ thing, size = "md", className }: { thing: Thing; siz
 export function ThingIcon({ thing, className }: { thing: Thing; className?: string }) {
   const Icon = thing.icon;
   return <Icon className={cn("size-9", className)} style={{ color: thing.color }} strokeWidth={2.2} role="img" aria-label={thing.name} />;
+}
+
+/** "How to play" button for the game header: opens the steps over the game at any time. */
+export function HowToPlay({ meta }: { meta: ActivityMeta }) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+  return (
+    <div className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className="flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-1.5 text-sm font-bold text-[#C2410C] shadow-sm transition hover:bg-white"
+      >
+        <HelpCircle className="size-4" aria-hidden /> <span className="hidden sm:inline">How to play</span>
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: -6, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.97 }}
+            transition={{ duration: 0.15 }}
+            role="dialog"
+            aria-label="How to play"
+            className="absolute right-0 top-full z-30 mt-2 w-[min(340px,86vw)] rounded-2xl bg-white p-4 text-left shadow-xl ring-1 ring-[#FED7AA]"
+          >
+            <div className="mb-2 flex items-center justify-between">
+              <p className="text-sm font-bold text-[#1C1917]">How to play</p>
+              <SpeakButton text={`${meta.title}. ${meta.instructions.join(" ")}`} />
+            </div>
+            <ol className="flex flex-col gap-2">
+              {meta.instructions.map((step, i) => (
+                <li key={step} className="flex gap-2.5 text-[13px] leading-relaxed text-[#44403C]">
+                  <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#FFEDD5] text-[11px] font-bold text-[#C2410C]">{i + 1}</span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+            <button type="button" onClick={() => setOpen(false)} className="mt-3 w-full rounded-xl bg-[#EA580C] py-2 text-sm font-bold text-white hover:bg-[#C2410C]">
+              Got it
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
 }
