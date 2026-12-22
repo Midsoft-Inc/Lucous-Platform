@@ -146,7 +146,7 @@ function PositionLab({ mark }: { mark: (id: string) => void }) {
   };
   return (
     <>
-      <Scene camera={{ position: [0.3, 4.3, 7.6], fov: 46 }} target={[0.3, 0.6, 0]} bg="#F0FDF4">
+      <Scene camera={{ position: [0.2, 3.4, 5.8], fov: 46 }} target={[0.2, 0.5, 0]} bg="#F0FDF4" fit={1.45}>
         <Park dog={spot.pos} onSpot={go} glow={at} />
       </Scene>
       <InfoBar className="flex-col items-stretch">
@@ -191,7 +191,7 @@ function PositionPlay({ api }: { api: GameApi }) {
   };
   const pos = at ? SPOTS.find((s) => s.id === at)!.pos : start;
   return (
-    <Scene camera={{ position: [0.6, 4.3, 7.8], fov: 46 }} target={[0.6, 0.6, 0]} bg="#F0FDF4" overlay={<PromptCard text={`Put the puppy ${target.phrase}`} />}>
+    <Scene camera={{ position: [0.2, 3.4, 5.8], fov: 46 }} target={[0.2, 0.5, 0]} bg="#F0FDF4" fit={1.45} overlay={<PromptCard text={`Put the puppy ${target.phrase}`} />}>
       <Park dog={pos} onSpot={go} />
       <Burst trigger={boom} position={[pos[0], pos[1] + 1.2, pos[2]]} />
     </Scene>
