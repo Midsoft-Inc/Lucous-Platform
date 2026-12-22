@@ -288,7 +288,7 @@ function FoodPalette({ foods, items, toggle, disabled }: { foods: FoodKey[]; ite
   );
 }
 
-function PlateScene({ items, setItems, overlay }: { items: FoodKey[]; setItems: (f: (i: FoodKey[]) => FoodKey[]) => void; overlay?: ReactNode }) {
+function PlateScene({ items, setItems, overlay, boom = 0 }: { items: FoodKey[]; setItems: (f: (i: FoodKey[]) => FoodKey[]) => void; overlay?: ReactNode; boom?: number }) {
   return (
     <Scene camera={{ position: [0, 4.6, 4.2], fov: 45 }} target={[0, 0.7, 0]} bg="#FFF7ED" overlay={overlay}>
       <mesh position={[0, 0.4, 0]} receiveShadow castShadow>
@@ -297,6 +297,7 @@ function PlateScene({ items, setItems, overlay }: { items: FoodKey[]; setItems: 
       </mesh>
       <Thali items={items} onRemove={(i) => setItems((list) => list.filter((_, k) => k !== i))} />
       <Floor color="#FDE68A" />
+      <Burst trigger={boom} />
     </Scene>
   );
 }
@@ -366,7 +367,7 @@ function PlatePlay({ api, rounds }: { api: GameApi; rounds: { prompt: string; ch
   };
   return (
     <>
-      <PlateScene items={items} setItems={setItems} overlay={<PromptCard text={r.prompt} />} />
+      <PlateScene items={items} setItems={setItems} overlay={<PromptCard text={r.prompt} />} boom={boom} />
       <Controls>
         <FoodPalette foods={foods} items={items} toggle={toggle} disabled={api.locked} />
         <NutrientBars items={items} />
@@ -376,7 +377,6 @@ function PlatePlay({ api, rounds }: { api: GameApi; rounds: { prompt: string; ch
           </CheckButton>
         </div>
       </Controls>
-      <Burst trigger={boom} />
     </>
   );
 }

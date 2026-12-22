@@ -142,8 +142,8 @@ export function Game3DShell({
 /** Question card floating over the top of a 3D scene. */
 export function PromptCard({ text, className }: { text: string; className?: string }) {
   return (
-    <div className={cn("pointer-events-auto absolute inset-x-3 top-3 z-10 mx-auto flex max-w-xl items-center justify-center gap-2 rounded-2xl bg-white/95 px-4 py-2.5 shadow-lg ring-1 ring-[#FED7AA] backdrop-blur", className)}>
-      <p className="text-center text-base font-bold leading-snug text-[#1C1917] sm:text-xl">{text}</p>
+    <div className={cn("pointer-events-auto relative z-10 order-1 mx-auto mb-2 flex w-full max-w-xl items-center justify-center gap-2 rounded-2xl bg-white/95 px-4 py-2.5 shadow-sm ring-1 ring-[#FED7AA] backdrop-blur sm:absolute sm:inset-x-3 sm:top-3 sm:mb-0 sm:w-auto sm:shadow-lg", className)}>
+      <p className="text-center text-[15px] font-bold leading-snug text-[#1C1917] sm:text-xl">{text}</p>
       <SpeakButton text={text.replace(/_+/g, "blank")} className="bg-[#FFEDD5]" />
     </div>
   );
@@ -151,7 +151,7 @@ export function PromptCard({ text, className }: { text: string; className?: stri
 
 /** Row of big round buttons along the bottom of a scene (lanes, moves, bins). */
 export function ControlBar({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("pointer-events-auto absolute inset-x-0 bottom-3 z-10 flex flex-wrap items-center justify-center gap-2 px-3", className)}>{children}</div>;
+  return <div className={cn("pointer-events-auto relative z-10 order-3 mt-2 flex flex-wrap items-center justify-center gap-2 sm:absolute sm:inset-x-0 sm:bottom-3 sm:mt-0 sm:px-3", className)}>{children}</div>;
 }
 
 export function ControlButton({

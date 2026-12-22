@@ -480,7 +480,7 @@ function ClockBench({ targets, mark }: { targets: [number, number][]; mark: (id:
   };
   return (
     <>
-      <Scene camera={{ position: [0, 2.6, 7.5], fov: 45 }} target={[0, 2.4, 0]} bg="#FFF4E6">
+      <Scene camera={{ position: [0, 2.6, 7.5], fov: 45 }} target={[0, 2.4, 0]} bg="#FFF4E6" drag>
         <ClockWorld mins={mins} onMinute={setMinuteFromAngle} />
         <Burst trigger={boom} position={[0, 2.4, 0.8]} />
       </Scene>

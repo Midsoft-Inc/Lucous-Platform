@@ -66,9 +66,18 @@ export function ValueSlider({
 }) {
   const clamp = (v: number) => Math.min(max, Math.max(min, Math.round(v / step) * step));
   return (
-    <div className={cn("flex w-full items-center gap-2 rounded-2xl bg-white/95 px-3 py-2 shadow-sm ring-1 ring-[#FED7AA]", disabled && "opacity-60")}>
-      <span className="w-24 shrink-0 text-xs font-bold text-[#57534E] sm:w-28 sm:text-sm">{label}</span>
-      <button type="button" disabled={disabled} aria-label={`Decrease ${label}`} onClick={() => onChange(clamp(value - step))} className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#FFF7ED] text-[#1C1917]">
+    // Phones: label and value on the first line, a full-width slider with − and + on the second.
+    <div className={cn("flex w-full flex-wrap items-center gap-x-2 gap-y-1.5 rounded-2xl bg-white/95 px-3 py-2 shadow-sm ring-1 ring-[#FED7AA] sm:flex-nowrap", disabled && "opacity-60")}>
+      <span className="order-1 min-w-0 flex-1 text-xs font-bold text-[#57534E] sm:w-28 sm:flex-none sm:shrink-0 sm:text-sm">{label}</span>
+      <span className="order-2 shrink-0 text-right text-sm font-bold tabular-nums text-[#1C1917] sm:order-5 sm:w-20 sm:text-base">{format(value)}</span>
+      <span aria-hidden className="order-3 h-0 basis-full sm:hidden" />
+      <button
+        type="button"
+        disabled={disabled}
+        aria-label={`Decrease ${label}`}
+        onClick={() => onChange(clamp(value - step))}
+        className="order-4 flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#FFF7ED] text-[#1C1917] sm:order-2 sm:size-8"
+      >
         <Minus className="size-4" />
       </button>
       <input
@@ -80,12 +89,17 @@ export function ValueSlider({
         disabled={disabled}
         onChange={(e) => onChange(clamp(Number(e.target.value)))}
         aria-label={label}
-        className="min-w-0 flex-1 accent-[#EA580C]"
+        className="order-5 h-8 min-w-0 flex-1 accent-[#EA580C] sm:order-3 sm:h-auto"
       />
-      <button type="button" disabled={disabled} aria-label={`Increase ${label}`} onClick={() => onChange(clamp(value + step))} className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#FFF7ED] text-[#1C1917]">
+      <button
+        type="button"
+        disabled={disabled}
+        aria-label={`Increase ${label}`}
+        onClick={() => onChange(clamp(value + step))}
+        className="order-6 flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#FFF7ED] text-[#1C1917] sm:order-4 sm:size-8"
+      >
         <Plus className="size-4" />
       </button>
-      <span className="w-20 shrink-0 text-right text-sm font-bold tabular-nums text-[#1C1917] sm:text-base">{format(value)}</span>
     </div>
   );
 }

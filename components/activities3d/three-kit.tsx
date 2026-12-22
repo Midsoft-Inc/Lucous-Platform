@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useMemo, useRef, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { Canvas, useFrame, type ThreeElements } from "@react-three/fiber";
+import { Canvas, useFrame, useThree, type ThreeElements } from "@react-three/fiber";
 import { OrbitControls, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 import { cn } from "@/lib/utils";
@@ -157,6 +157,8 @@ export function Scene({
   target = [0, 0.5, 0],
   className,
   overlay,
+  drag = false,
+  fit,
 }: {
   children: ReactNode;
   camera?: { position: [number, number, number]; fov?: number };
@@ -166,49 +168,84 @@ export function Scene({
   target?: [number, number, number];
   className?: string;
   overlay?: ReactNode;
+  /** The scene uses its own drag gestures, so the page must not scroll while touching it. */
+  drag?: boolean;
+  /** Width-to-height ratio the scene was framed for; phones zoom out to keep that width in view. */
+  fit?: number;
 }) {
   const ctl = typeof controls === "object" ? controls : {};
   return (
-    <div className={cn("relative h-[420px] w-full touch-none select-none overflow-hidden rounded-2xl sm:h-[470px]", className)} style={{ background: bg }}>
-      <Canvas
-        // Phones: skip shadow maps and cap pixel density so games stay smooth.
-        shadows={!isSmallScreen()}
-        dpr={isSmallScreen() ? [1, 1.5] : [1, 1.75]}
-        camera={{ position: camera.position, fov: camera.fov ?? 45 }}
-        onCreated={({ camera: cam }) => cam.lookAt(...target)}
-        gl={{ antialias: true, powerPreference: "high-performance" }}
-      >
-        <color attach="background" args={[bg]} />
-        {fog && <fog attach="fog" args={[bg, 22, 48]} />}
-        <hemisphereLight args={["#FFFFFF", "#FDBA74", 1.1]} />
-        <ambientLight intensity={0.35} />
-        <directionalLight
-          position={[6, 12, 8]}
-          intensity={1.9}
-          castShadow
-          shadow-mapSize={[1024, 1024]}
-          shadow-camera-left={-14}
-          shadow-camera-right={14}
-          shadow-camera-top={14}
-          shadow-camera-bottom={-14}
-          shadow-bias={-0.0004}
-        />
-        <Suspense fallback={null}>{children}</Suspense>
-        {controls && (
-          <OrbitControls
-            target={target}
-            enablePan={false}
-            minPolarAngle={ctl.minPolar ?? 0.35}
-            maxPolarAngle={ctl.maxPolar ?? 1.35}
-            minDistance={ctl.minDistance ?? 5}
-            maxDistance={ctl.maxDistance ?? 18}
-            enableDamping
-          />
+    // Phones: the overlay (question card) sits above the scene instead of covering it.
+    <div className="relative flex w-full flex-col">
+      {/* Phones: "contents" lets the overlay's parts join this column (question card first, controls last). */}
+      {overlay && <div className="contents sm:pointer-events-none sm:absolute sm:inset-0 sm:z-10 sm:block">{overlay}</div>}
+      <div
+        className={cn(
+          "relative order-2 h-[380px] w-full select-none overflow-hidden rounded-2xl sm:h-[470px]",
+          // Let the page scroll on touch unless the scene needs drag gestures.
+          controls || drag ? "touch-none" : "touch-pan-y",
+          className,
         )}
-      </Canvas>
-      {overlay}
+        style={{ background: bg }}
+      >
+        <Canvas
+          // Phones: skip shadow maps and cap pixel density so games stay smooth.
+          shadows={!isSmallScreen()}
+          dpr={isSmallScreen() ? [1, 1.5] : [1, 1.75]}
+          camera={{ position: camera.position, fov: camera.fov ?? 45 }}
+          onCreated={({ camera: cam }) => cam.lookAt(...target)}
+          gl={{ antialias: true, powerPreference: "high-performance" }}
+        >
+          <color attach="background" args={[bg]} />
+          {fog && <fog attach="fog" args={[bg, 22, 48]} />}
+          <hemisphereLight args={["#FFFFFF", "#FDBA74", 1.1]} />
+          <ambientLight intensity={0.35} />
+          <directionalLight
+            position={[6, 12, 8]}
+            intensity={1.9}
+            castShadow
+            shadow-mapSize={[1024, 1024]}
+            shadow-camera-left={-14}
+            shadow-camera-right={14}
+            shadow-camera-top={14}
+            shadow-camera-bottom={-14}
+            shadow-bias={-0.0004}
+          />
+          <PortraitFov fov={camera.fov ?? 45} designAspect={fit} />
+          <Suspense fallback={null}>{children}</Suspense>
+          {controls && (
+            <OrbitControls
+              target={target}
+              enablePan={false}
+              minPolarAngle={ctl.minPolar ?? 0.35}
+              maxPolarAngle={ctl.maxPolar ?? 1.35}
+              minDistance={ctl.minDistance ?? 5}
+              maxDistance={ctl.maxDistance ?? 18}
+              enableDamping
+            />
+          )}
+        </Canvas>
+      </div>
     </div>
   );
+}
+
+/**
+ * Scenes are framed for wide screens. On narrow (phone) canvases, widen the
+ * vertical field of view so the same horizontal width stays in view and
+ * nothing at the sides is cut off.
+ */
+function PortraitFov({ fov, designAspect = 1.15 }: { fov: number; designAspect?: number | undefined }) {
+  const { camera, size } = useThree();
+  useEffect(() => {
+    const cam = camera as THREE.PerspectiveCamera;
+    if (!cam.isPerspectiveCamera || !size.height) return;
+    const aspect = size.width / size.height;
+    const wanted = size.width < 600 && aspect < designAspect ? (2 * Math.atan(Math.tan((fov * Math.PI) / 360) * (designAspect / aspect)) * 180) / Math.PI : fov;
+    cam.fov = Math.min(wanted, 95);
+    cam.updateProjectionMatrix();
+  }, [camera, size.width, size.height, fov, designAspect]);
+  return null;
 }
 
 // ── Scenery ───────────────────────────────────────────────────────────

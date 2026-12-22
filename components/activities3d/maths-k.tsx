@@ -556,7 +556,7 @@ function ShapeSorterPlay({ api }: { api: GameApi }) {
   const to: V3 = sent ? [binX(sent), 0.9, 1.1] : [0, 2.55, 0];
   return (
     <>
-      <Scene camera={{ position: [0, 3.3, 7.2], fov: 46 }} target={[0, 1.3, 0]} bg="#FFF7ED" overlay={<PromptCard text={`Which shape is the ${thing.name}? Tap its bin.`} />}>
+      <Scene camera={{ position: [0, 3.3, 7.2], fov: 46 }} target={[0, 1.3, 0]} bg="#FFF7ED" fit={1.7} overlay={<PromptCard text={`Which shape is the ${thing.name}? Tap its bin.`} />}>
         <Grass color="#FED7AA" />
         <Cyl rt={0.55} rb={0.65} h={1.8} p={[0, 0.9, -0.6]} c="#E7D3B8" />
         <Hopper to={to} hop={1.2}>
@@ -731,6 +731,8 @@ const ANIMALS: { name: string; model: ModelName; food: ModelName; foodName: stri
   { name: "sheep", model: "sheep", food: "mango", foodName: "mangoes" },
   { name: "hen", model: "hen", food: "mango", foodName: "mangoes" },
 ];
+/** "apples" → "apple", "mangoes" → "mango" ("fish" stays). */
+const one = (plural: string) => plural.replace(/oes$/, "o").replace(/s$/, "");
 type FeedRound = { prompt: string; want: number; a: (typeof ANIMALS)[number] };
 
 function feedRounds(max: number): FeedRound[] {
@@ -739,7 +741,7 @@ function feedRounds(max: number): FeedRound[] {
     const want = rnd(1, max);
     switch (i % 4) {
       case 1:
-        return { prompt: `Give the ${a.name} ${numberName(want)} ${a.foodName}`, want, a };
+        return { prompt: `Give the ${a.name} ${numberName(want)} ${want === 1 ? one(a.foodName) : a.foodName}`, want, a };
       case 2: {
         const b = rnd(1, max - 1);
         return { prompt: `Give the ${a.name} one more than ${b}`, want: b + 1, a };
@@ -749,7 +751,7 @@ function feedRounds(max: number): FeedRound[] {
         return { prompt: `Give the ${a.name} one less than ${b}`, want: b - 1, a };
       }
       default:
-        return { prompt: `Give the ${a.name} ${want} ${a.foodName}`, want, a };
+        return { prompt: `Give the ${a.name} ${want} ${want === 1 ? one(a.foodName) : a.foodName}`, want, a };
     }
   });
 }

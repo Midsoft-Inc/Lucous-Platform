@@ -586,6 +586,7 @@ export function PeriodicGame({ meta, onScore }: GameProps<"periodic">) {
 
 function PeriodicPlay({ api }: { api: GameApi }) {
   const [order] = useState(() => shuffled(Array.from({ length: 20 }, (_, i) => i + 1)).slice(0, 10));
+  const [narrow] = useState(() => typeof window !== "undefined" && window.innerWidth < 640);
   const z = order[api.round % 10]!;
   const place = api.round % 2 === 1;
   const [sym, name] = ELEMENTS[z - 1]!;
@@ -613,10 +614,17 @@ function PeriodicPlay({ api }: { api: GameApi }) {
   };
   return (
     <>
-      <Scene camera={{ position: [-0.6, 2.1, 7.2], fov: 45 }} target={[-0.6, 1.55, 0]} bg="#FFF7ED" overlay={<PromptCard text={prompt} />}>
+      {/* Phones: atom above the table; larger screens: side by side. */}
+      <Scene
+        camera={narrow ? { position: [0, 2.6, 6.3], fov: 45 } : { position: [-0.6, 2.1, 7.2], fov: 45 }}
+        target={narrow ? [0, 2.5, 0] : [-0.6, 1.55, 0]}
+        fit={narrow ? 0.8 : undefined}
+        bg="#FFF7ED"
+        overlay={<PromptCard text={prompt} />}
+      >
         <Floor color="#FED7AA" />
-        <AtomModel shells={shells} position={[-3.4, 1.6, 0.3]} />
-        <group position={[1.1, -0.1, -0.3]}>
+        <AtomModel shells={shells} position={narrow ? [0, 4.3, 0.3] : [-3.4, 1.6, 0.3]} />
+        <group position={narrow ? [0, -0.2, -0.3] : [1.1, -0.1, -0.3]}>
           <Box s={[4.9, 2.4, 0.1]} p={[0, 1.55, -0.1]} c="#FFFFFF" />
           <Box s={[4.9, 0.12, 0.6]} p={[0, 0.3, 0.1]} c="#C2410C" />
           {[1, 2, 13, 14, 15, 16, 17, 18].map((g) => (
@@ -905,7 +913,7 @@ function PowerBoard({
   };
   return (
     <>
-      <Scene camera={{ position: [0, 4.6, 6.6], fov: 45 }} target={[0, 0.2, 0]} bg="#E0F2FE" fog={false} overlay={prompt ? <PromptCard text={prompt} /> : undefined}>
+      <Scene camera={{ position: [0, 4.6, 6.6], fov: 45 }} target={[0, 0.2, 0]} bg="#E0F2FE" fog={false} fit={1.9} overlay={prompt ? <PromptCard text={prompt} /> : undefined}>
         <SkyTint hour={hour} />
         <Floor color="#BBF7D0" />
         <SunMoon hour={hour} />
