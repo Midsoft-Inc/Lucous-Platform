@@ -73,6 +73,19 @@ export function AudienceCards() {
             </RevealItem>
           ))}
         </RevealGroup>
+        <Reveal className="mx-auto mt-14 max-w-4xl sm:mt-20">
+          <h3 className="text-center text-2xl font-bold tracking-[-0.02em] sm:text-3xl">Lucous at Glance</h3>
+          <div className="relative mt-6 aspect-video overflow-hidden rounded-3xl border border-border bg-black shadow-card sm:mt-8">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/LeVirO6Y2gk?rel=0&modestbranding=1"
+              title="Lucous at Glance"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              className="absolute inset-0 size-full"
+            />
+          </div>
+        </Reveal>
       </Container>
     </section>
   );
